@@ -1,5 +1,7 @@
 # besteler
 
+**Read the scores: <https://phaedon.github.io/besteler/>**
+
 Turkish classical / Ottoman music engraved with [LilyPond](https://lilypond.org),
 plus the shared library of makam, usul and text definitions the scores are built on.
 
@@ -19,6 +21,7 @@ Then, from the top of the repo:
     make            # engrave every score into build/
     make -j4        # the same, in parallel
     make check      # rebuild everything, failing on any LilyPond warning
+    make site       # also write build/index.html, linking to every PDF
     make clean      # delete build/
 
 For a single score:
@@ -40,6 +43,7 @@ the LilyPond include path in the preferences instead.
 | `bbb-pieces/aaa-instrumental/` | Peşrev, saz semâîsi, longa |
 | `bbb-pieces/bbb-vocal/` | Beste |
 | `aaa-makam-inits/` | Shared library |
+| `scripts/make_index.py` | Writes the index page for the website |
 | `build/` | Generated PDFs (not committed) |
 
 The library:
@@ -85,6 +89,16 @@ So `fb` is F *sharp* bakiye, not F flat.
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 
+## Automatic builds
+
+GitHub Actions runs `make check` on every pull request and every push to `master`
+(see `.github/workflows/scores.yml`).
+
+- **Pull requests:** the PDFs are attached to the workflow run as `scores`.
+- **`master`:** the PDFs are published to the website linked at the top.
+
+New scores appear on the site automatically.
+
 ## Upgrading LilyPond
 
 When a new stable version comes out, commit your work, then:
@@ -96,3 +110,6 @@ When a new stable version comes out, commit your work, then:
 `convert-ly` updates old syntax and the `\version` lines, but it can't fix
 everything. Read its "Not smart enough" messages, and look at the PDFs as well:
 some changes alter the output without any warning.
+
+Then update `LILYPOND_VERSION` and `LILYPOND_SHA256` in
+`.github/workflows/scores.yml` so the automatic builds use the same version.
