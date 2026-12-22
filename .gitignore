@@ -1,0 +1,12 @@
+# LilyPond output
+/build/
+*.pdf
+*.midi
+*.mid
+*.ps
+
+# convert-ly and editor backups
+*~
+*.ly.NEW
+
+.DS_Store
