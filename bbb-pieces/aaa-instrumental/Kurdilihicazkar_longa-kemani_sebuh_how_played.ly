@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 
 \include "makam-DEV.ly"
 \include "makam-includes.ly"
@@ -10,37 +10,37 @@ SectionBreak=\breakSectionOff
 measures={}
 
 melodyone = \relative c' {
-  \TupletString \times 2/3 {bfc'8 c d} efk8. f16 d8. c16 bfc8. afk16
-  g4 \TupletString \times 2/3 {c8 bfc c} d4 g4
-  \TupletString \times 2/3 {bfc,8 c d} efk8. f16 d8. c16 bfc8. afk16
-  \TupletString \times 2/3 {bfc8 c d c bfc afk} g4 r
+  \TupletString \tuplet 3/2 {bfc'8 c d} efk8. f16 d8. c16 bfc8. afk16
+  g4 \TupletString \tuplet 3/2 {c8 bfc c} d4 g4
+  \TupletString \tuplet 3/2 {bfc,8 c d} efk8. f16 d8. c16 bfc8. afk16
+  \TupletString \tuplet 3/2 {bfc8 c d c bfc afk} g4 r
 }
 
 melodytwo = \relative c' {
-  \repeat volta 2 {  \TupletString \times 2/3 {c'8 d d d d d d d d d d d }
-    \TupletString \times 2/3 {efk d c c bfk d } c2}
+  \repeat volta 2 {  \TupletString \tuplet 3/2 {c'8 d d d d d d d d d d d }
+    \TupletString \tuplet 3/2 {efk d c c bfk d } c2}
   
   \alternative {
-    {\TupletString \times 2/3 {bfk8 c d efk d c bfk c d efk d c}
+    {\TupletString \tuplet 3/2 {bfk8 c d efk d c bfk c d efk d c}
       bfk8. afk16 afk8. g16 g4 d'4}
-    {\TupletString \times 2/3 {bfk8 c d efk f g afk g f efk d c}
+    {\TupletString \tuplet 3/2 {bfk8 c d efk f g afk g f efk d c}
       bfk8. afk16 afk8. g16 g2}
   }
 }
 
 melodythree = \relative c' {
-  \TupletString \times 2/3 {a'8 bfk c} a8. f16 \times 2/3 {a8 bfk c} a8. f16  
-  \TupletString \times 2/3 {a8 bfk c dfb c bfk c bfk a } bfk4
-  \TupletString \times 2/3 {efc8 f g afk g f } efc8. dfb16 c8. bfk16
+  \TupletString \tuplet 3/2 {a'8 bfk c} a8. f16 \tuplet 3/2 {a8 bfk c} a8. f16  
+  \TupletString \tuplet 3/2 {a8 bfk c dfb c bfk c bfk a } bfk4
+  \TupletString \tuplet 3/2 {efc8 f g afk g f } efc8. dfb16 c8. bfk16
   bfk8. afc16 afc8. g16 g4 r
 }
 
 melodyfour = \relative c' {
   \repeat volta 2 {
-    \TupletString \times 2/3 {afk''8 g f efk d c }
-    d8. efc16 f8. g16 \TupletString \times 2/3 {afk8 g f}
+    \TupletString \tuplet 3/2 {afk''8 g f efk d c }
+    d8. efc16 f8. g16 \TupletString \tuplet 3/2 {afk8 g f}
     efc8. f16 g4 c
-    \TupletString \times 2/3 {bfc8 c d efk d c} bfc8. afk16 g8. f16
+    \TupletString \tuplet 3/2 {bfc8 c d efk d c} bfc8. afk16 g8. f16
   }
   
   \alternative {
@@ -50,9 +50,9 @@ melodyfour = \relative c' {
 }
 
 melodyfive = \relative c' {
-  \repeat volta 2 {  \TupletString \times 2/3 {f'8 g g g g g g g g g g g }
-    \TupletString \times 2/3 {afk g f } efk8. d16 c2
-    \TupletString \times 2/3 {bfk8 c d efk f g afk g f efk d c}
+  \repeat volta 2 {  \TupletString \tuplet 3/2 {f'8 g g g g g g g g g g g }
+    \TupletString \tuplet 3/2 {afk g f } efk8. d16 c2
+    \TupletString \tuplet 3/2 {bfk8 c d efk f g afk g f efk d c}
   }
   
   \alternative {
@@ -79,8 +79,8 @@ BarlinesForm = { }
 TheBreaks = { }
 
 MelodyForm = {
-  \sofyan
-  \key c \kurdilihicazkar
+  \Sofyan
+  \key c \KurdiliHicazkar
   \repeat volta 2 { \melodyone } \SectionBreak
   \melodytwo  \SectionBreak
   \repeat volta 2 {\melodythree}
@@ -90,11 +90,11 @@ MelodyForm = {
   
 }
 
-LyricsOne={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -103,8 +103,8 @@ usulcreate = {
 }
 
 MelodyFormMidi = {
-  \sofyan
-  \key c \kurdilihicazkar
+  \Sofyan
+  \key c \KurdiliHicazkar
   \tempo 4=50
   \melodyone
   \melodytwo
@@ -119,14 +119,14 @@ UsulFormMidi = {
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
 \header {
-  titleUC = \markup {\kurdilihicazkarText \longaText}
-  titleLC = \markup {\kurdilihicazkarTextLC \longaTextLC}
-  formUC = \longaText
-  formLC = \longaTextLC
+  titleUC = \markup {\KurdiliHicazkarText \LongaText}
+  titleLC = \markup {\KurdiliHicazkarTextLC \LongaTextLC}
+  formUC = \LongaText
+  formLC = \LongaTextLC
   subtitleText = \markup {"How it's played Version"}
   composername = \markup {\MuzikText \KemaniSebuh \KemaniSebuhDATE}
   poetname = \markup {""}
-  usulname = \markup {\UsuluText \sofyanText}
+  usulname = \markup {\UsuluText \SofyanText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
   dedication = \markup {""}
@@ -136,9 +136,9 @@ UsulFormMidi = {
 
 \paper {
   ragged-last-bottom = ##t %t is default
-  %between-system-padding = 4\mm %4\mm is default
-  %between-system-space = 20\mm %20\mm is default
-  system-system-spacing #'basic-distance = #16
+  %system-system-spacing.padding = #1 % default
+  %system-system-spacing.basic-distance = #12 % default
+  system-system-spacing.basic-distance = #16
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -159,15 +159,14 @@ UsulFormMidi = {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverides \MelodyForm
         >>
-        \lyricsto "MelodyForm" \new Lyrics \LyricsOne \LyricsTwo \LyricsThree
-        %\lyricsto "MelodyForm" \new Lyrics \FirstWordstwo
+        \LyricsOne \LyricsTwo \LyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
       ragged-right=##f
       \context { \Score \remove "Bar_number_engraver" }
-      \context { \Lyrics \override LyricText #'font-size = #-0.5 }
+      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

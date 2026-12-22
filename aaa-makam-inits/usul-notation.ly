@@ -4,7 +4,7 @@
   by Adam Good, 2012
 %}
 
-\version "2.14.2"
+\version "2.26.0"
 
 drumPitchNames =
 #'(
@@ -46,35 +46,35 @@ midiDrumPitches = #`(
 % These lines define the position of the kudum drums in the stave;
 % if you like, you can change it or you can use special note heads
 % for the kudums.
-#(define mydrums '((hiconga default #t -5)
-                   (loconga default #t 5)))
+#(define mydrums '((hiconga default #f -5)
+                   (loconga default #f 5)))
 
 kudumstaff = {
 
   % This defines a staff with only Two lines.
   % It also defines the positions of the Two lines.
-  \override Staff.StaffSymbol #'line-positions = #'(5 -5)
+  \override Staff.StaffSymbol.line-positions = #'(5 -5)
 
   % This is neccessary; if not entered, the barline would be too short!
-  %\override Staff.BarLine #'bar-size = #2
+  %\override Staff.BarLine.bar-size = #2
 
   \autoBeamOff
 
-  \override Stem #'length = #6.50
+  \override Stem.length = #6.50
   \set DrumStaff.drumStyleTable = #(alist->hash-table mydrums)
 
-  \override Staff.TimeSignature #'break-visibility = #end-of-line-invisible
+  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
 
-  \override Score.VoltaBracket #'font-name = #"New Century Schoolbook"
-  \override Score.VoltaBracket #'font-size = #-2.0
-  \override BreathingSign  #'Y-offset = #3
-  \override NoteHead #'font-size = #-1
+  \override Score.VoltaBracket.font-name = #"C059"
+  \override Score.VoltaBracket.font-size = #-2.0
+  \override BreathingSign.Y-offset = #3
+  \override NoteHead.font-size = #-1
 
-  \override Score.RehearsalMark #'self-alignment-X = #LEFT
-  \override Score.RehearsalMark #'X-offset = #0
-  \override Score.RehearsalMark #'extra-spacing-hEight = #'(3 . 3)
-  \override Score.RehearsalMark #'break-align-symbols = #'(clef)
-  \override Score.RehearsalMark #'font-size = #'-0.1
+  \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \override Score.RehearsalMark.X-offset = #0
+  \override Score.RehearsalMark.extra-spacing-height = #'(3 . 3)
+  \override Score.RehearsalMark.break-align-symbols = #'(clef)
+  \override Score.RehearsalMark.font-size = #'-0.1
 
 }
 
@@ -134,7 +134,7 @@ parenthR = \markup { \rotate #180 \parenthL }
 %% BEAMING
 SemaiBeams = {
   % BEAMING FOR 3/4
-  \set Timing.beatStructure = #'(1 1 1)
+  \set Timing.beatStructure = 1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -145,7 +145,7 @@ SemaiBeams = {
 
 SofyanBeams = {
   % BEAMING FOR 4/4
-  \set Timing.beatStructure = #'(1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -156,22 +156,22 @@ SofyanBeams = {
 
 NimBerefsanBeams = {
   % BEAMING FOR NIMBEREFSAN USUL
-  \set Timing.beatStructure = #'(2 2)
+  \set Timing.beatStructure = 2,2
 }
 
 EvsatBeams = {
   % BEAMING FOR EVSAT USUL...the 5/8 needs this
-  \set Timing.beatStructure = #'(2 2 1)
+  \set Timing.beatStructure = 2,2,1
 }
 
 TurkAksagiBeams = {
   % BEAMING FOR 5/8
-  \set Timing.beatStructure = #'(2 2 1)
+  \set Timing.beatStructure = 2,2,1
 }
 
 YurukSemaiBeams = {
   % BEAMING FOR 6/8
-  \set Timing.beatStructure = #'(3 3)
+  \set Timing.beatStructure = 3,3
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -182,7 +182,7 @@ YurukSemaiBeams = {
 
 SixTwoBeams = {
   % BEAMING FOR 6/2
-  \set Timing.beatStructure = #'(1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -193,7 +193,7 @@ SixTwoBeams = {
 
 SenginSemaiBeams = {
   % BEAMING FOR 6/4
-  \set Timing.beatStructure = #'(1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1
   %{ \set Timing.beamExceptions =
      #'(;start of alist
      (end . ;entry for end of Beams
@@ -204,7 +204,7 @@ SenginSemaiBeams = {
 
 SenginSemaiEightBeams = {
   % BEAMING FOR sengin Semai 6/8
-  \set Timing.beatStructure = #'(2 1 1 2)
+  \set Timing.beatStructure = 2,1,1,2
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -215,27 +215,27 @@ SenginSemaiEightBeams = {
 
 DevriHindiBeams = {
   % BEAMING FOR 7/8 DEVRI HINDI
-  \set Timing.beatStructure = #'(2 1 2 2)
+  \set Timing.beatStructure = 2,1,2,2
 }
 
 DevriTuranBeams = {
   % BEAMING FOR 7/8 DEVRI TURAN
-  \set Timing.beatStructure = #'(2 2 2 1)
+  \set Timing.beatStructure = 2,2,2,1
 }
 
 DuyekBeams = {
   % BEAMING FOR 8/8
-  \set Timing.beatStructure = #'(2 2 2 2)
+  \set Timing.beatStructure = 2,2,2,2
 }
 
 MusemmenBeams = {
   % BEAMING FOR 8/8
-  \set Timing.beatStructure = #'(3 2 3)
+  \set Timing.beatStructure = 3,2,3
 }
 
 AksakBeams = {
   % BEAMING FOR 9/8
-  \set Timing.beatStructure = #'(2 2 2 2 1)
+  \set Timing.beatStructure = 2,2,2,2,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -246,7 +246,7 @@ AksakBeams = {
 
 TamzaraBeams = {
   % BEAMING FOR 9/8
-  \set Timing.beatStructure = #'(2 2 2 1 2)
+  \set Timing.beatStructure = 2,2,2,1,2
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -257,7 +257,7 @@ TamzaraBeams = {
 
 EvferBeams = {
   % BEAMING FOR 9/8
-  \set Timing.beatStructure = #'(2 2 2 3)
+  \set Timing.beatStructure = 2,2,2,3
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -268,7 +268,7 @@ EvferBeams = {
 
 RaksAksagiBeams = {
   % BEAMING FOR 9/8
-  \set Timing.beatStructure = #'(2 2 2 3)
+  \set Timing.beatStructure = 2,2,2,3
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -279,7 +279,7 @@ RaksAksagiBeams = {
 
 ZeybekBeams = {
   % BEAMING FOR 9/8 ZEYBEK
-  \set Timing.beatStructure = #'(2 2 2 2 1)
+  \set Timing.beatStructure = 2,2,2,2,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -290,7 +290,7 @@ ZeybekBeams = {
 
 AgirZeybekBeams = {
   % BEAMING FOR 9/4 ZEYBEK
-  \set Timing.beatStructure = #'(1 1 1 1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1
   %{\set Timing.beamExceptions =
     #'(                         ;start of alist
     (end .                   ;entry for end of Beams
@@ -312,27 +312,27 @@ OynakBeams = {
 
 AksakSemaiBeams = {
   % BEAMING FOR 10/8
-  \set Timing.beatStructure = #'(2 1 2 2 2 1)
+  \set Timing.beatStructure = 2,1,2,2,2,1
 }
 
 CurcunaBeams = {
   % BEAMING FOR 10/8
-  \set Timing.beatStructure = #'(2 1 2 2 2 1)
+  \set Timing.beatStructure = 2,1,2,2,2,1
 }
 
 CurcunaSixteenBeams = {
   % BEAMING FOR 10/16 CURCUNA
-  \set Timing.beatStructure = #'(3 2 2 3)
+  \set Timing.beatStructure = 3,2,2,3
 }
 
 AyinDevriRevaniBeams = {
   % BEAMING FOR 14/8
-  \set Timing.beatStructure = #'(2 1 2 2 2 1 2 2)
+  \set Timing.beatStructure = 2,1,2,2,2,1,2,2
 }
 
 LongbarBeams = {
   % BEAMING FOR NIMBEREFSAN USUL
-  \set Timing.beatStructure = #'(1 1 1 1 1 1 1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -344,7 +344,7 @@ LongbarBeams = {
 
 SixteenTwoBeams = {
   % BEAMING FOR 16/2
-  \set Timing.beatStructure = #'(1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -355,7 +355,7 @@ SixteenTwoBeams = {
 
 CifteDuyekBeams = {
   % BEAMING FOR 16/4
-  \set Timing.beatStructure = #'(1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 }
 
 %% NIBAR
@@ -380,24 +380,24 @@ increaseBarNumber = \applyContext
              (ly:moment-grace-denominator measurepos)))))))
 
 
-nibar = #(define-music-function (parser location x) (string?)
+nibar = #(define-music-function (x) (string?)
            #{
              \bar $x
              \increaseBarNumber
            #})
 
 %% SOME THINGS FOR MAKING USUL NOTATION
-#(define mydrums '((ridebell default #t  3)
-                   (cowbell  default #t -3)))
+#(define mydrums '((ridebell default #f  3)
+                   (cowbell  default #f -3)))
 
 
 %% USUL NOTATION OVERRIDES
 usulnotation = {
-  \override Staff.StaffSymbol #'line-count = 3
-  \override Staff.StaffSymbol #'staff-space = #2.0
-  \override Stem #'length = #3.5
-  \override Staff.TimeSignature #'break-visibility = #end-of-line-invisible
-  \override Score.Clef #'stencil = ##f
+  \override Staff.StaffSymbol.line-count = 3
+  \override Staff.StaffSymbol.staff-space = #2.0
+  \override Stem.length = #3.5
+  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
+  \override Score.Clef.stencil = ##f
   \autoBeamOff
   \clef percussion
 }
@@ -420,7 +420,7 @@ KA=\markup {\fontsize #-2 \halign #-.4 \center-align {"Kâ"}}
 UsulClef =  {
   \clef percussion
   \autoBeamOff
-  %\override TextScript #'Y-extent = #'(-1.5 . 1.5)
+  %\override TextScript.Y-extent = #'(-1.5 . 1.5)
 }
 
 %%%%%%%%%%% CifteSofyan %%%%%%%%%%%%%
@@ -843,8 +843,8 @@ LenkFahteEightBars = {
 }
 
 LenkFahteBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "20" "4" "4" )
 
   \time 4/4 s1 \nibar "!"
@@ -1089,8 +1089,8 @@ FahteBars = {
 }
 
 FahteBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "20" "4" "4" )
 
   \time 4/4 s1 \nibar "!"
@@ -1131,7 +1131,7 @@ FahtePatternVelTwo = {
 %%%%%%%%%%% AgirFahte %%%%%%%%%%%%%
 AgirFahte = {
   \time 20/2
-  \set Timing.beatStructure = #'(1 1 1 1 1 1)
+  \set Timing.beatStructure = 1,1,1,1,1,1
   \set Timing.beamExceptions =
   #'(                         ;start of alist
       (end .                   ;entry for end of Beams
@@ -1185,8 +1185,8 @@ CenberBars = {
 }
 
 CenberBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "24" "4" "4" )
 
   \time 4/4 s1 \nibar "!"
@@ -1330,8 +1330,8 @@ DevriKebirBars = {
 }
 
 DevriKebirBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "28" "6" "4" )
 
   \time 6/4 s1. \nibar "!"
@@ -1429,8 +1429,8 @@ MuzaafDevriKebirBarsNB = {
 }
 
 MuzaafDevriKebirBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "56" "6" "4" )
 
   \time 6/4 s1. \nibar "!"
@@ -1525,8 +1525,8 @@ HafifBars = {
 }
 
 HafifBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "32" "4" "4" )
   \repeat unfold 7 {\time 4/4 s1 \nibar "!" } \time 4/4 s1 \nibar ""
 }
@@ -1576,7 +1576,7 @@ HafifPatternVelOne = {
 %%%%%%%%%%% HafifEight %%%%%%%%%%%%%
 HafifEight = {
   \time 32/8
-    \set Timing.beatStructure = #'(2 2 2 2 2 2 2 2)
+    \set Timing.beatStructure = 2,2,2,2,2,2,2,2
         
 }
 
@@ -1593,8 +1593,8 @@ MuhammesBars = {
 }
 
 MuhammesBarsUsul = {
-  \once \override Staff.TimeSignature #'stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature #'text =
+  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
+  \once \override Staff.TimeSignature.text =
   #(compound-time-parentheses "32" "4" "4" )
   \repeat unfold 7 {\time 4/4 s1 \nibar "!" } \time 4/4 s1 \nibar ""
 }
@@ -1814,7 +1814,7 @@ DarbeynBars = {
 
 %%%%%%%%%%% Zencir %%%%%%%%%%%%%
 Zencir = {
-  \time 120/4 \set Timing.beatStructure = #'(1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1)
+  \time 120/4 \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 }
 
 ZencirPatternVel = {
@@ -1833,20 +1833,20 @@ ZencirPatternVel = {
 
 % Macro to print single slash
 rs = {
-  \once \override Rest #'stencil = #ly:percent-repeat-item-interface::beat-slash
-  \once \override Rest #'thickness = #0.48
-  \once \override Rest #'slope = #1.7
+  \once \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
+  \once \override Rest.thickness = #0.48
+  \once \override Rest.slope = #1.7
   r4
 }
 
 % Function to print a specified number of slashes
-comp = #(define-music-function (parser location count) ( integer?)
+comp = #(define-music-function (count) ( integer?)
           #{
-            \override Rest #'stencil = #ly:percent-repeat-item-interface::beat-slash
-            \override Rest #'thickness = #0.48
-            \override Rest #'slope = #1.7
+            \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
+            \override Rest.thickness = #0.48
+            \override Rest.slope = #1.7
             \repeat unfold $count { r4 }
-            \revert Rest #'stencil
+            \revert Rest.stencil
           #}
           )
 

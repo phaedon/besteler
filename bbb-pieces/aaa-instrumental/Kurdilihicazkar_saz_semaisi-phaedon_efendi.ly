@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 
 \include "makam-DEV.ly"
 \include "makam-includes.ly"
@@ -21,7 +21,7 @@ teslim = \relative c' {
   \CustomSegno "Teslim" ""
   g''16 afk g8 f efk8. d16 efk8 f g16 afk g f efk f
   d8 bfk' afk g f16 efk d16 c bfk d c4 r8
-  bfk8 c d  \times 2/3 {efk d c}  \times 2/3 {bfk afk g} afk8 g f
+  bfk8 c d  \tuplet 3/2 {efk d c}  \tuplet 3/2 {bfk afk g} afk8 g f
   g8 efk'16 d c8 d8 c16 bfk c8 bfk16 afk g4 r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
@@ -51,7 +51,7 @@ hanefour = \relative c' {
   }
 
   \alternative {
-    {  c,16 d efk g f efk d c \times 2/3 {bfk16 c d} \times 2/3 {efk16 d c} bfk16 afk afk g g8 f g afc }
+    {  c,16 d efk g f efk d c \tuplet 3/2 {bfk16 c d} \tuplet 3/2 {efk16 d c} bfk16 afk afk g g8 f g afc }
     {  efk'16 d c d c4 g'8 d efc16 f efc f g4 r4-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"}
   }
 
@@ -64,7 +64,7 @@ TheBreaks = { }
 
 MelodyForm = {
   \AksakSemai
-  \key c \kurdilihicazkar
+  \key c \KurdiliHicazkar
   \haneone \bar "||" \SectionBreak
   \teslim \bar "|." \SectionBreak
   \hanetwo \bar "||" \SectionBreak
@@ -73,11 +73,11 @@ MelodyForm = {
   \hanefour \bar "||"
 }
 
-LyricsOne={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -88,7 +88,7 @@ usulcreate = {
 
 MelodyFormMidi = {
   \AksakSemai
-  \key c \kurdilihicazkar
+  \key c \KurdiliHicazkar
   \tempo 4=60
   \haneone
   \teslim
@@ -115,14 +115,14 @@ UsulFormMidi = {
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
 \header {
-  titleUC = \markup {\kurdilihicazkarText \SazSemaisiText}
-  titleLC = \markup {\kurdilihicazkarTextLC \SazSemaisiTextLC}
+  titleUC = \markup {\KurdiliHicazkarText \SazSemaisiText}
+  titleLC = \markup {\KurdiliHicazkarTextLC \SazSemaisiTextLC}
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
   composername = \markup {\MuzikText "Phaedon Sinis"}
   poetname = \markup {""}
-  usulname = \markup {\UsuluText \aksaksemaiText}
+  usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
   dedication = \markup {""}
@@ -132,9 +132,9 @@ UsulFormMidi = {
 
 \paper {
   ragged-last-bottom = ##f %t is default
-  %between-system-padding = 4\mm %4\mm is default
-  %between-system-space = 20\mm %20\mm is default
-  system-system-spacing #'basic-distance = #14
+  %system-system-spacing.padding = #1 % default
+  %system-system-spacing.basic-distance = #12 % default
+  system-system-spacing.basic-distance = #14
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -156,15 +156,14 @@ UsulFormMidi = {
           \StaffOverides
           \MelodyForm
         >>
-        \lyricsto "MelodyForm" \new Lyrics \LyricsOne \LyricsTwo \LyricsThree
-        %\lyricsto "MelodyForm" \new Lyrics \FirstWordstwo
+        \LyricsOne \LyricsTwo \LyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
       ragged-right=##f
       \context { \Score \remove "Bar_number_engraver" }
-      \context { \Lyrics \override LyricText #'font-size = #-0.5 }
+      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}
