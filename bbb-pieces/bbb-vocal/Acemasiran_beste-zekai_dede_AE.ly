@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 
 \include "makam-DEV.ly"
 \include "makam-includes.ly"
@@ -50,20 +50,20 @@ melodytwo = \relative c' {
 }
 
 BarlinesForm = {
-  \repeat unfold 6 { \muhammesbars }
+  \repeat unfold 6 { \MuhammesBars }
 }
 
 TheBreaks = { }
 
 MelodyForm = {
-  \muhammes
-  \key c \acemasiran
+  \Muhammes
+  \key c \AcemAsiran
   \melodyone \bar "||" \SectionBreak
   \melodytwo \bar "||"
 }
 
 LyricsOne={
-  \lyricsto "MelodyForm" \new Lyrics {
+  \new Lyrics \lyricsto "MelodyForm" {
     Ah Bin ce fa gör sem \MySkip #4
     ey sa nem ah
     sen den \MySkip #4
@@ -77,9 +77,9 @@ LyricsOne={
   }
 }
 
-LyricsTwo={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup {
   \fill-line {
@@ -104,14 +104,14 @@ UsulFormMidi = \repeat unfold 12 {
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
 \header {
-  titleUC = \markup {\acemasiranText \besteText}
-  titleLC = \markup {\acemasiranTextLC \besteTextLC}
-  formUC = \besteText
-  formLC = \besteTextLC
+  titleUC = \markup {\AcemAsiranText \BesteText}
+  titleLC = \markup {\AcemAsiranTextLC \BesteTextLC}
+  formUC = \BesteText
+  formLC = \BesteTextLC
   subtitleText = \markup {(Bin cefa görsem ey sanem senden)}
-  composername = \markup {\bestecompText \ZekaiDede \ZekaiDedeDATE}
+  composername = \markup {\BesteCompText \ZekaiDede \ZekaiDedeDATE}
   poetname = \markup {""}
-  usulname = \markup {\UsuluText \muhammesText}
+  usulname = \markup {\UsuluText \MuhammesText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
   dedication = \markup {""}
@@ -121,9 +121,9 @@ UsulFormMidi = \repeat unfold 12 {
 
 \paper {
   ragged-last-bottom = ##f %t is default
-  %between-system-padding = 4\mm %4\mm is default
-  %between-system-space = 20\mm %20\mm is default
-  system-system-spacing #'basic-distance = #14
+  %system-system-spacing.padding = #1 % default
+  %system-system-spacing.basic-distance = #12 % default
+  system-system-spacing.basic-distance = #14
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -144,15 +144,14 @@ UsulFormMidi = \repeat unfold 12 {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverides \MelodyForm
         >>
-        \lyricsto "MelodyForm" \new Lyrics \LyricsOne \LyricsTwo \LyricsThree
-        %\lyricsto "MelodyForm" \new Lyrics \FirstWordstwo
+        \LyricsOne \LyricsTwo \LyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
       ragged-right=##f
       \context { \Score \remove "Bar_number_engraver" }
-      \context { \Lyrics \override LyricText #'font-size = #-0.5 }
+      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   \LyricsPrint

@@ -1,4 +1,4 @@
-\version "2.14.2"
+\version "2.26.0"
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% MAKAM MUSIC-PAPER-SETTINGS BEGIN
@@ -26,11 +26,9 @@ date = #(strftime "%d.%m.%Y" (localtime (current-time)))
 }
 
 \paper {
-  #(define fonts (make-pango-font-tree
-                  "Times New Roman"
-                  "Times New Roman"
-                  "Times New Roman"
-                  (/ 18 19)))
+  property-defaults.fonts.serif = "Times"
+  property-defaults.fonts.sans = "Times"
+  property-defaults.fonts.typewriter = "Times"
 
 
 %%%%% MARGINS...IMPORTANT FOR MY BOOK, TURN ON FOR letter BOOK!!!
@@ -109,9 +107,9 @@ date = #(strftime "%d.%m.%Y" (localtime (current-time)))
   \fill-line
   {
     \line {
-      \on-the-fly #not-first-page \fromproperty #'header:titleLC
-      \on-the-fly #not-first-page "- p"
-      \on-the-fly #not-first-page \fromproperty #'page:page-number-string
+      \unless \on-first-page \fromproperty #'header:titleLC
+      \unless \on-first-page "- p"
+      \unless \on-first-page \fromproperty #'page:page-number-string
       \on-the-fly #skip-two-page-numbers \fromproperty #'page:page-number-string
     }
   }
@@ -121,7 +119,7 @@ date = #(strftime "%d.%m.%Y" (localtime (current-time)))
   {
     \line {
       \on-the-fly #skip-two-page-numbers \fromproperty #'page:page-number-string
-      \on-the-fly #not-first-page \fromproperty #'header:titleLC "- p" \fromproperty #'page:page-number-string
+      \unless \on-first-page \fromproperty #'header:titleLC "- p" \fromproperty #'page:page-number-string
     }
   }
 }

@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 
 \include "makam-DEV.ly"
 \include "makam-includes.ly"
@@ -48,7 +48,7 @@ HaneThree = \relative c' {
 HaneFour = \relative c' {
   \mark \markup {"IV." \HaneText "-" \SenginSemaiText} a'8. f'16 f8. e16 e8. d16 c8. e16 d2
   c8. d16 e8. f16 g8. a16 g8. f16 e8. d16 c8. bfc16
-  a8. a'16 g8. f16 f8. e16 e8. d16 \TupletString \times 2/3 { f8 e d c bfc a}
+  a8. a'16 g8. f16 f8. e16 e8. d16 \TupletString \tuplet 3/2 { f8 e d c bfc a}
   g8. e'16 d8. bfc16 c8. a16 bfc8. g16
   a2-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"
 }
@@ -59,7 +59,7 @@ TheBreaks = { }
 
 MelodyForm = {
   \AksakSemai
-  \key c \ussak
+  \key c \Ussak
   \HaneOne \bar "||" \SectionBreak
   \Teslim \bar "|." \SectionBreak
   \HaneTwo \bar "||" \SectionBreak
@@ -68,11 +68,11 @@ MelodyForm = {
   \HaneFour \bar "||"
 }
 
-LyricsOne={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\lyricsto "MelodyForm" \new Lyrics { _ }}
+LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -83,7 +83,7 @@ usulcreate = {
 
 MelodyFormMidi = {
   \AksakSemai
-  \key c \ussak
+  \key c \Ussak
   \tempo 4=50
   \HaneOne
   \Teslim
@@ -110,14 +110,14 @@ UsulFormMidi = {
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
 \header {
-  titleUC = \markup {\ussakText \SazSemaisiText}
-  titleLC = \markup {\ussakTextLC \SazSemaisiTextLC}
+  titleUC = \markup {\UssakText \SazSemaisiText}
+  titleLC = \markup {\UssakTextLC \SazSemaisiTextLC}
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
   composername = \markup {\MuzikText \NeyzenAzizDede \NeyzenAzizDedeDATE}
   poetname = \markup {""}
-  usulname = \markup {\UsuluText \aksaksemaiText}
+  usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
   dedication = \markup {""}
@@ -127,9 +127,9 @@ UsulFormMidi = {
 
 \paper {
   ragged-last-bottom = ##f %t is default
-  %between-system-padding = 4\mm %4\mm is default
-  %between-system-space = 20\mm %20\mm is default
-  system-system-spacing #'basic-distance = #14
+  %system-system-spacing.padding = #1 % default
+  %system-system-spacing.basic-distance = #12 % default
+  system-system-spacing.basic-distance = #14
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -150,15 +150,14 @@ UsulFormMidi = {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverides \MelodyForm
         >>
-        \lyricsto "MelodyForm" \new Lyrics \LyricsOne \LyricsTwo \LyricsThree
-        %\lyricsto "MelodyForm" \new Lyrics \FirstWordstwo
+        \LyricsOne \LyricsTwo \LyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
       ragged-right=##f
       \context { \Score \remove "Bar_number_engraver" }
-      \context { \Lyrics \override LyricText #'font-size = #-0.5 }
+      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

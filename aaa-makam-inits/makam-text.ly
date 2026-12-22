@@ -4,7 +4,7 @@
   by Adam Good, 2007
 %}
 
-\version "2.14.2"
+\version "2.26.0"
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% LIST OF MAKAM NAMES USING DIACRITICALS

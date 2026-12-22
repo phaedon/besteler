@@ -1,4 +1,4 @@
-\version "2.17.6"
+\version "2.26.0"
 
 %{
 
@@ -84,7 +84,7 @@ makamPitchNames = #`(
 
 %% set pitch names.
 pitchnames = \makamPitchNames 
-#(ly:parser-set-note-names parser makamPitchNames)
+#(ly:parser-set-note-names makamPitchNames)
 
 #(define eksikMirroredSlashedFlat
   (if (defined? 'eksikMirroredSlashedFlat)
@@ -201,11 +201,11 @@ zirefkend=\cargah
 \layout {
   \context {
     \Score
-    \override KeySignature.glyph-name-alist = \makamGlyphs
-    \override Accidental.glyph-name-alist = \makamGlyphs
-    \override AccidentalCautionary.glyph-name-alist = \makamGlyphs
-    \override TrillPitchAccidental.glyph-name-alist = \makamGlyphs
-    \override AmbitusAccidental.glyph-name-alist = \makamGlyphs
+    \override KeySignature.alteration-glyph-name-alist = \makamGlyphs
+    \override Accidental.alteration-glyph-name-alist = \makamGlyphs
+    \override AccidentalCautionary.alteration-glyph-name-alist = \makamGlyphs
+    \override TrillPitchAccidental.alteration-glyph-name-alist = \makamGlyphs
+    \override AmbitusAccidental.alteration-glyph-name-alist = \makamGlyphs
 
     keyAlterationOrder = #`(
        (6 . ,-1/8)(6 . ,-4/8)(6 . ,-5/8)
@@ -222,7 +222,7 @@ zirefkend=\cargah
        (2 . ,4/8)
        )
 
-\override KeySignature #'padding-pairs = #'(
+\override KeySignature.padding-pairs = #'(
     (("accidentals.mirroredflat" . "accidentals.flat.slash") . 0.5)
     (("accidentals.mirroredflat" . "accidentals.mirroredflat") . 0.5)
     (("accidentals.mirroredflat" . "accidentals.sharp") . 0.5)
