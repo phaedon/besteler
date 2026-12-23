@@ -5,3 +5,9 @@ lilypond_library(
     srcs = glob(["*.ily"]),
     visibility = ["//scores:__subpackages__"],
 )
+
+# The website looks up titles and composers here.
+exports_files(
+    ["makam-text.ily"],
+    visibility = ["//:__pkg__", "//site:__pkg__"],
+)

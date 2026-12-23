@@ -1,5 +1,4 @@
 # LilyPond output
-/build/
 /bazel-*
 *.pdf
 *.midi

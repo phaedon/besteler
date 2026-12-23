@@ -9,48 +9,33 @@ plus the shared library of makam, usul and text definitions the scores are built
 
 ## Building
 
-You need **LilyPond 2.26 or newer** and `make`.
+Install [Bazelisk](https://github.com/bazelbuild/bazelisk), which runs the right
+version of [Bazel](https://bazel.build):
 
-    brew install lilypond      # macOS
+    brew install bazelisk      # macOS
 
-On Linux, check `lilypond --version` first, since distribution packages are often
-older. Current binaries for every platform are at <https://lilypond.org/download.html>.
+Bazel then downloads LilyPond itself, on macOS or x86_64 Linux. The website also
+needs `python3`. From anywhere in the repo:
 
-Then, from the top of the repo:
-
-    make            # engrave every score into build/
-    make -j4        # the same, in parallel
-    make check      # rebuild everything, failing on any LilyPond warning
-    make site       # also write build/index.html, linking to every PDF
-    make clean      # delete build/
-
-For a single score:
-
-    make build/instrumental/Ussak_SS-aziz_dede.pdf
-
-or without `make`:
-
-    lilypond scores/instrumental/Ussak_SS-aziz_dede.ly
-
-Run it from the top of the repo, because scores include the shared library as
-`lib/makam-includes.ily`. In [Frescobaldi](https://frescobaldi.org), add the full
-path of the repo to the LilyPond include path in the preferences.
-
-### With Bazel
-
-[Bazel](https://bazel.build) is an alternative to `make` that downloads the right
-LilyPond for you, on macOS or x86_64 Linux. Install
-[Bazelisk](https://github.com/bazelbuild/bazelisk) (`brew install bazelisk`), then:
-
-    bazel build //...                                      # every score
+    bazel build //...                                      # everything
     bazel build //scores/instrumental:Ussak_SS-aziz_dede   # a single score
+    bazel build //:site                                    # the website
 
-PDFs go in `bazel-bin/scores/`, and LilyPond warnings are errors. New scores in
-the existing folders are picked up automatically; a new folder needs a copy of
-`scores/vocal/BUILD.bazel`.
+PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
+`index.html` there to browse every score. LilyPond warnings are errors.
 
-It uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond) with a small
-patch, explained in `MODULE.bazel`. Text fonts still come from your system.
+New scores in the existing folders are picked up automatically. A new folder under
+`scores/` only needs a copy of `scores/vocal/BUILD.bazel`.
+
+The build uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond) with a
+small patch, explained in `MODULE.bazel`. Text fonts still come from your system.
+
+### Editing with Frescobaldi
+
+[Frescobaldi](https://frescobaldi.org) needs its own **LilyPond 2.26 or newer**
+(`brew install lilypond`, or <https://lilypond.org/download.html>). Add the full path
+of the repo to the LilyPond include path in the preferences, because scores include
+the shared library as `lib/makam-includes.ily`.
 
 ## Layout
 
@@ -59,9 +44,8 @@ patch, explained in `MODULE.bazel`. Text fonts still come from your system.
 | `scores/instrumental/` | Peşrev, saz semâîsi, longa |
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
-| `scripts/make_index.py` | Writes the index page for the website |
+| `site/` | Bazel rules for the scores and website, and the index page script |
 | `patches/` | Changes to `rules_lilypond`, for the Bazel build |
-| `build/` | Generated PDFs (not committed) |
 
 The library:
 
@@ -115,7 +99,7 @@ wrong signature, and no warning.
 
 ## Automatic builds
 
-GitHub Actions runs `make check` on every pull request and every push to `master`
+GitHub Actions runs `bazel build //...` on every pull request and every push to `master`
 (see `.github/workflows/scores.yml`).
 
 - **Pull requests:** the PDFs are attached to the workflow run as `scores`.
@@ -125,15 +109,15 @@ New scores appear on the site automatically.
 
 ## Upgrading LilyPond
 
-When a new stable version comes out, commit your work, then:
+Bazel's LilyPond version is set by `rules_lilypond`. Move to a release with the new
+version, or extend `patches/rules_lilypond.patch` to change `LILYPOND_VERSION` and
+the `_INTEGRITY` hashes. Then, with the new LilyPond also installed for its
+`convert-ly`, commit your work and run:
 
     convert-ly -e lib/*.*ly scores/*/*.ly
-    make check
+    bazel build //...
     git diff
 
 `convert-ly` updates old syntax and the `\version` lines, but it can't fix
 everything. Read its "Not smart enough" messages, and look at the PDFs as well:
 some changes alter the output without any warning.
-
-Then update `LILYPOND_VERSION` and `LILYPOND_SHA256` in
-`.github/workflows/scores.yml` so the automatic builds use the same version.
