@@ -64,6 +64,44 @@ _first_line_aspect = aspect(
     },
 )
 
+_NAME_CHARACTERS = "abcdefghijklmnopqrstuvwxyz0123456789-"
+
+def _name_problems(name):
+    """Returns what is wrong with the format of a score's name, if anything."""
+    parts = name.split("_")
+    problems = []
+    if len(parts) < 3:
+        problems.append("it needs a makam, a form and a composer, with underscores between them")
+    if len(parts) > 4:
+        problems.append("it has %d parts, but 4 is the most: use hyphens between the words of one part" % len(parts))
+    if parts[-1] == "a4":
+        problems.append("the ending _a4 is reserved for the A4 version, which is made automatically")
+    for part in parts:
+        if not part:
+            problems.append("it has an underscore with nothing before or after it")
+        elif [c for c in part.elems() if c not in _NAME_CHARACTERS]:
+            problems.append("\"%s\" may only have the letters a-z (lower case, no accents), digits and hyphens" % part)
+        elif part.startswith("-") or part.endswith("-") or "--" in part:
+            problems.append("\"%s\" may only have single hyphens, between words" % part)
+    return problems
+
+def _check_names(names):
+    """Stops the build if any score's name has the wrong format.
+
+    make_index.py checks that the names match what the scores say.
+    """
+    errors = []
+    for name in names:
+        problems = _name_problems(name)
+        if problems:
+            errors.append("\n  - ".join(
+                ["%s/%s.ly" % (native.package_name(), name)] + problems,
+            ))
+    if errors:
+        fail("\n\nScores must be named makam_form_composer.ly:\n\n" +
+             "\n\n".join(errors) +
+             "\n\nSee \"Naming a score\" in README.md.\n")
+
 def score_folder():
     """Makes PDF targets for the .ly files here, plus :scores for the website.
 
@@ -71,6 +109,7 @@ def score_folder():
     """
     sources = native.glob(["*.ly"])
     names = [source.removesuffix(".ly") for source in sources]
+    _check_names(names)
     for name in names:
         lilypond_pdf(
             name = name,

@@ -97,6 +97,11 @@ Files are named `makam_form_composer.ly`, for example
 - If needed, add a fourth part to tell pieces apart: the opening words of a vocal piece
   (`acem-asiran_beste_zekai-dede_bin-cefa-gorsem.ly`), or the version (`as-played`).
 
+The build checks this, on your computer and on pull requests. A name in the wrong
+format stops it straight away. Once the scores are engraved, `bazel build //...` or
+`bazel build //:site` also compares the makam, form and composer with the score's
+`\header` block, and suggests the right name if they differ.
+
 The name becomes the PDF's web address, so renaming a score breaks links to it.
 
 ## Writing a score
