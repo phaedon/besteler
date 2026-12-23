@@ -37,7 +37,7 @@ BarlinesForm = { }
 
 TheBreaks = { }
 
-MelodyForm = { 
+MelodyForm = {
   \AksakSemai
   \key a \tahirbuselik
   \haneone \bar "||" \SectionBreak
@@ -56,8 +56,8 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { 
-%{  \AksakSemaiPattern \break
+usulcreate = {
+  %{  \AksakSemaiPattern \break
   \SenginSemaiPattern%}
 }
 
@@ -71,18 +71,18 @@ MelodyFormMidi = {
   \teslim
   \hanethree
   \teslim
-  
+
   \SenginSemai
   \tempo 4=70
   \hanefour
-  
+
   \AksakSemai
   \tempo 4=60
   \teslim
 }
 
 UsulFormMidi = {
-%{  \repeat unfold 24 { \AksakSemaiPatternMidi }
+  %{  \repeat unfold 24 { \AksakSemaiPatternMidi }
   \repeat unfold 16 { \SenginSemaiPatternMidi }
   \repeat unfold 4 { \AksakSemaiPatternMidi }%}
 }
@@ -125,13 +125,13 @@ UsulFormMidi = {
       }
       \LyricsOne \LyricsTwo \LyricsThree
     >>
-    \layout { 
+    \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" } 
+      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
-%{  \LyricsPrint%}
+  %{  \LyricsPrint%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

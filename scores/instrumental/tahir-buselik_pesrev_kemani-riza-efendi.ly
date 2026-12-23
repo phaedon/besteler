@@ -19,11 +19,12 @@ teslim = \relative c' {
 }
 
 teslimfirstending = \relative c' {
-  a'8 b c d e fb g a 
+  a'8 b c d e fb g a
 }
 
 teslimsecondending = \relative c' {
-  a'4 b16 a b8 a2-\MyRehearse #'(-2.0 . -2.0) "(Fine)"}
+  a'4 b16 a b8 a2-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
+}
 
 hanetwo = \relative c' {
   \mark \markup {"II." \HaneText}
@@ -37,7 +38,7 @@ hanethree = \relative c' {
 
 hanefourA = \relative c' {
   \mark \markup {"IV." \HaneText}
-  c'2 e4 g f2 r8 a g f f8 e4 d8 d c4 b8 c8. e16 d8 c b16 c a b g4 c2 e4 g f2 r8 a g f f e4 db8 e4 f8 fb 
+  c'2 e4 g f2 r8 a g f f8 e4 d8 d c4 b8 c8. e16 d8 c b16 c a b g4 c2 e4 g f2 r8 a g f f e4 db8 e4 f8 fb
 }
 
 hanefourAfirstending = \relative c' {
@@ -49,7 +50,7 @@ hanefourAsecondending = \relative c' {
 }
 
 hanefourB = \relative c' {
-  c''2. b4 a2 g4. d16 e f4 e d cb8 e d2 r8 e16 fb e8 fb g2 c,2 b2 a4 gb 
+  c''2. b4 a2 g4. d16 e f4 e d cb8 e d2 r8 e16 fb e8 fb g2 c,2 b2 a4 gb
 }
 
 hanefourBfirstending = \relative c' {
@@ -58,11 +59,11 @@ hanefourBfirstending = \relative c' {
 
 hanefourBsecondending = \relative c' {
   r8 a'4 b8 c b a gb
-%\nibar "dashed"
-a [b] c [d] e [fb] g [a8]-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
+  %\nibar "dashed"
+  a [b] c [d] e [fb] g [a8]-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = { 
+BarlinesForm = {
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars s1
@@ -81,27 +82,30 @@ BarlinesForm = {
 
 TheBreaks = { }
 
-MelodyForm = { 
+MelodyForm = {
   \Muhammes
   \key a \tahirbuselik
   \haneone \SectionBreak
   \repeat volta 2 { \teslim }
   \alternative {
     {\teslimfirstending \bar ":|."}
-    {\teslimsecondending \bar "|."} }  \SectionBreak
-  
+    {\teslimsecondending \bar "|."}
+  }  \SectionBreak
+
   \hanetwo \bar "||" \SectionBreak
   \hanethree \bar ".|:-||" \SectionBreak
-  
+
   \repeat volta 2 { \hanefourA }
   \alternative {
     {\hanefourAfirstending \bar ":|."}
-    {\hanefourAsecondending \bar ".|:-||"} } \SectionBreak
-  
+    {\hanefourAsecondending \bar ".|:-||"}
+  } \SectionBreak
+
   \repeat volta 2 { \hanefourB }
   \alternative {
     {\hanefourBfirstending \bar ":|."}
-    {\hanefourBsecondending \bar "||"} }
+    {\hanefourBsecondending \bar "||"}
+  }
 }
 
 LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
@@ -112,7 +116,8 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { %\muhammesPattern
+usulcreate = {
+  %\muhammesPattern
 }
 
 MelodyFormMidi = {
@@ -139,10 +144,11 @@ MelodyFormMidi = {
   \hanefourBsecondending
   \teslim
   \teslimfirstending
-  \teslimsecondending 
+  \teslimsecondending
 }
 
-UsulFormMidi = \repeat unfold 8 { %\muhammesPatternMidi
+UsulFormMidi = \repeat unfold 8 {
+  %\muhammesPatternMidi
 }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
@@ -183,13 +189,13 @@ UsulFormMidi = \repeat unfold 8 { %\muhammesPatternMidi
       }
       \LyricsOne \LyricsTwo \LyricsThree
     >>
-    \layout { 
+    \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" } 
+      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
-%{  \LyricsPrint%}
+  %{  \LyricsPrint%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

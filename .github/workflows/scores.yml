@@ -41,6 +41,14 @@ jobs:
         with:
           path: bazel-bin/site/
 
+  # Only warns: untidy scores can still be merged.
+  format:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run tools/format_scores.py --check
+
   # Shows which pages look different from the branch being merged into.
   compare:
     if: github.event_name == 'pull_request'

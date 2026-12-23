@@ -64,7 +64,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and the index page script |
-| `tools/` | The before-and-after comparison of PDFs |
+| `tools/` | The score formatter, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 | `patches/` | Changes to `rules_lilypond`, for the Bazel build |
 
@@ -137,6 +137,20 @@ wrong signature, and no warning.
 | Usul | `\AksakSemai` |
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
+
+### Formatting
+
+To tidy the indentation, braces and trailing spaces of every score (needs
+[uv](https://docs.astral.sh/uv/)):
+
+    tools/format_scores.py
+
+Add file names to format only those. Frescobaldi's own Format command does the same,
+if it's set to indent by two spaces. Pull requests get a warning about scores that
+need formatting, but can still be merged.
+
+Where to break the lines of music is up to you. One bar per line makes mistakes
+easiest to find; in a long usul, one phrase per line may read better.
 
 ## Automatic builds
 
