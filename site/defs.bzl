@@ -4,22 +4,34 @@ load("@rules_lilypond//lilypond:defs.bzl", "lilypond_pdf")
 load("@rules_lilypond//lilypond/private:provider.bzl", "LilyPondProvider")
 
 FirstLineInfo = provider(
-    doc = "Images of the first line of scores.",
-    fields = {"images": "A depset of .preview.svg files."},
+    doc = "Images of the first line of scores, and what made them.",
+    fields = {
+        "images": "A depset of .preview.svg files.",
+        "lilypond": "LilyPond, as a list of FilesToRunProviders.",
+        "library": "A depset of the files that scores include.",
+    },
 )
+
+def _merge(targets):
+    infos = [target[FirstLineInfo] for target in targets]
+    return FirstLineInfo(
+        images = depset(transitive = [info.images for info in infos]),
+        # They're all the same one.
+        lilypond = [info.lilypond[0] for info in infos if info.lilypond][:1],
+        library = depset(transitive = [info.library for info in infos]),
+    )
 
 def _first_line_aspect_impl(target, ctx):
     attr = ctx.rule.attr
     if ctx.rule.kind != "lilypond_pdf":
-        return FirstLineInfo(images = depset(transitive = [
-            src[FirstLineInfo].images
-            for src in getattr(attr, "srcs", [])
-            if FirstLineInfo in src
-        ]))
+        return _merge([src for src in getattr(attr, "srcs", []) if FirstLineInfo in src])
+
+    library = depset(transitive = [dep[LilyPondProvider].includes for dep in attr.deps])
+    lilypond = attr._lilypond[DefaultInfo].files_to_run
 
     # One image per score is enough.
     if target.label.name.endswith("_a4"):
-        return FirstLineInfo(images = depset())
+        return FirstLineInfo(images = depset(), lilypond = [lilypond], library = library)
 
     images = []
     for src in ctx.rule.files.srcs:
@@ -41,16 +53,16 @@ def _first_line_aspect_impl(target, ctx):
         args.add(src)
         ctx.actions.run(
             outputs = [image],
-            inputs = depset([src, ctx.file._settings], transitive = [dep[LilyPondProvider].includes for dep in attr.deps]),
+            inputs = depset([src, ctx.file._settings], transitive = [library]),
             # The same LilyPond that makes the PDF.
-            executable = attr._lilypond[DefaultInfo].files_to_run,
+            executable = lilypond,
             arguments = [args],
             env = {"HOME": "/tmp"},
             mnemonic = "LilyPondFirstLine",
             progress_message = "Rendering first line %{output}",
         )
         images.append(image)
-    return FirstLineInfo(images = depset(images))
+    return FirstLineInfo(images = depset(images), lilypond = [lilypond], library = library)
 
 _first_line_aspect = aspect(
     doc = "Engraves the first line of each score as an image.",
@@ -136,20 +148,66 @@ def score_folder():
         visibility = ["//:__pkg__"],
     )
 
+def _usul_images(ctx, info):
+    """Engraves each usul pattern on the usul page. Returns a folder of images."""
+    sources = ctx.actions.declare_directory(ctx.label.name + "_usuls_ly")
+    args = ctx.actions.args()
+    args.add_all([ctx.file._usuls, ctx.file._notation])
+    args.add_all([sources], expand_directories = False)
+    ctx.actions.run_shell(
+        outputs = [sources],
+        inputs = [ctx.file._usuls, ctx.file._notation],
+        command = 'exec python3 "$@"',
+        arguments = [args],
+        use_default_shell_env = True,
+        mnemonic = "UsulSources",
+        progress_message = "Reading usul patterns",
+    )
+
+    images = ctx.actions.declare_directory(ctx.label.name + "_usuls_svg")
+    args = ctx.actions.args()
+    args.add_all([
+        "--svg",
+        # At the usual level it says that cropping doesn't make PDFs.
+        "--loglevel=ERROR",
+        "-dcrop",
+        "-dno-point-and-click",
+        # Four at a time.
+        "-djob-count=4",
+        "--include",
+        ".",
+        "--output",
+        images.path,
+    ])
+    args.add_all([sources])
+    ctx.actions.run(
+        outputs = [images],
+        inputs = depset([sources], transitive = [info.library]),
+        executable = info.lilypond[0],
+        arguments = [args],
+        env = {"HOME": "/tmp"},
+        mnemonic = "LilyPondUsuls",
+        progress_message = "Engraving usul patterns",
+    )
+    return images
+
 def _score_site_impl(ctx):
+    info = _merge(ctx.attr.scores)
+    usul_images = _usul_images(ctx, info)
+    page_files = [ctx.file._script, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
     out = ctx.actions.declare_directory(ctx.label.name)
     args = ctx.actions.args()
     args.add(ctx.file._script)
     args.add_all([out], expand_directories = False)
-    args.add(ctx.file._texts)
-    images = depset(transitive = [s[FirstLineInfo].images for s in ctx.attr.scores])
+    args.add_all([ctx.file._texts, ctx.file._notation])
+    args.add_all([usul_images], expand_directories = False)
     args.add_all(ctx.files.scores)
-    args.add_all(images)
+    args.add_all(info.images)
     ctx.actions.run_shell(
         outputs = [out],
         inputs = depset(
-            ctx.files.scores + [ctx.file._script, ctx.file._texts],
-            transitive = [images],
+            ctx.files.scores + page_files,
+            transitive = [info.images],
         ),
         command = 'exec python3 "$@"',
         arguments = [args],
@@ -160,7 +218,7 @@ def _score_site_impl(ctx):
     return DefaultInfo(files = depset([out]))
 
 score_site = rule(
-    doc = "Collects PDFs and an index page linking to them in one folder.",
+    doc = "Collects PDFs, an index page linking to them and a page of usuls in one folder.",
     implementation = _score_site_impl,
     attrs = {
         "scores": attr.label_list(
@@ -175,6 +233,19 @@ score_site = rule(
         "_texts": attr.label(
             default = "//lib:makam-text.ily",
             allow_single_file = True,
+        ),
+        "_notation": attr.label(
+            default = "//lib:usul-notation.ily",
+            allow_single_file = True,
+        ),
+        "_usuls": attr.label(
+            default = "//site:usuls.py",
+            allow_single_file = True,
+        ),
+        "_page_files": attr.label_list(
+            doc = "Files that make_index.py expects next to it.",
+            default = ["//site:common.css", "//site:usuls.html", "//site:usuls.py"],
+            allow_files = True,
         ),
     },
 )

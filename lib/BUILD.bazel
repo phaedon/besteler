@@ -6,8 +6,11 @@ lilypond_library(
     visibility = ["//scores:__subpackages__"],
 )
 
-# The website looks up titles and composers here.
+# The website looks up titles, composers and usul patterns here.
 exports_files(
-    ["makam-text.ily"],
+    [
+        "makam-text.ily",
+        "usul-notation.ily",
+    ],
     visibility = ["//:__pkg__", "//site:__pkg__"],
 )

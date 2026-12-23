@@ -1773,22 +1773,24 @@ HaviBars = {
 }
 
 HaviPattern = {
-  \stemUp d2^\DUM  \stemUp d4^\TE \stemDown b_\KE  \bar "|"
-  \stemUp d2^\DUM \stemUp d4^\TE \stemDown b_\KE \bar "|"
-  \stemUp d2^\DUM \stemUp d4^\TE \stemDown b_\KE \stemUp d^\TE \stemDown b_\KE \bar "|"
-  \stemUp d2^\DUM \stemUp d4^\TE \stemDown b_\KE \stemUp d^\TE \stemDown b_\KE \bar "|"
-  \stemUp d2^\DUM \stemDown b_\TEK \bar "|"
-  \stemUp d^\DUM \stemUp d^\DUM \bar "|"
-  \stemUp d4^\TE \stemDown b_\KE \stemUp d^\TE \stemDown b_\KE \bar "|"
+  \drummode {
+    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE  \bar "!"
+    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
+    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
+    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
+    \stemUp kdl2^\DUM \stemDown kdh_\TEK \bar "!"
+    \stemUp kdl^\DUM \stemUp kdl^\DUM \bar "!"
+    \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
 
-  \stemUp d2^\DUM \stemUp d4^\TE \stemDown b_\KE \bar "|"
-  \stemUp d^\DUM \stemUp d^\DUM \stemDown b2 \bar "|"
-  \stemUp d4^\TE \stemDown b_\KE \stemUp d2^\DUM \bar "|"
-  \stemDown b_\TEK \stemUp d4^\TE \stemDown b_\KE \bar "|"
-  \stemUp d^\DUM \stemDown b_\TEK \stemDown b2_\TEK \bar "|"
-  \stemUp d4^\DUM \stemDown b_\TEK \stemDown b2_\TEK \bar "|"
-  \stemUp d4^\DUM \stemDown b_\TEK \stemUp d^\DUM \stemUp d^\DUM \bar "|"
-  \stemDown b2_\TEK \stemUp d4^\TE \stemDown b_\KE \bar "|"
+    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
+    \stemUp kdl^\DUM \stemUp kdl^\DUM \stemDown kdh2_\TEK \bar "!"
+    \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl2^\DUM \bar "!"
+    \stemDown kdh_\TEK \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
+    \stemUp kdl^\DUM \stemDown kdh_\TEK \stemDown kdh2_\TEK \bar "!"
+    \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh2_\TEK \bar "!"
+    \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemUp kdl^\DUM \stemUp kdl^\DUM \bar "!"
+    \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
+  }
 }
 
 %%%%%%%%%%% DarbiFetih %%%%%%%%%%%%%

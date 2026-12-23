@@ -210,8 +210,8 @@ ZeybekTextLC="Zeybek"
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% USUL NAMES USING DIACRITICALS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-AgirAksakText="Ağir Aksak"
-AgirDuyekText="Ağir Düyek"
+AgirAksakText="Ağır Aksak"
+AgirDuyekText="Ağır Düyek"
 AgirSakilText="Ağır Sakîl"
 AgirCenberText="Ağır Çenber"
 AgirHafifText="Ağır Hafîf"
