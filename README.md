@@ -16,11 +16,11 @@ version of [Bazel](https://bazel.build):
 Bazel then downloads LilyPond itself, on macOS or x86_64 Linux. The website also
 needs `python3`. From anywhere in the repo:
 
-    bazel build //...                                      # everything
-    bazel build //scores/instrumental:Ussak_SS-aziz_dede   # a single score
-    bazel build //:site                                    # the website
+    bazel build //...                                                    # everything
+    bazel build //scores/instrumental:ussak_saz-semai_neyzen-aziz-dede   # a single score
+    bazel build //:site                                                  # the website
 
-Every score is made on US Letter paper and, with `-A4` added to its name, on A4. The
+Every score is made on US Letter paper and, with `_a4` added to its name, on A4. The
 build fails if the two have different numbers of pages. To fix that, adjust the
 spacing in the score's `\paper` block.
 
@@ -67,6 +67,21 @@ which ships with LilyPond.
 
 The remaining files are alternative paper settings and experiments that no score
 currently includes.
+
+## Naming a score
+
+Files are named `makam_form_composer.ly`, for example
+`tahir-buselik_saz-semai_kemani-riza-efendi.ly`:
+
+- Use lower-case letters without accents or dots: `ussak`, not `Uşşak`.
+- Put underscores between the parts, and hyphens between the words of one part.
+- Spell everything out. The form is the plain word: `pesrev`, `saz-semai`, `longa`,
+  `beste`.
+- Name the composer as printed on the score.
+- If needed, add a fourth part to tell pieces apart: the opening words of a vocal piece
+  (`acem-asiran_beste_zekai-dede_bin-cefa-gorsem.ly`), or the version (`as-played`).
+
+The name becomes the PDF's web address, so renaming a score breaks links to it.
 
 ## Writing a score
 
