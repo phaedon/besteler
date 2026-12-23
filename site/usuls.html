@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuls – Modal Music Treasury</title>
+<meta name="description" content="The strokes of Turkish usuls, in notation and with sound.">
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --on-accent: #fff; --dum: #3d3c39; --on-dum: #fcfcfb; --tek: #dddbd2; }
+@media (prefers-color-scheme: dark) {
+  :root { --on-accent: #0b0b0b; --dum: #d2d0c6; --on-dum: #1a1a19; --tek: #45443f; }
+}
+h2 { margin: 40px 0 12px; font: 600 19px/1.3 var(--font-ui); }
+nav { margin-bottom: 24px; font: 15px/1.5 var(--font-ui); }
+.meter { font:15px/1.5 var(--font-ui); color:var(--text-secondary); }
+
+.usul { display:block; padding:24px 0; border-top:1px solid var(--gridline); color:inherit; text-decoration:none; }
+.usul:hover b { color:var(--accent); }
+.usul > span { display:flex; justify-content:space-between; gap:16px; margin-bottom:12px; font:15px/1.5 var(--font-ui); color:var(--text-secondary); }
+.usul b { font-size:19px; font-weight:600; color:var(--text-primary); }
+#list { margin-top:32px; }
+
+.controls { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; margin:24px 0; padding:12px 0; background:var(--surface); border-bottom:1px solid var(--gridline); font:15px/1.4 var(--font-ui); }
+#mute { min-width:84px; }
+#play { min-width:80px; background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
+label { display:flex; align-items:center; gap:8px; font:15px/1.4 var(--font-ui); color:var(--text-secondary); }
+output { min-width:5.2em; font-variant-numeric:tabular-nums; color:var(--text-primary); }
+input[type=range] { width:110px; accent-color:var(--accent); }
+
+.score { overflow-x:auto; }
+.score svg { display:block; width:100%; }
+.score text { font-family:Times,"Times New Roman",serif; white-space:pre; }
+.stroke.on { color:var(--accent); } .stroke.on text, .stroke.on path { fill:var(--accent); }
+.stroke.on rect { fill:var(--accent); }
+
+.rows { display:grid; gap:20px; }
+.row { position:relative; display:block; width:100%; height:auto; overflow:visible; font-family:var(--font-ui); }
+.dum { fill:var(--dum); } .tek { fill:var(--tek); }
+.tdum { fill:var(--on-dum); } .ttek { fill:var(--text-primary); }
+.on.dum, .on.tek { fill:var(--accent); } .on.tdum, .on.ttek { fill:var(--on-accent); }
+.tick { stroke:var(--gridline); } .edge { stroke:var(--control); } .num { fill:var(--text-secondary); }
+.hand { stroke:var(--accent); stroke-width:2; }
+#ring { display:block; width:min(100%,460px); margin:0 auto; font-family:var(--font-ui); }
+.now { font:700 44px var(--font-ui); fill:var(--text-primary); text-anchor:middle; }
+.head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:40px 0 16px; }
+.head h2 { margin:0; }
+#scores ul { list-style:none; margin:0; padding:0; color:var(--text-secondary); }
+</style>
+</head>
+<body>
+<main id="list-page">
+<nav><a href="./">All scores</a></nav>
+<h1>Usuls</h1>
+<p>Rhythmic cycles, from the fewest beats to the most. The low drum is above and the high drum below.</p>
+<div id="list"></div>
+</main>
+<main id="usul-page" hidden>
+<nav><a href="#">All usuls</a></nav>
+<h1 id="name"></h1>
+<p class="meter" id="meter"></p>
+<div class="controls">
+<button id="play" type="button">Start</button>
+<button id="mute" type="button">Mute</button>
+<label>Tempo <input id="tempo" type="range"><output id="bpm" for="tempo"></output></label>
+<select id="pattern" aria-label="Pattern"></select>
+<label>Drums <select id="interval"><option value="4/3">4th apart</option><option value="3/2">5th apart</option></select></label>
+</div>
+<div class="score" id="score" tabindex="0" role="region" aria-label="Notation"></div>
+<div class="head"><h2>The cycle</h2><label id="views">View <select id="view"><option value="line">Timeline</option><option value="ring">Circle</option></select></label></div>
+<div class="rows" id="rows"></div>
+<svg id="ring" viewBox="0 0 460 460" role="img" aria-label="The cycle as a circle" hidden></svg>
+<section id="scores"><h2>Scores in this usul</h2><ul></ul></section>
+</main>
+<script>
+const USULS = /*USULS*/;
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs, text) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Times are in beats, the lower number of the time signature. Each stroke is
+// [length, syllable, hand].
+function timed(pattern) {
+  let t = 0;
+  return pattern.strokes.map(([len, syl, hand], i) => { const s = { i, t, len, syl, hand }; t += len; return s; });
+}
+
+// Split the cycle into rows, between groups, with room for the syllables.
+function rowsOf(u, strokes, width) {
+  const need = Math.min(...strokes.map((s) => s.len)) < 1 ? 54 : 27; // pixels per beat
+  const most = Math.max(...u.sections.flat(), Math.floor(width / need));
+  const starts = new Set(strokes.map((s) => s.t)).add(u.beats), rows = [];
+  let begin = 0;
+  for (const groups of u.sections) {
+    let end = begin;
+    const edges = [begin, ...groups.map((g) => (end += g))];
+    const ends = edges.slice(1).filter((t) => starts.has(t)); // never in the middle of a stroke
+    let cuts;
+    // Equal rows if possible, so that what repeats lines up.
+    for (let n = Math.ceil((end - begin) / most); n <= ends.length && !cuts; n++) {
+      const size = (end - begin) / n, equal = Array.from({ length: n + 1 }, (_, i) => begin + i * size);
+      if (equal.slice(1).every((t) => ends.includes(t))) cuts = equal;
+    }
+    if (!cuts) {
+      cuts = [begin];
+      ends.forEach((t, i) => { if (!(ends[i + 1] - cuts.at(-1) <= most)) cuts.push(t); });
+    }
+    for (let i = 1; i < cuts.length; i++)
+      rows.push({ from: cuts[i - 1], n: cuts[i] - cuts[i - 1], edges: edges.filter((t) => t >= cuts[i - 1] && t <= cuts[i]) });
+    begin = end;
+  }
+  return rows;
+}
+
+function drawRow(strokes, { from, n, edges }, full, width, small) {
+  const x = (t) => (t - from) * width / full, H = small ? 40 : 62, lane = small ? 18 : 28;
+  const svg = el("svg", { class: "row", viewBox: `-1 0 ${width + 2} ${small ? H : H + 22}`, "aria-hidden": "true" });
+  for (let t = 0; t <= n; t++) svg.append(el("line", { class: "tick", x1: x(from + t), x2: x(from + t), y1: 0, y2: H }));
+  if (!small) for (let t = 0; t < n; t++)
+    svg.append(el("text", { class: "num", x: x(from + t) + 3, y: H + 16, "font-size": 12 }, from + t + 1));
+  for (const s of strokes) {
+    if (s.t < from || s.t >= from + n) continue;
+    const w = Math.max(3, x(s.t + s.len) - x(s.t) - 3);
+    for (const h of s.hand === "both" ? ["dum", "tek"] : [s.hand]) {
+      const y = h === "dum" ? 1 : H - lane - 1;
+      svg.append(el("rect", { class: `${h} k${s.i}`, x: x(s.t) + 1.5, y, width: w, height: lane, rx: small ? 3 : 5 }));
+      if (small) continue;
+      const size = Math.min(13, (w - 4) / s.syl.length * 1.45); // shrunk to fit short strokes
+      svg.append(el("text", { class: `t${h} k${s.i}`, x: x(s.t) + (size < 13 ? 3 : 5), y: y + 14 + size * 0.35, "font-size": size, "font-weight": 600 }, s.syl));
+    }
+  }
+  for (const t of edges) svg.append(el("line", { class: "edge", x1: x(t), x2: x(t), y1: -3, y2: H + 3 }));
+  return svg;
+}
+
+function drawRing(u, strokes) {
+  const ring = $("ring"); ring.replaceChildren();
+  const at = (t, r) => { const a = t / u.beats * 2 * Math.PI - Math.PI / 2; return [230 + r * Math.cos(a), 230 + r * Math.sin(a)]; };
+  const line = (cls, t, a, b) => { const [x1, y1] = at(t, a), [x2, y2] = at(t, b); return el("line", { class: cls, x1, y1, x2, y2 }); };
+  for (let t = 0; t < u.beats; t++) ring.append(line("tick", t, 92, 176));
+  let t = 0; for (const g of u.sections.flat()) { ring.append(line("edge", t, 84, 184)); t += g; }
+  for (const s of strokes) for (const h of s.hand === "both" ? ["dum", "tek"] : [s.hand]) {
+    const r = h === "dum" ? 158 : 112, gap = 1.6 / r, wide = 17;
+    const a = s.t, b = s.t + s.len - gap * u.beats / (2 * Math.PI);
+    const big = b - a > u.beats / 2 ? 1 : 0, p = (q) => q.map((v) => v.toFixed(1)).join(" ");
+    ring.append(el("path", { class: `${h} k${s.i}`, d: `M${p(at(a, r + wide))}A${r + wide} ${r + wide} 0 ${big} 1 ${p(at(b, r + wide))}L${p(at(b, r - wide))}A${r - wide} ${r - wide} 0 ${big} 0 ${p(at(a, r - wide))}Z` }));
+  }
+  for (const s of strokes) {
+    const [x, y] = at(s.t + s.len / 2, 204);
+    ring.append(el("text", { class: `num k${s.i}`, x, y: y + 5, "text-anchor": "middle", "font-size": 15 }, s.syl));
+  }
+  const hand = el("line", { class: "hand", x1: 230, y1: 140, x2: 230, y2: 48 }); ring.append(hand);
+  const now = el("text", { class: "now", x: 230, y: 245 }); ring.append(now);
+  return (t, s) => { hand.setAttribute("transform", `rotate(${t / u.beats * 360} 230 230)`); now.textContent = s ? s.syl : ""; };
+}
+
+let usul, strokes, places = [], turn, pos = 0, playing = false, lit = -1;
+
+function draw() {
+  const p = usul.patterns[$("pattern").value];
+  strokes = timed(p);
+  $("score").innerHTML = p.image;
+  const svg = $("score").querySelector("svg"), size = svg.viewBox.baseVal.width;
+  svg.style.maxWidth = `${size * 8}px`; svg.style.minWidth = `${size * 5}px`;
+  layout(); lit = -1; show();
+}
+function layout() {
+  const box = $("rows"), width = $("usul-page").clientWidth;
+  const rows = rowsOf(usul, strokes, width);
+  const full = Math.max(...rows.map((r) => r.n));
+  places = rows.map((r) => {
+    const svg = drawRow(strokes, r, full, width), hand = el("line", { class: "hand", y1: -6, y2: 68 });
+    svg.append(hand);
+    return { ...r, hand, scale: width / full, svg };
+  });
+  box.replaceChildren(...places.map((p) => p.svg));
+  turn = drawRing(usul, strokes);
+  const short = usul.beats <= 16; // longer ones don't fit around a circle
+  $("views").hidden = !short;
+  const ring = short && $("view").value === "ring"; box.hidden = ring; $("ring").toggleAttribute("hidden", !ring);
+  lit = -1;
+}
+function show() {
+  const s = strokes.findLast((s) => s.t <= pos + 1e-9), started = playing || pos > 0;
+  const t = calm.matches && s ? s.t : pos;
+  for (const p of places) {
+    const here = started && t >= p.from && t < p.from + p.n;
+    p.hand.style.visibility = here ? "" : "hidden";
+    if (here) p.hand.setAttribute("transform", `translate(${(t - p.from) * p.scale} 0)`);
+  }
+  turn(t, started ? s : null);
+  const now = started ? s.i : -1;
+  if (now === lit) return;
+  for (const e of document.querySelectorAll("#usul-page .on")) e.classList.remove("on");
+  if (now >= 0) for (const e of document.querySelectorAll(`#usul-page .k${now}`)) e.classList.add("on");
+  lit = now;
+}
+// The drums. Each is a small kettledrum: overtones in a kettledrum's proportions
+// that fade at their own speeds, a slight drop in pitch, and the click of the stick.
+const DUM_PITCH = 165; // Hz, about E3
+const PARTIALS = [ // [ratio, level, how long it rings]
+  [0.85, 0.5, 0.25], [1, 1, 1], [1.5, 0.55, 0.8], [1.72, 0.25, 0.2], [1.99, 0.34, 0.6],
+  [2.44, 0.22, 0.45], [2.9, 0.14, 0.35], [3.46, 0.1, 0.2], [4.2, 0.06, 0.15]];
+const WEIGHT = { "Düm": 1, "Tek": 0.9, "Teek": 0.9, "Hek": 0.9, "Kâ": 0.7, "Ta": 0.5 }; // all others: 0.55
+
+function drum(rate, pitch, { ring, bright, click }, seed) {
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const out = new Float32Array(Math.ceil(rate * ring * 5)), detune = 1 + (random() - 0.5) * 0.006;
+  for (const [ratio, level, length] of PARTIALS) {
+    const size = level * bright ** (ratio - 1) * (0.85 + 0.3 * random()), fade = ring * length;
+    let phase = random() * 0.6;
+    for (let i = 0; i < out.length; i++) {
+      const t = i / rate;
+      phase += 2 * Math.PI * pitch * detune * ratio * (1 + 0.05 * Math.exp(-t / 0.018)) / rate;
+      out[i] += size * Math.sin(phase) * Math.exp(-t / fade) * Math.min(1, t / 0.0015);
+    }
+  }
+  let low = 0, slow = 0;
+  for (let i = 0; i < rate * 0.04; i++) { // the stick on the skin
+    const noise = random() * 2 - 1; low += 0.45 * (noise - low); slow += 0.12 * (low - slow);
+    out[i] += click * (low - slow) * Math.exp(-i / rate / 0.005) * Math.min(1, i / rate / 0.0004);
+  }
+  const peak = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0), tail = rate * 0.02;
+  for (let i = 0; i < out.length; i++) out[i] *= 0.8 / peak * Math.min(1, (out.length - i) / tail);
+  return out;
+}
+function drumKit(ctx, interval) {
+  const make = (pitch, tone) => [1, 2, 3].map((n) => {
+    const data = drum(ctx.sampleRate, pitch, tone, n * 7919), b = ctx.createBuffer(1, data.length, ctx.sampleRate);
+    b.copyToChannel(data, 0); return b;
+  });
+  return { dum: make(DUM_PITCH, { ring: 0.24, bright: 0.75, click: 1.6 }), tek: make(DUM_PITCH * interval, { ring: 0.13, bright: 1.05, click: 2.6 }) };
+}
+function strike(ctx, kit, to, s, time, n) {
+  return (s.hand === "both" ? ["dum", "tek"] : [s.hand]).map((h) => {
+    const src = ctx.createBufferSource(), soft = ctx.createBiquadFilter(), gain = ctx.createGain(), w = WEIGHT[s.syl] ?? 0.55;
+    src.buffer = kit[h][n % 3]; soft.type = "lowpass"; soft.Q.value = 0; soft.frequency.value = 900 + 8000 * w * w; // lighter strokes are also duller
+    gain.gain.value = w; src.connect(soft).connect(gain).connect(to); src.start(time);
+    return src;
+  });
+}
+
+// One clock, the sound card's, moves both the marker and the drums.
+let audio, out, kits = {}, ringing = new Set(), origin, next, timer;
+const speed = () => $("tempo").value / 60; // beats per second
+const at = (time) => origin.pos + (time - origin.time) * origin.speed;
+const kit = () => { const [a, b] = $("interval").value.split("/"); return kits[a + b] ??= drumKit(audio, a / b); };
+const due = (n) => Math.floor(n / strokes.length) * usul.beats + strokes[n % strokes.length].t;
+
+function schedule() {
+  const now = audio.currentTime, ahead = document.hidden ? 1.5 : 0.12; // hidden pages get fewer turns
+  for (;; next++) {
+    const time = origin.time + (due(next) - origin.pos) / origin.speed;
+    if (time > now + ahead) return;
+    if (time < now - 0.04) continue;
+    for (const src of strike(audio, kit(), out, strokes[next % strokes.length], Math.max(time, now), next)) {
+      ringing.add(src); src.onended = () => ringing.delete(src);
+    }
+  }
+}
+function hush() { for (const src of ringing) src.stop(); ringing.clear(); }
+function restart() { // after a change of pattern
+  hush(); const p = at(audio.currentTime);
+  next = Math.max(0, Math.floor(p / usul.beats)) * strokes.length;
+  while (due(next) < p - 1e-6) next++;
+  schedule();
+}
+function frame() {
+  if (!playing) return;
+  pos = Math.max(0, at(audio.currentTime - (audio.outputLatency || 0))) % usul.beats;
+  show(); requestAnimationFrame(frame);
+}
+async function play(on) {
+  $("play").textContent = on ? "Stop" : "Start";
+  if (!on) { playing = false; clearInterval(timer); hush(); pos = 0; if (strokes) show(); return; }
+  if (!audio) { audio = new AudioContext(); out = audio.createGain(); out.connect(audio.destination); mute(muted); }
+  kit(); playing = true;
+  await audio.resume();
+  if (!playing) return;
+  origin = { time: audio.currentTime + 0.1, pos: 0, speed: speed() }; next = 0;
+  clearInterval(timer); timer = setInterval(schedule, 25); schedule(); requestAnimationFrame(frame);
+}
+let muted = false;
+function mute(on) { muted = on; $("mute").textContent = on ? "Unmute" : "Mute"; if (out) out.gain.setTargetAtTime(on ? 0 : 0.5, audio.currentTime, 0.01); }
+function route() {
+  const u = USULS.find((u) => "#" + u.id === location.hash);
+  play(false); $("list-page").hidden = !!u; $("usul-page").hidden = !u;
+  if (!u) { document.title = "Usuls – Modal Music Treasury"; return; }
+  usul = u; scrollTo(0, 0);
+  $("name").textContent = u.name;
+  document.title = `${u.name} – Modal Music Treasury`;
+  const parts = u.sections.length > 1 ? u.sections.map((s) => s.reduce((a, b) => a + b)) : u.sections[0];
+  $("meter").textContent = u.time + (parts.length > 1 ? " · " + parts.join(" + ") : "");
+  const t = $("tempo"); [t.min, t.max, t.value] = u.unit === 8 ? [60, 320, 180] : [30, 160, 70]; bpm();
+  $("pattern").replaceChildren(...u.patterns.map((p, i) => new Option(p.label, i)));
+  $("scores").hidden = !u.scores.length;
+  $("scores").querySelector("ul").replaceChildren(...u.scores.map((s) => {
+    const li = document.createElement("li"), title = document.createElement("a"), letter = document.createElement("a");
+    title.href = encodeURI(s.a4); title.textContent = s.title;
+    letter.href = encodeURI(s.letter); letter.textContent = "US Letter";
+    li.append(title, s.credit ? ` · ${s.credit} · ` : " · ", letter);
+    return li;
+  }));
+  draw();
+}
+const bpm = () => { $("bpm").textContent = `${{ 8: "♪", 4: "♩", 2: "half" }[usul.unit]} = ${$("tempo").value}`; };
+
+const edgesOf = (u) => { let t = 0; return [0, ...u.sections.flat().map((g) => (t += g))]; };
+function list() {
+  const width = document.body.clientWidth - 32;
+  $("list").replaceChildren(...USULS.map((u) => {
+    const a = document.createElement("a"); a.className = "usul"; a.href = "#" + u.id;
+    const top = document.createElement("span"), b = document.createElement("b");
+    b.textContent = u.name; top.append(b, u.time);
+    a.append(top, drawRow(timed(u.patterns[0]), { from: 0, n: u.beats, edges: edgesOf(u) }, u.beats, width, true));
+    return a;
+  }));
+}
+$("play").onclick = () => play(!playing);
+$("mute").onclick = () => mute(!muted);
+$("tempo").oninput = () => {
+  bpm();
+  if (playing && origin) { const time = audio.currentTime; origin = { pos: at(time), time, speed: speed() }; }
+};
+document.addEventListener("visibilitychange", () => { if (playing && origin) schedule(); });
+$("pattern").onchange = () => { draw(); if (playing && origin) restart(); };
+$("view").onchange = () => { layout(); show(); };
+addEventListener("hashchange", route);
+addEventListener("resize", () => { list(); if (usul && location.hash) { layout(); show(); } });
+list(); route();
+</script>
+</body>
+</html>

@@ -63,7 +63,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/instrumental/` | Peşrev, saz semâîsi, longa |
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
-| `site/` | Bazel rules for the scores and website, and the index page script |
+| `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `tools/` | The score formatter, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 | `patches/` | Changes to `rules_lilypond`, for the Bazel build |
@@ -165,6 +165,17 @@ GitHub Actions runs `bazel build //...` on every pull request and every push to 
 New scores appear on the site automatically, with an image of their first line. The
 makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
+
+### The usul page
+
+`usuls.html` shows and plays the drum patterns in `lib/usul-notation.ily`: correct a
+pattern there, and the notation, timeline and sound all follow. To add an usul, write
+its pattern like the others there, then add a line to `USULS` in `site/usuls.py`. The
+build stops if a pattern doesn't add up to its time signature.
+
+Some usuls in the library aren't on the page, because they have no pattern yet or only
+a copy of another usul's: Beste Devr-i Revân, Darb-ı Fetîh, Darbeyn, Evsat, Karşılama,
+Lenk Fahte, Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
 
 ## Seeing what changed
 

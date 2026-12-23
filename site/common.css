@@ -1,0 +1,33 @@
+/* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb;
+  --surface-raised: #f4f3ef;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --gridline: #e1e0d9;
+  --control: #898781;
+  --accent: #2a78d6;
+  --font-prose: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-raised: #242422;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --gridline: #2c2c2a;
+    --accent: #5598e7;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 792px; padding: 48px 16px 64px; background: var(--surface); color: var(--text-primary); font: 18px/1.6 var(--font-prose); -webkit-font-smoothing: antialiased; }
+h1 { margin: 0 0 12px; font: 700 clamp(30px, 6vw, 42px)/1.2 var(--font-ui); letter-spacing: -.01em; }
+p { margin: 0; color: var(--text-secondary); }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+button, select { height: 40px; padding: 0 10px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: 16px var(--font-ui); cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }

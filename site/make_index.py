@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the website: every PDF, plus index.html linking to them.
+"""Write the website: every PDF, index.html linking to them, and usuls.html.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_TEXT SCORE.ly... SCORE.pdf... SCORE.preview.svg...
+Usage: make_index.py OUTPUT_DIR MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
 
 Bazel runs this; see defs.bzl.
 
@@ -17,7 +17,9 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-OUT, MAKAM_TEXT, *FILES = map(Path, sys.argv[1:])
+import usuls
+
+OUT, MAKAM_TEXT, USUL_NOTATION, USUL_IMAGES, *FILES = map(Path, sys.argv[1:])
 
 TEXTS = dict(
     re.findall(
@@ -126,10 +128,16 @@ def first_line(svg):
     return re.sub(r' width="[^"]*" height="[^"]*"', ' aria-hidden="true"', svg, count=1)
 
 
+USULS = usuls.read(USUL_NOTATION)
+USUL_IDS = {html.escape(TEXTS[u["name"] + "Text"]): usuls.usul_id(u["name"]) for u in USULS}
+
+
 def entry(score):
     data = " ".join(f'data-{key}="{html.escape(score[key])}"' for key in FILTERS)
-    details = [score["credit"], score["usul"], score["subtitle"]]
-    details = " · ".join(html.escape(d) for d in details if d)
+    credit, usul, subtitle = (html.escape(score[key]) for key in ("credit", "usul", "subtitle"))
+    if usul in USUL_IDS:
+        usul = f'<a href="usuls.html#{USUL_IDS[usul]}">{usul}</a>'
+    details = " · ".join(d for d in (credit, usul, subtitle) if d)
     a4, letter = quote(score["a4"]), quote(score["letter"])
     return (
         f'<li {data}><a class="score" href="{a4}">{html.escape(score["title"])}'
@@ -193,44 +201,12 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modal Music Treasury</title>
 <meta name="description" content="Makam and related music from Turkey, Greece, the Balkans and their neighbours. Scores in A4 and US Letter.">
+<link rel="stylesheet" href="common.css">
 <style>
-/* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
-:root {
-  color-scheme: light;
-  --surface: #fcfcfb;
-  --surface-raised: #f4f3ef;
-  --text-primary: #0b0b0b;
-  --text-secondary: #52514e;
-  --gridline: #e1e0d9;
-  --control: #898781;
-  --accent: #2a78d6;
-  --font-prose: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface: #1a1a19;
-    --surface-raised: #242422;
-    --text-primary: #f0efec;
-    --text-secondary: #c3c2b7;
-    --gridline: #2c2c2a;
-    --accent: #5598e7;
-  }
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0 auto; max-width: 792px; padding: 48px 16px 64px; background: var(--surface); color: var(--text-primary); font: 18px/1.6 var(--font-prose); -webkit-font-smoothing: antialiased; }
-h1 { margin: 0 0 12px; font: 700 clamp(30px, 6vw, 42px)/1.2 var(--font-ui); letter-spacing: -.01em; }
-p { margin: 0; color: var(--text-secondary); }
-a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
 form { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; font: 14px/1.4 var(--font-ui); }
 label { flex: 1 1 150px; min-width: 0; color: var(--text-secondary); }
-select, button { height: 40px; padding: 0 10px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: 16px var(--font-ui); }
 select { display: block; width: 100%%; margin-top: 4px; }
-button { align-self: end; cursor: pointer; }
+button { align-self: end; }
 #none { margin-top: 32px; }
 
 ul { list-style: none; margin: 32px 0 0; padding: 0; }
@@ -241,9 +217,10 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .line svg { display: block; width: 100%%; min-width: 544px; }
 .line text { font-weight: 400; letter-spacing: 0; font-family: Times, "Times New Roman", serif; white-space: pre; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
+.about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }
 .sizes a { padding: 4px 12px; border: 1px solid var(--gridline); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font-size: 14px; text-decoration: none; white-space: nowrap; }
-.sizes a:hover, button:hover, select:hover { border-color: var(--accent); }
+.sizes a:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -253,6 +230,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 <a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
 <p>Many of these scores, and the notation library behind them, are the work of
 <a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.</p>
+<p>There’s also a <a href="usuls.html">guide to the usuls</a>, with sound.</p>
 <form hidden>
 %(menus)s
 <button type="reset">Show all</button>
@@ -309,5 +287,18 @@ load();
         "menus": "\n".join(menu(key, label) for key, label in FILTERS.items()),
         "items": "\n".join(map(entry, SCORES)),
     },
+    encoding="utf-8",
+)
+
+SITE = Path(__file__).parent
+shutil.copyfile(SITE / "common.css", OUT / "common.css")
+(OUT / "usuls.html").write_text(
+    usuls.page(
+        (SITE / "usuls.html").read_text(encoding="utf-8"),
+        USULS,
+        {f.name.removesuffix(".cropped.svg"): f.read_text(encoding="utf-8") for f in USUL_IMAGES.glob("*.cropped.svg")},
+        TEXTS,
+        SCORES,
+    ),
     encoding="utf-8",
 )
