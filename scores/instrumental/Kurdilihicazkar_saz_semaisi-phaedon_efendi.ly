@@ -13,30 +13,30 @@ haneone = \relative c' {
   g''4 f8 g4 c16 bfk afk bfk g4 r8
   d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d
   bfk'4 a8   bfk16 c bfk8   a16 bfk a8  g8 fb efb
-  d8 c4 g'8 d efc16 f efc f g4 r8
+  d4 c8 g'8 d efc16 f efc f g4 r8
 }
 
 teslim = \relative c' {
   \CustomSegno "Teslim" ""
-  g''16 afk g8 f efk8. d16 efk8 f g16 afk g f efk f
+  g''16 afk g8 f efk8. d16 efk8 f g16 afk32 g f16 efk d c
   d8 bfk' afk g f16 efk d16 c bfk d c4 r8
   bfk8 c d  \tuplet 3/2 {efk d c}  \tuplet 3/2 {bfk afk g} afk8 g f
-  g8 efk'16 d c8 d8 c16 bfk c8 bfk16 afk g4 r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
+  g8 efk'16 d c8 bfk16 d c d bfk afk afk g g4 r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
 hanetwo = \relative c' {
   \mark \markup {"II." \HaneText}
-  bfc''16 c bfc afb g fb g8 fb g afb g fb efb
-  afb4. fb4 g efb4.
-  d4 afb'8 g fb16 efb d16 c bfc d c8 bfc16 afb g8
-  g8 bfc16 c d bfc c8. d16 efc f efc f g4 r8-\MySegno #'(-0.0 . -0.0)
+  g''4 bfc16 c bfc afb g fb g8 afb g fb efb
+  afb4. fb4 g efb r8
+  d4 afb'8 g fb16 efb d16 c bfc d c8 bfc afb
+  g16 afb bfc c d bfc c8. d16 efc f efc f g4 r8-\MySegno #'(-0.0 . -0.0)
 }
 
 hanethree = \relative c' {
   \mark \markup {"III." \HaneText}
-  c''8 bfk afk g4 c16 bfk afc bfk c8 dfb efc
-  g8 f efc d8. c16 dfb16 c bfk a bfk4 r8
-  bfk16 afc g afc g f efc8. cfc'16 bfk8 afc g8 f efc
+  bfk''4 afk16 g g4 c16 bfk afc bfk c8 dfb efc
+  f8. g16 efc dfb c8. bfk16 dfb16 c bfk a bfk4 r8
+  bfk16 afc g afc g f efc8 cfc' bfk8 afc g4 f16 efc
   f4 d8 efc16 f efc8 f16 g f8 g4 r8-\MySegno #'(-0.0 . -0.0)
 }
 
@@ -44,14 +44,14 @@ hanefour = \relative c' {
   \mark \markup {"IV." \HaneText "- Sengin Semâi"}
 
   \repeat volta 2 {
-    bfk'4 efk d8 efk g f16 efk efk4 r4
+    bfk'4 efk d8 efk g f16 efk efk4. r8
     d8 g f16 g32 afk g16 f efk d c d bfk4 c16 d32 efk d16 c c4
-    afk'8 g16 f f4 bfk8 afk16 g d'8 c16 bfk c4 r4
+    afk'8 g16 f f4 bfk8 afk16 g d'8 c16 bfk c4. r8
   }
 
   \alternative {
     {  c,16 d efk g f efk d c \tuplet 3/2 {bfk16 c d} \tuplet 3/2 {efk16 d c} bfk16 afk afk g g8 f g afc }
-    {  efk'16 d c d c4 g'8 d efc16 f efc f g4 r4-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"}
+    {  bfk'8 afk g f g d efc16 f efc f g4. r8-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"}
   }
 
 }
