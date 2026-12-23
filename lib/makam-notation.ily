@@ -81,6 +81,12 @@ MyVolta = #(define-music-function (marktext) (markup?)
 ))
 #})
 
+% Like \MyVolta, for an ending that directly follows another: closes that one first.
+MyVoltaNext = #(define-music-function (marktext) (markup?)
+  #{
+    \set Score.repeatCommands = #(list '(volta #f) (list 'volta marktext))
+  #})
+
 MyVoltaOff = { \set Score.repeatCommands = #'((volta #f)) }
 
 #(define-public (bracket-stencils grob)
