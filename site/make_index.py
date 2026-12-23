@@ -59,7 +59,8 @@ def read_score(score):
     form = header_field(source, "formLC")
     credit = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
     return {
-        "pdf": f"{score.parent.name}/{score.stem}.pdf",
+        "letter": f"{score.parent.name}/{score.stem}.pdf",
+        "a4": f"{score.parent.name}/{score.stem}-A4.pdf",
         "title": title,
         "makam": title.removesuffix(form).strip() if form else "",
         # A title says "Uşşak Peşrevi"; on its own the form is a "Peşrev".
@@ -83,9 +84,10 @@ def entry(score):
     details = [score["credit"], score["usul"], score["subtitle"]]
     details = " · ".join(html.escape(d) for d in details if d)
     return (
-        f'<li {data}><a href="{quote(score["pdf"])}">{html.escape(score["title"])}'
-        f'<span class="line">{first_line(IMAGES[score["pdf"]])}</span></a>'
-        f"<small>{details}</small></li>"
+        f'<li {data}><a href="{quote(score["a4"])}">{html.escape(score["title"])}'
+        f'<span class="line">{first_line(IMAGES[score["letter"]])}</span></a>'
+        f'<small>{details}<br><a href="{quote(score["a4"])}">A4</a> · '
+        f'<a href="{quote(score["letter"])}">US Letter</a></small></li>'
     )
 
 
@@ -111,7 +113,20 @@ for file in FILES:
     else:
         (OUT / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(file, OUT / path)
-SCORES.sort(key=lambda s: (turkish_order(s["title"]), s["pdf"]))
+
+
+def page_count(pdf):
+    pages = len(re.findall(rb"/Type\s*/Page\b", (OUT / pdf).read_bytes()))
+    return pages or sys.exit(f"{pdf}: can't count the pages")
+
+
+# Catches a line or two spilling onto an extra page in only one of the sizes.
+for score in SCORES:
+    a4, letter = page_count(score["a4"]), page_count(score["letter"])
+    if a4 != letter:
+        sys.exit(f"{score['title']}: {a4} pages on A4 but {letter} on US Letter")
+
+SCORES.sort(key=lambda s: (turkish_order(s["title"]), s["letter"]))
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">

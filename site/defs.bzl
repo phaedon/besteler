@@ -17,6 +17,10 @@ def _first_line_aspect_impl(target, ctx):
             if FirstLineInfo in src
         ]))
 
+    # One image per score is enough.
+    if target.label.name.endswith("-A4"):
+        return FirstLineInfo(images = depset())
+
     images = []
     for src in ctx.rule.files.srcs:
         name = src.basename.removesuffix(".ly")
@@ -61,7 +65,10 @@ _first_line_aspect = aspect(
 )
 
 def score_folder():
-    """Makes one PDF target per .ly file here, plus :scores for the website."""
+    """Makes PDF targets for the .ly files here, plus :scores for the website.
+
+    x.ly gives :x on US Letter paper and :x-A4 on A4.
+    """
     sources = native.glob(["*.ly"])
     names = [source.removesuffix(".ly") for source in sources]
     for name in names:
@@ -70,9 +77,23 @@ def score_folder():
             srcs = [name + ".ly"],
             deps = ["//lib"],
         )
+
+        # The same score, on A4. Adding to its first line keeps the line numbers
+        # in error messages right.
+        native.genrule(
+            name = name + "-A4_source",
+            srcs = [name + ".ly"],
+            outs = [name + "-A4.ly"],
+            cmd = "(printf '#(define paperSize \"a4\") '; cat $<) > $@",
+        )
+        lilypond_pdf(
+            name = name + "-A4",
+            srcs = [name + "-A4.ly"],
+            deps = ["//lib"],
+        )
     native.filegroup(
         name = "scores",
-        srcs = sources + names,
+        srcs = sources + names + [name + "-A4" for name in names],
         visibility = ["//:__pkg__"],
     )
 
