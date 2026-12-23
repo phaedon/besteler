@@ -83,12 +83,14 @@ def entry(score):
     data = " ".join(f'data-{key}="{html.escape(score[key])}"' for key in FILTERS)
     details = [score["credit"], score["usul"], score["subtitle"]]
     details = " · ".join(html.escape(d) for d in details if d)
+    a4, letter = quote(score["a4"]), quote(score["letter"])
     return (
-        f'<li {data}><a href="{quote(score["a4"])}">{html.escape(score["title"])}'
+        f'<li {data}><a class="score" href="{a4}">{html.escape(score["title"])}'
         f'<span class="line">{first_line(IMAGES[score["letter"]])}</span></a>'
-        f'<small>{details}<br><a href="{quote(score["a4"])}">🌍 A4</a> · '
+        f'<div class="about"><span>{details}</span>'
         # Windows shows the flag as "US", which still reads well.
-        f'<a href="{quote(score["letter"])}">🇺🇸 Letter</a></small></li>'
+        f'<span class="sizes"><a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a></span>'
+        "</div></li>"
     )
 
 
@@ -136,20 +138,56 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>besteler</title>
 <style>
-:root { color-scheme: light dark; }
-body { font: 1.1rem/1.5 Georgia, "Times New Roman", serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
-h1 { font-weight: normal; }
-form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 2rem 0 1rem; }
-label { font-size: .85rem; }
-select { display: block; font: inherit; font-size: 1rem; max-width: 100%%; }
-button { font: inherit; font-size: 1rem; align-self: end; }
-ul { list-style: none; padding: 0; }
-li { margin: 0 0 2rem; }
-small { opacity: .75; }
+/* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb;
+  --surface-raised: #f4f3ef;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --gridline: #e1e0d9;
+  --control: #898781;
+  --accent: #2a78d6;
+  --font-prose: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-raised: #242422;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --gridline: #2c2c2a;
+    --accent: #5598e7;
+  }
+}
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-.line { display: block; overflow-x: auto; margin: .5rem 0 .25rem; color: CanvasText; }
-.line svg { display: block; width: 100%%; min-width: 34rem; }
-.line text { font-family: Times, "Times New Roman", serif; white-space: pre; }
+body { margin: 0 auto; max-width: 792px; padding: 48px 16px 64px; background: var(--surface); color: var(--text-primary); font: 18px/1.6 var(--font-prose); -webkit-font-smoothing: antialiased; }
+h1 { margin: 0 0 12px; font: 700 clamp(30px, 6vw, 42px)/1.2 var(--font-ui); letter-spacing: -.01em; }
+p { margin: 0; color: var(--text-secondary); }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+form { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; font: 14px/1.4 var(--font-ui); }
+label { flex: 1 1 150px; min-width: 0; color: var(--text-secondary); }
+select, button { height: 40px; padding: 0 10px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: 16px var(--font-ui); }
+select { display: block; width: 100%%; margin-top: 4px; }
+button { align-self: end; cursor: pointer; }
+#none { margin-top: 32px; }
+
+ul { list-style: none; margin: 32px 0 0; padding: 0; }
+li { padding: 24px 0; border-top: 1px solid var(--gridline); }
+.score { color: inherit; font: 600 19px/1.3 var(--font-ui); letter-spacing: -.01em; text-decoration: none; }
+.score:hover { color: var(--accent); }
+.line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
+.line svg { display: block; width: 100%%; min-width: 544px; }
+.line text { font-weight: 400; letter-spacing: 0; font-family: Times, "Times New Roman", serif; white-space: pre; }
+.about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
+.sizes { display: flex; gap: 8px; }
+.sizes a { padding: 4px 12px; border: 1px solid var(--gridline); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.sizes a:hover, button:hover, select:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
