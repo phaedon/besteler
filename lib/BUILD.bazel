@@ -1,0 +1,7 @@
+load("@rules_lilypond//lilypond:defs.bzl", "lilypond_library")
+
+lilypond_library(
+    name = "lib",
+    srcs = glob(["*.ily"]),
+    visibility = ["//scores:__subpackages__"],
+)

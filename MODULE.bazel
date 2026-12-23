@@ -1,0 +1,12 @@
+module(name = "besteler")
+
+bazel_dep(name = "rules_lilypond", version = "0.1.0")
+
+# Lets lilypond_library take .ily files, and adds macOS support. Remove once
+# these are in a rules_lilypond release:
+# https://github.com/rpwoodbu/rules_lilypond/pull/2
+single_version_override(
+    module_name = "rules_lilypond",
+    patch_strip = 1,
+    patches = ["//patches:rules_lilypond.patch"],
+)
