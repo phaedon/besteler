@@ -49,6 +49,7 @@ the shared library as `lib/makam-includes.ily`.
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and the index page script |
 | `tools/` | The before-and-after comparison of PDFs |
+| `docs/` | Images for this README |
 | `patches/` | Changes to `rules_lilypond`, for the Bazel build |
 
 The library:
@@ -107,12 +108,41 @@ GitHub Actions runs `bazel build //...` on every pull request and every push to 
 (see `.github/workflows/scores.yml`).
 
 - **Pull requests:** the PDFs are attached to the workflow run as `scores`, and a
-  comment lists the pages that look different, with a before-and-after report.
+  comment lists the pages that look different, with a
+  [before-and-after report](#seeing-what-changed).
 - **`master`:** the PDFs are published to the website linked at the top.
 
 New scores appear on the site automatically, with an image of their first line. The
 makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
+
+## Seeing what changed
+
+A small edit to a score can move notes all over the page, and the source doesn't show
+that. So every pull request gets a comment naming the PDFs that look different, with a
+link to a report that lays the old and new pages on top of each other:
+
+![Three staves with the changed bars highlighted in yellow, the old notes in red and the new ones in blue](docs/visual-comparison.png)
+
+- **Red** is the old version, and **blue** is the new one.
+- **Grey** is unchanged.
+- **Yellow** marks the areas to look at.
+
+Buttons at the top of the report switch between this view and the plain pages from
+before and after.
+
+Notes that moved by less than about half a millimetre stay grey. If a PDF has only
+shifts that small, the comment lists it under "Differences too small to show" and the
+report leaves it out. To change the sensitivity, edit `TOLERANCE` in
+`tools/compare_pdfs.py`. New and removed scores are named in the comment too, but not
+shown.
+
+To make the report yourself (needs [uv](https://docs.astral.sh/uv/)), keep a copy of
+the website from before your change and compare:
+
+    bazel build //:site && cp -RL bazel-bin/site /tmp/before
+    # make your changes
+    bazel build //:site && tools/compare_pdfs.py /tmp/before bazel-bin/site /tmp/changes.html
 
 ## Upgrading LilyPond
 
@@ -126,12 +156,6 @@ the `_INTEGRITY` hashes. Then, with the new LilyPond also installed for its
     git diff
 
 `convert-ly` updates old syntax and the `\version` lines, but it can't fix
-everything. Read its "Not smart enough" messages, and look at the before-and-after
-report on the pull request: some changes alter the output without any warning.
-
-To make that report yourself (needs [uv](https://docs.astral.sh/uv/)), keep a copy
-of the website from before your change and compare:
-
-    bazel build //:site && cp -RL bazel-bin/site /tmp/before
-    # make your changes
-    bazel build //:site && tools/compare_pdfs.py /tmp/before bazel-bin/site /tmp/changes.html
+everything. Read its "Not smart enough" messages, and look at the
+[before-and-after report](#seeing-what-changed) on the pull request: some changes
+alter the output without any warning.
