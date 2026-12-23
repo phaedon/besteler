@@ -60,7 +60,7 @@ def read_score(score):
     credit = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
     return {
         "letter": f"{score.parent.name}/{score.stem}.pdf",
-        "a4": f"{score.parent.name}/{score.stem}-A4.pdf",
+        "a4": f"{score.parent.name}/{score.stem}_a4.pdf",
         "title": title,
         "makam": title.removesuffix(form).strip() if form else "",
         # A title says "Uşşak Peşrevi"; on its own the form is a "Peşrev".
