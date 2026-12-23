@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Write build/index.html, a page linking to every engraved score.
+"""Write the website: every PDF, plus index.html linking to them.
+
+Usage: make_index.py OUTPUT_DIR MAKAM_TEXT SCORE.ly... SCORE.pdf...
+
+Bazel runs this; see defs.bzl.
 
 Titles, composers and usuls come from each score's \\header block, with names
 such as \\UssakTextLC looked up in the shared library.
 """
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent
-SCORES = ROOT / "scores"
-BUILD = ROOT / "build"
+OUT, MAKAM_TEXT, *FILES = map(Path, sys.argv[1:])
 
 TEXTS = dict(
     re.findall(
         r'^(\w+)\s*=\s*"([^"]*)"',
-        (ROOT / "lib" / "makam-text.ily").read_text(encoding="utf-8"),
+        MAKAM_TEXT.read_text(encoding="utf-8"),
         re.M,
     )
 )
@@ -40,9 +43,7 @@ def header_field(source, field, skip=()):
 
 def entry(score):
     source = score.read_text(encoding="utf-8")
-    pdf = score.relative_to(SCORES).with_suffix(".pdf")
-    if not (BUILD / pdf).exists():
-        sys.exit(f"build/{pdf} is missing: run make first")
+    pdf = Path(score.parent.name, score.stem + ".pdf")
     title = header_field(source, "titleLC") or score.stem
     details = [
         header_field(source, "composername", skip=("MuzikText", "BesteCompText")),
@@ -54,14 +55,21 @@ def entry(score):
     return title, f"<li>{link}<br><small>{details}</small></li>"
 
 
-body = []
-for folder in sorted(p for p in SCORES.iterdir() if p.is_dir()):
-    items = sorted(entry(score) for score in folder.glob("*.ly"))
-    if items:
-        body.append(f"<h2>{html.escape(folder.name.capitalize())}</h2>")
-        body.append("<ul>\n" + "\n".join(item for _, item in items) + "\n</ul>")
+folders = {}
+for file in FILES:
+    if file.suffix == ".ly":
+        folders.setdefault(file.parent.name, []).append(file)
+    else:
+        (OUT / file.parent.name).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, OUT / file.parent.name / file.name)
 
-(BUILD / "index.html").write_text(
+body = []
+for folder, scores in sorted(folders.items()):
+    items = sorted(entry(score) for score in scores)
+    body.append(f"<h2>{html.escape(folder.capitalize())}</h2>")
+    body.append("<ul>\n" + "\n".join(item for _, item in items) + "\n</ul>")
+
+(OUT / "index.html").write_text(
     """<!DOCTYPE html>
 <html lang="en">
 <head>

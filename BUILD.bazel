@@ -1,0 +1,8 @@
+load("//site:defs.bzl", "score_site")
+
+# The website: an index page plus every PDF, in bazel-bin/site.
+# Picks up every folder under scores/ that has a BUILD.bazel.
+score_site(
+    name = "site",
+    scores = ["//%s:scores" % folder for folder in subpackages(include = ["scores/*"])],
+)

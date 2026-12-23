@@ -9,11 +9,6 @@ on:
 permissions:
   contents: read
 
-env:
-  LILYPOND_VERSION: 2.26.0
-  # SHA-256 of lilypond-<version>-linux-x86_64.tar.gz
-  LILYPOND_SHA256: cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24
-
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -24,28 +19,27 @@ jobs:
       - name: Install fonts
         run: sudo apt-get update && sudo apt-get install -y fonts-urw-base35
 
-      - name: Install LilyPond
-        run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lilypond.tar.gz" \
-            "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/generic/lilypond/$LILYPOND_VERSION/lilypond-$LILYPOND_VERSION-linux-x86_64.tar.gz"
-          echo "$LILYPOND_SHA256  $RUNNER_TEMP/lilypond.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/lilypond.tar.gz" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lilypond-$LILYPOND_VERSION/bin" >> "$GITHUB_PATH"
+      - uses: bazel-contrib/setup-bazel@0.19.2
+        with:
+          # Keep Bazel, LilyPond and the rules between runs. The PDFs aren't
+          # cached, since Bazel can't tell when the system fonts change.
+          bazelisk-cache: true
+          repository-cache: true
 
-      - run: make check
-      - run: make site
+      # Fails on any LilyPond warning.
+      - run: bazel build //...
 
       - name: Attach PDFs to this run
         uses: actions/upload-artifact@v7
         with:
           name: scores
-          path: build/
+          path: bazel-bin/site/
 
       - name: Package the website
         if: github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: build/
+          path: bazel-bin/site/
 
   publish:
     if: github.ref == 'refs/heads/master'
