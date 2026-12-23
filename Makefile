@@ -22,7 +22,7 @@ all: $(PDFS)
 # Any change to the shared library rebuilds every score.
 build/%.pdf: scores/%.ly $(wildcard $(LIB)/*.*ly)
 	@mkdir -p $(@D)
-	$(LILYPOND) --loglevel=WARNING $(LILYFLAGS) -I "$(CURDIR)/$(LIB)" -o "$(basename $@)" "$<"
+	$(LILYPOND) --loglevel=WARNING $(LILYFLAGS) -o "$(basename $@)" "$<"
 
 check:
 	$(MAKE) --always-make all LILYFLAGS=-dwarning-as-error

@@ -30,11 +30,27 @@ For a single score:
 
 or without `make`:
 
-    lilypond -I "$PWD/lib" scores/instrumental/Ussak_SS-aziz_dede.ly
+    lilypond scores/instrumental/Ussak_SS-aziz_dede.ly
 
-The `-I` flag is required: it is how scores find the shared library. In
-[Frescobaldi](https://frescobaldi.org), add the full path of `lib` to
-the LilyPond include path in the preferences instead.
+Run it from the top of the repo, because scores include the shared library as
+`lib/makam-includes.ily`. In [Frescobaldi](https://frescobaldi.org), add the full
+path of the repo to the LilyPond include path in the preferences.
+
+### With Bazel
+
+[Bazel](https://bazel.build) is an alternative to `make` that downloads the right
+LilyPond for you, on macOS or x86_64 Linux. Install
+[Bazelisk](https://github.com/bazelbuild/bazelisk) (`brew install bazelisk`), then:
+
+    bazel build //...                                      # every score
+    bazel build //scores/instrumental:Ussak_SS-aziz_dede   # a single score
+
+PDFs go in `bazel-bin/scores/`, and LilyPond warnings are errors. New scores in
+the existing folders are picked up automatically; a new folder needs a copy of
+`scores/vocal/BUILD.bazel`.
+
+It uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond) with a small
+patch, explained in `MODULE.bazel`. Text fonts still come from your system.
 
 ## Layout
 
@@ -44,6 +60,7 @@ the LilyPond include path in the preferences instead.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `scripts/make_index.py` | Writes the index page for the website |
+| `patches/` | Changes to `rules_lilypond`, for the Bazel build |
 | `build/` | Generated PDFs (not committed) |
 
 The library:
@@ -69,7 +86,7 @@ The easiest start is to copy an existing piece. Every score begins with:
 ```lilypond
 \version "2.26.0"
 
-\include "makam-includes.ily"
+\include "lib/makam-includes.ily"
 ```
 
 **Accidentals** are suffixes on the note name, named by their size in commas

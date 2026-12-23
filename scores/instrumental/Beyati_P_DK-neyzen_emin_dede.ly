@@ -1,6 +1,6 @@
 \version "2.26.0"
 
-\include "makam-includes.ily"
+\include "lib/makam-includes.ily"
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 

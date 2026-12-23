@@ -1,0 +1,11 @@
+load("@rules_lilypond//lilypond:defs.bzl", "lilypond_pdf")
+
+# One PDF per score, named after its file.
+[
+    lilypond_pdf(
+        name = score.removesuffix(".ly"),
+        srcs = [score],
+        deps = ["//lib"],
+    )
+    for score in glob(["*.ly"])
+]
