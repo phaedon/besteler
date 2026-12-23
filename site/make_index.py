@@ -12,6 +12,7 @@ import html
 import re
 import shutil
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
@@ -40,6 +41,52 @@ def header_field(source, field, skip=()):
             sys.exit(f"{field}: \\{name} is not defined in makam-text.ily")
         words.append(TEXTS[name] if name else quoted or word)
     return " ".join(w for w in words if w)
+
+
+def plain(text):
+    """Return text as it's written in a file name: "Tâhir Bûselik" is "tahir-buselik".
+
+    Returns "" if there are letters with no obvious equivalent, such as Greek ones.
+    """
+    text = unicodedata.normalize("NFKD", text.replace("ı", "i"))
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    if any(c.isalpha() and not c.isascii() for c in text):
+        return ""
+    return re.sub(r"[^a-z0-9]+", "-", re.sub("['’]", "", text)).strip("-")
+
+
+# Forms that titles print with an ending: "Uşşak Peşrevi" is a "pesrev".
+PLAIN_FORMS = {
+    "ayin-i-serifi": "ayin-i-serif",
+    "ciftetellisi": "ciftetelli",
+    "pesrevi": "pesrev",
+    "saz-semaisi": "saz-semai",
+}
+
+
+def name_error(path, score):
+    """Return what's wrong if a file name doesn't match its score's header.
+
+    Anything the header leaves out isn't checked. defs.bzl checks the format.
+    """
+    form = plain(score["form"])
+    printed = {
+        # Without the form at the end, the title isn't "makam form".
+        "makam": plain(score["makam"]) if score["makam"] != score["title"] else "",
+        "form": PLAIN_FORMS.get(form, form),
+        "composer": plain(score["composer"]),
+    }
+    parts = path.stem.split("_")
+    wrong = []
+    for i, (field, expected) in enumerate(printed.items()):
+        if expected and parts[i] != expected:
+            wrong.append(f'the {field} is "{parts[i]}", but the score says "{score[field]}"')
+            parts[i] = expected
+    if not wrong:
+        return ""
+    return "\n  - ".join(
+        [f"{path}", *wrong, f"rename it to {'_'.join(parts)}.ly, or correct the score's \\header"]
+    )
 
 
 def turkish_order(text):
@@ -106,16 +153,24 @@ def menu(key, label):
     )
 
 
-SCORES, IMAGES = [], {}
+SCORES, IMAGES, NAME_ERRORS = [], {}, []
 for file in FILES:
     path = f"{file.parent.name}/{file.name}"
     if file.suffix == ".ly":
         SCORES.append(read_score(file))
+        NAME_ERRORS.append(name_error(file, SCORES[-1]))
     elif file.suffix == ".svg":
         IMAGES[path.replace(".preview.svg", ".pdf")] = file.read_text(encoding="utf-8")
     else:
         (OUT / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(file, OUT / path)
+
+if any(NAME_ERRORS):
+    sys.exit(
+        "\nThese file names don't match their scores:\n\n"
+        + "\n\n".join(filter(None, NAME_ERRORS))
+        + '\n\nSee "Naming a score" in README.md.\n'
+    )
 
 
 def page_count(pdf):
