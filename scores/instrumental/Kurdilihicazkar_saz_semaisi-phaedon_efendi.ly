@@ -1,6 +1,5 @@
 \version "2.26.0"
 
-\include "makam-DEV.ly"
 \include "makam-includes.ily"
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
@@ -64,7 +63,7 @@ TheBreaks = { }
 
 MelodyForm = {
   \AksakSemai
-  \key c \KurdiliHicazkar
+  \key g \kurdilihicazkar
   \haneone \bar "||" \SectionBreak
   \teslim \bar "|." \SectionBreak
   \hanetwo \bar "||" \SectionBreak
@@ -88,7 +87,7 @@ usulcreate = {
 
 MelodyFormMidi = {
   \AksakSemai
-  \key c \KurdiliHicazkar
+  \key g \kurdilihicazkar
   \tempo 4=60
   \haneone
   \teslim

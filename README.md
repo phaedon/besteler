@@ -50,12 +50,14 @@ The library:
 
 | File | Contents |
 | --- | --- |
-| `makam-DEV.ly` | Note names, accidentals and makam key signatures |
-| `makam-includes.ily` | Pulls in the four files below |
+| `makam-includes.ily` | The one file scores include; pulls in the four below and `turkish-makam.ly` |
 | `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `makam-paper-settings_letterALL.ily` | US Letter page, titles and headers |
 | `makam-text.ily` | Makam, form, usul and composer names with diacritics |
+
+Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
+which ships with LilyPond.
 
 The remaining files are alternative paper settings and experiments that no score
 currently includes.
@@ -67,11 +69,11 @@ The easiest start is to copy an existing piece. Every score begins with:
 ```lilypond
 \version "2.26.0"
 
-\include "makam-DEV.ly"
 \include "makam-includes.ily"
 ```
 
-**Accidentals** are suffixes on the note name, measured in ninths of a whole tone:
+**Accidentals** are suffixes on the note name, named by their size in commas
+(ninths of a whole tone):
 
 | | Koma (1) | Bakiye (4) | Küçük mücenneb (5) | Büyük mücenneb (8) |
 | --- | --- | --- | --- | --- |
@@ -80,11 +82,16 @@ The easiest start is to copy an existing piece. Every score begins with:
 
 So `fb` is F *sharp* bakiye, not F flat.
 
-**Library names are capitalised and case-sensitive:**
+**Key signatures** are lowercase and take the makam's own tonic, for example
+`\key a \ussak`, `\key g \rast` or `\key f \acemasiran`. LilyPond's
+[`turkish-makam.ly`](https://gitlab.com/lilypond/lilypond/-/blob/master/ly/turkish-makam.ly)
+lists every makam with its tonic in a comment. With the wrong tonic you get the
+wrong signature, and no warning.
+
+**Everything else in the library is capitalised**, and names are case-sensitive:
 
 | | Example |
 | --- | --- |
-| Key signature | `\key c \Ussak` (always written with `c`) |
 | Usul | `\AksakSemai` |
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |

@@ -1,6 +1,5 @@
 \version "2.26.0"
 
-\include "makam-DEV.ly"
 \include "makam-includes.ily"
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
@@ -57,7 +56,7 @@ TheBreaks = { }
 
 MelodyForm = {
   \Muhammes
-  \key c \AcemAsiran
+  \key f \acemasiran
   \melodyone \bar "||" \SectionBreak
   \melodytwo \bar "||"
 }
