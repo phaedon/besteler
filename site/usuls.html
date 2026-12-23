@@ -46,11 +46,13 @@ input[type=range] { width:110px; accent-color:var(--accent); }
 .head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:40px 0 16px; }
 .head h2 { margin:0; }
 #scores ul { list-style:none; margin:0; padding:0; color:var(--text-secondary); }
+.size { margin-left:6px; padding:4px; font-size:15px; text-decoration:none; opacity:.75; }
+.size:hover, .size:focus-visible { opacity:1; }
 </style>
 </head>
 <body>
 <main id="list-page">
-<nav><a href="./">All scores</a></nav>
+<nav><a href="index.html">All scores</a></nav>
 <h1>Usuls</h1>
 <p>Rhythmic cycles, from the fewest beats to the most. The low drum is above and the high drum below.</p>
 <div id="list"></div>
@@ -300,10 +302,14 @@ function route() {
   $("pattern").replaceChildren(...u.patterns.map((p, i) => new Option(p.label, i)));
   $("scores").hidden = !u.scores.length;
   $("scores").querySelector("ul").replaceChildren(...u.scores.map((s) => {
-    const li = document.createElement("li"), title = document.createElement("a"), letter = document.createElement("a");
-    title.href = encodeURI(s.a4); title.textContent = s.title;
-    letter.href = encodeURI(s.letter); letter.textContent = "US Letter";
-    li.append(title, s.credit ? ` · ${s.credit} · ` : " · ", letter);
+    const li = document.createElement("li");
+    const link = (text, href, label) => {
+      const a = document.createElement("a"); a.textContent = text; a.href = href;
+      if (label) { a.title = label; a.setAttribute("aria-label", `${s.title}, ${label}`); a.className = "size"; }
+      return a;
+    };
+    li.append(link(s.title, "index.html?usul=" + encodeURIComponent(u.name)), s.credit ? ` · ${s.credit} ` : " ",
+      link("🌍", encodeURI(s.a4), "A4 PDF"), link("🇺🇸", encodeURI(s.letter), "US Letter PDF"));
     return li;
   }));
   draw();
