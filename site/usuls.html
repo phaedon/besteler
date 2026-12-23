@@ -280,6 +280,8 @@ function frame() {
 async function play(on) {
   $("play").textContent = on ? "Stop" : "Start";
   if (!on) { playing = false; clearInterval(timer); hush(); pos = 0; if (strokes) show(); return; }
+  // Otherwise an iPhone's silent switch mutes the drums (iOS 17 and later).
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
   if (!audio) { audio = new AudioContext(); out = audio.createGain(); out.connect(audio.destination); mute(muted); }
   kit(); playing = true;
   await audio.resume();
