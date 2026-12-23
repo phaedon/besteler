@@ -1,4 +1,4 @@
-# Engrave every score under bbb-pieces/ into build/, mirroring the folders.
+# Engrave every score under scores/ into build/, mirroring the folders.
 #
 #   make          build all PDFs
 #   make check    rebuild everything, treating LilyPond warnings as errors
@@ -10,9 +10,9 @@
 LILYPOND ?= lilypond
 LILYFLAGS ?=
 
-LIB    := aaa-makam-inits
-SCORES := $(wildcard bbb-pieces/*/*.ly)
-PDFS   := $(SCORES:bbb-pieces/%.ly=build/%.pdf)
+LIB    := lib
+SCORES := $(wildcard scores/*/*.ly)
+PDFS   := $(SCORES:scores/%.ly=build/%.pdf)
 
 .PHONY: all check site clean
 .DELETE_ON_ERROR:
@@ -20,7 +20,7 @@ PDFS   := $(SCORES:bbb-pieces/%.ly=build/%.pdf)
 all: $(PDFS)
 
 # Any change to the shared library rebuilds every score.
-build/%.pdf: bbb-pieces/%.ly $(wildcard $(LIB)/*.ly)
+build/%.pdf: scores/%.ly $(wildcard $(LIB)/*.*ly)
 	@mkdir -p $(@D)
 	$(LILYPOND) --loglevel=WARNING $(LILYFLAGS) -I "$(CURDIR)/$(LIB)" -o "$(basename $@)" "$<"
 
