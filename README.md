@@ -45,6 +45,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and the index page script |
+| `tools/` | The before-and-after comparison of PDFs |
 | `patches/` | Changes to `rules_lilypond`, for the Bazel build |
 
 The library:
@@ -102,7 +103,8 @@ wrong signature, and no warning.
 GitHub Actions runs `bazel build //...` on every pull request and every push to `master`
 (see `.github/workflows/scores.yml`).
 
-- **Pull requests:** the PDFs are attached to the workflow run as `scores`.
+- **Pull requests:** the PDFs are attached to the workflow run as `scores`, and a
+  comment lists the pages that look different, with a before-and-after report.
 - **`master`:** the PDFs are published to the website linked at the top.
 
 New scores appear on the site automatically.
@@ -119,5 +121,12 @@ the `_INTEGRITY` hashes. Then, with the new LilyPond also installed for its
     git diff
 
 `convert-ly` updates old syntax and the `\version` lines, but it can't fix
-everything. Read its "Not smart enough" messages, and look at the PDFs as well:
-some changes alter the output without any warning.
+everything. Read its "Not smart enough" messages, and look at the before-and-after
+report on the pull request: some changes alter the output without any warning.
+
+To make that report yourself (needs [uv](https://docs.astral.sh/uv/)), keep a copy
+of the website from before your change and compare:
+
+    bazel build //:site && cp -RL bazel-bin/site /tmp/before
+    # make your changes
+    bazel build //:site && tools/compare_pdfs.py /tmp/before bazel-bin/site /tmp/changes.html
