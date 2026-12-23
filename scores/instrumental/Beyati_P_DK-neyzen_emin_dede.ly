@@ -1,6 +1,5 @@
 \version "2.26.0"
 
-\include "makam-DEV.ly"
 \include "makam-includes.ily"
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
@@ -76,7 +75,7 @@ TheBreaks = { }
 
 MelodyForm = {
   \DevriKebir
-  \key c \Beyati
+  \key a \beyati
   \HaneOne \bar "||" \SectionBreak
   \Teslim \bar "|." \SectionBreak
   \HaneTwo \bar "||" \SectionBreak
@@ -97,7 +96,7 @@ usulcreate = { %\devrikebirPattern
 
 MelodyFormMidi = {
   \DevriKebir
-  \key c \Beyati
+  \key a \beyati
   \tempo 4=60
   \HaneOne
   \Teslim
