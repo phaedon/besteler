@@ -16,19 +16,25 @@ melodyone = \relative c' {
 }
 
 melodytwo = \relative c' {
-  \repeat volta 2 {  \TupletString \tuplet 3/2 {c'8 d d d d d d d d d d d }
-    \TupletString \tuplet 3/2 {efk d c c bfk d } c2}
-  
+  \repeat volta 2 {
+    \TupletString \tuplet 3/2 {c'8 d d d d d d d d d d d }
+    \TupletString \tuplet 3/2 {efk d c c bfk d } c2
+  }
+
   \alternative {
-    {\TupletString \tuplet 3/2 {bfk8 c d efk d c bfk c d efk d c}
-      bfk8. afk16 afk8. g16 g4 d'4}
-    {\TupletString \tuplet 3/2 {bfk8 c d efk f g afk g f efk d c}
-      bfk8. afk16 afk8. g16 g2}
+    {
+      \TupletString \tuplet 3/2 {bfk8 c d efk d c bfk c d efk d c}
+      bfk8. afk16 afk8. g16 g4 d'4
+    }
+    {
+      \TupletString \tuplet 3/2 {bfk8 c d efk f g afk g f efk d c}
+      bfk8. afk16 afk8. g16 g2
+    }
   }
 }
 
 melodythree = \relative c' {
-  \TupletString \tuplet 3/2 {a'8 bfk c} a8. f16 \tuplet 3/2 {a8 bfk c} a8. f16  
+  \TupletString \tuplet 3/2 {a'8 bfk c} a8. f16 \tuplet 3/2 {a8 bfk c} a8. f16
   \TupletString \tuplet 3/2 {a8 bfk c dfb c bfk c bfk a } bfk4
   \TupletString \tuplet 3/2 {efc8 f g afk g f } efc8. dfb16 c8. bfk16
   bfk8. afc16 afc8. g16 g4 r
@@ -41,7 +47,7 @@ melodyfour = \relative c' {
     efc8. f16 g4 c
     \TupletString \tuplet 3/2 {bfc8 c d efk d c} bfc8. afk16 g8. f16
   }
-  
+
   \alternative {
     { f8. efk16 efk8. d16 d4 g }
     { f8. efk16 efk8. d16 d2 }
@@ -49,24 +55,27 @@ melodyfour = \relative c' {
 }
 
 melodyfive = \relative c' {
-  \repeat volta 2 {  \TupletString \tuplet 3/2 {f'8 g g g g g g g g g g g }
+  \repeat volta 2 {
+    \TupletString \tuplet 3/2 {f'8 g g g g g g g g g g g }
     \TupletString \tuplet 3/2 {afk g f } efk8. d16 c2
     \TupletString \tuplet 3/2 {bfk8 c d efk f g afk g f efk d c}
   }
-  
+
   \alternative {
     { bfk8. afk16 afk8. g16 g4 g }
     { bfk8. afk16 afk8. g16 g4 d' }
   }
-  
+
 }
 
 melodysix = \relative c' {
-  \repeat volta 2 { 
-    \repeat unfold 3 { bfc'16 c d8 r d efk16 d efk f
-      d4 }
+  \repeat volta 2 {
+    \repeat unfold 3 {
+      bfc'16 c d8 r d efk16 d efk f
+      d4
+    }
   }
-  
+
   \alternative {
     { bfc16 c d efk d efk d c bfc c bfc afk g4 }
     { bfc4 afk g2-\MyRehearse #'(-2.0 . -2.0) "(Fine)" }
@@ -86,7 +95,7 @@ MelodyForm = {
   \melodyfour
   \melodyfive \SectionBreak
   \melodysix  \bar "|." \SectionBreak
-  
+
 }
 
 LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
@@ -97,7 +106,7 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { 
+usulcreate = {
   %\sofyanPattern
 }
 
@@ -111,7 +120,7 @@ MelodyFormMidi = {
 }
 
 UsulFormMidi = {
-%{  \repeat unfold 24 { \sofyanPatternMidi }
+  %{  \repeat unfold 24 { \sofyanPatternMidi }
   \repeat unfold 4 { \sofyanPatternMidi }%}
 }
 

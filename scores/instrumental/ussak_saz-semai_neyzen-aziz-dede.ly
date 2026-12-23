@@ -14,7 +14,7 @@ HaneOne = \relative c' {
   g4 c8 bfc16. a32 bfc16 c bfc16. a32 g16 bfc a4 r8
   g4 d'8 c16. bfc32 c16 d bfc16. a32 bfc16 c bfc16 a g4
   a8 bfc c16 d c32 bfc a16 bfc c bfc16. a32 g16 bfc a4 r8
-  
+
 }
 
 Teslim = \relative c' {
@@ -33,7 +33,7 @@ HaneTwo = \relative c' {
   f'8 e d d16 a' g f f e d e d c bfc a g8
   c4 a8 bfc16. a32 bfc16 c bfc16. a32 g16 bfc a4
   r8-\MySegno #'(-0.0 . -0.0)
-}	
+}
 
 HaneThree = \relative c' {
   \mark \markup {"III." \HaneText}
@@ -41,7 +41,7 @@ HaneThree = \relative c' {
   fb efb d a' g16 fb fb efb efb d d efb fb g a8
   g a a a16 c bfc a a g f e d8 c bfc16 a
   bfc4 a8 d c16 bfc bfc a bfc g a4  r8-\MySegno #'(-0.0 . -0.0)
-  
+
 }
 
 HaneFour = \relative c' {
@@ -75,8 +75,8 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { 
-%{  \AksakSemaiPattern \break
+usulcreate = {
+  %{  \AksakSemaiPattern \break
   \SenginSemaiPattern%}
 }
 
@@ -90,18 +90,18 @@ MelodyFormMidi = {
   \Teslim
   \HaneThree
   \Teslim
-  
+
   \SenginSemai
   \tempo 4=70
   \HaneFour
-  
+
   \AksakSemai
   \tempo 4=60
   \Teslim
 }
 
 UsulFormMidi = {
-%{  \repeat unfold 24 { \AksakSemaiPatternMidi }
+  %{  \repeat unfold 24 { \AksakSemaiPatternMidi }
   \repeat unfold 16 { \SenginSemaiPatternMidi }
   \repeat unfold 4 { \AksakSemaiPatternMidi }%}
 }

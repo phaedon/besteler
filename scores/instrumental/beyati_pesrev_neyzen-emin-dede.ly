@@ -91,7 +91,8 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { %\devrikebirPattern
+usulcreate = {
+  %\devrikebirPattern
 }
 
 MelodyFormMidi = {
@@ -108,7 +109,8 @@ MelodyFormMidi = {
   \Teslim
 }
 
-UsulFormMidi = \repeat unfold 15 { %\devrikebirPatternMidi
+UsulFormMidi = \repeat unfold 15 {
+  %\devrikebirPatternMidi
 }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%

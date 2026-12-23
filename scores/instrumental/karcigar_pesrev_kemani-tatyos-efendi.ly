@@ -57,7 +57,7 @@ hanetwo = \relative c' {
   bfk8~ bfk bfk16 a a g g fb g4 bfk16 a g fb efb d c8 d8. c16 fb8 efb16 d d8.
   c16 efb d c bfc c8 d c bfc a16 bfc a bfc c8 bfc16 a g8. a16 bfc8 c d c fb16
   efb d c c8. bfc16 bfc c bfc a a bfc c d e4-\MySegno #'(-0.0 . -0.0)
-  
+
 }
 
 hanethree = \relative c' {
@@ -69,7 +69,7 @@ hanethree = \relative c' {
   efb16 fb efb efb d d4. a'8 g16 a g fb efb d c8 d8. c16 fb8 efb16 d d8. c16 efb
   d c bfc c8 d c bfc a16 bfc a bfc c8 bfc16 a g8. a16 bfc8 c d c fb16 efb d c
   c8. bfc16 bfc c bfc a a bfc c d e4-\MySegno #'(-0.0 . -0.0)
-  
+
 }
 
 hanefour = \relative c' {
@@ -84,19 +84,20 @@ hanefour = \relative c' {
   e4-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = { 
+BarlinesForm = {
   \repeat unfold 4 { \CifteDuyekBars }
-  
+
   \CifteDuyekBars \CifteDuyekBars
   s1 \bar "||" s1 \bar "||" s1 \bar "||"
-  
+
   \repeat unfold 4 { \CifteDuyekBars }
   \repeat unfold 4 { \CifteDuyekBars }
-  \repeat unfold 4 { \CifteDuyekBars } }
+  \repeat unfold 4 { \CifteDuyekBars }
+}
 
 TheBreaks = { }
 
-MelodyForm = { 
+MelodyForm = {
   \CifteDuyek
   \key a \karcigar
   \haneone \bar "||" \SectionBreak
@@ -118,7 +119,8 @@ LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
-usulcreate = { %\cifteduyekPattern
+usulcreate = {
+  %\cifteduyekPattern
 }
 
 MelodyFormMidi = {
@@ -139,7 +141,8 @@ MelodyFormMidi = {
   \Haneyetwo
 }
 
-UsulFormMidi = \repeat unfold 24 { %\cifteduyekPatternMidi
+UsulFormMidi = \repeat unfold 24 {
+  %\cifteduyekPatternMidi
 }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
@@ -180,13 +183,13 @@ UsulFormMidi = \repeat unfold 24 { %\cifteduyekPatternMidi
       }
       \LyricsOne \LyricsTwo \LyricsThree
     >>
-    \layout { 
+    \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" } 
+      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
-%{  \LyricsPrint%}
+  %{  \LyricsPrint%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
