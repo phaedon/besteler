@@ -10,9 +10,9 @@ measures={}
 
 haneone = \relative c' {
   \mark \markup {"I." \HaneText}
-  g''4 f8 g4 c16 bfc afb c bfc4 r8
-  d32 c16. c32 bfc16. bfc32 afb16. g8. f16 afb16 g f efc f8 efc d
-  bfk'4 a8   bfk16 c bfk8   a16 bfk a8  g8 f efc
+  g''4 f8 g4 c16 bfk afk bfk g4 r8
+  d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d
+  bfk'4 a8   bfk16 c bfk8   a16 bfk a8  g8 fb efb
   d8 c4 g'8 d efc16 f efc f g4 r8
 }
 
