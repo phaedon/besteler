@@ -86,8 +86,9 @@ def entry(score):
     return (
         f'<li {data}><a href="{quote(score["a4"])}">{html.escape(score["title"])}'
         f'<span class="line">{first_line(IMAGES[score["letter"]])}</span></a>'
-        f'<small>{details}<br><a href="{quote(score["a4"])}">A4</a> · '
-        f'<a href="{quote(score["letter"])}">US Letter</a></small></li>'
+        f'<small>{details}<br><a href="{quote(score["a4"])}">🌍 A4</a> · '
+        # Windows shows the flag as "US", which still reads well.
+        f'<a href="{quote(score["letter"])}">🇺🇸 Letter</a></small></li>'
     )
 
 
