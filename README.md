@@ -1,11 +1,10 @@
-# besteler
+# Modal music scores
 
-**Read the scores: <https://phaedon.github.io/besteler/>**
+**Read the scores: <https://phaedon.github.io/modal-music-scores/>**
 
-Turkish classical / Ottoman music engraved with [LilyPond](https://lilypond.org),
-plus the shared library of makam, usul and text definitions the scores are built on.
-
-*Beste* is a composition; *besteler* is the plural.
+Makam and related music from Turkey, Greece, the Balkans and their neighbours,
+engraved with [LilyPond](https://lilypond.org), plus the shared library of makam, usul
+and text definitions the scores are built on.
 
 ## Building
 
