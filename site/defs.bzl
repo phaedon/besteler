@@ -1,6 +1,64 @@
 """Rules for engraving a folder of scores and publishing them as a website."""
 
 load("@rules_lilypond//lilypond:defs.bzl", "lilypond_pdf")
+load("@rules_lilypond//lilypond/private:provider.bzl", "LilyPondProvider")
+
+FirstLineInfo = provider(
+    doc = "Images of the first line of scores.",
+    fields = {"images": "A depset of .preview.svg files."},
+)
+
+def _first_line_aspect_impl(target, ctx):
+    attr = ctx.rule.attr
+    if ctx.rule.kind != "lilypond_pdf":
+        return FirstLineInfo(images = depset(transitive = [
+            src[FirstLineInfo].images
+            for src in getattr(attr, "srcs", [])
+            if FirstLineInfo in src
+        ]))
+
+    images = []
+    for src in ctx.rule.files.srcs:
+        name = src.basename.removesuffix(".ly")
+        image = ctx.actions.declare_file(name + ".preview.svg")
+        args = ctx.actions.args()
+        args.add_all([
+            "--svg",
+            # Making the PDF reports the warnings. This would add one about PNGs.
+            "--loglevel=ERROR",
+            "-dpreview",
+            "-dno-include-book-title-preview",
+            "-dno-print-pages",
+            "-dno-point-and-click",
+        ])
+        args.add(ctx.file._settings, format = "-dinclude-settings=%s")
+        args.add("--include", ".")
+        args.add("--output", image.path.removesuffix(".preview.svg"))
+        args.add(src)
+        ctx.actions.run(
+            outputs = [image],
+            inputs = depset([src, ctx.file._settings], transitive = [dep[LilyPondProvider].includes for dep in attr.deps]),
+            # The same LilyPond that makes the PDF.
+            executable = attr._lilypond[DefaultInfo].files_to_run,
+            arguments = [args],
+            env = {"HOME": "/tmp"},
+            mnemonic = "LilyPondFirstLine",
+            progress_message = "Rendering first line %{output}",
+        )
+        images.append(image)
+    return FirstLineInfo(images = depset(images))
+
+_first_line_aspect = aspect(
+    doc = "Engraves the first line of each score as an image.",
+    implementation = _first_line_aspect_impl,
+    attr_aspects = ["srcs"],
+    attrs = {
+        "_settings": attr.label(
+            default = "//site:first-line.ily",
+            allow_single_file = True,
+        ),
+    },
+)
 
 def score_folder():
     """Makes one PDF target per .ly file here, plus :scores for the website."""
@@ -24,10 +82,15 @@ def _score_site_impl(ctx):
     args.add(ctx.file._script)
     args.add_all([out], expand_directories = False)
     args.add(ctx.file._texts)
+    images = depset(transitive = [s[FirstLineInfo].images for s in ctx.attr.scores])
     args.add_all(ctx.files.scores)
+    args.add_all(images)
     ctx.actions.run_shell(
         outputs = [out],
-        inputs = ctx.files.scores + [ctx.file._script, ctx.file._texts],
+        inputs = depset(
+            ctx.files.scores + [ctx.file._script, ctx.file._texts],
+            transitive = [images],
+        ),
         command = 'exec python3 "$@"',
         arguments = [args],
         use_default_shell_env = True,
@@ -43,6 +106,7 @@ score_site = rule(
         "scores": attr.label_list(
             doc = "The :scores target of each folder.",
             allow_files = [".ly", ".pdf"],
+            aspects = [_first_line_aspect],
         ),
         "_script": attr.label(
             default = "//site:make_index.py",
