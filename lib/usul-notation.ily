@@ -544,6 +544,8 @@ YurukSemaiPatternVelOne = {
 %%%%%%%%%%% DevriHindi %%%%%%%%%%%%%
 DevriHindi = {\time 7/8 \DevriHindiBeams }
 
+DevriHindiBars = { s4. \bar "!" s2 }
+
 DevriHindiBarsUsul = {
   \time 7/8 s4. \nibar "!" s2 \nibar ""
 }
@@ -675,6 +677,8 @@ AgirAksakPatternVelOne = {
 
 %%%%%%%%%%% Aksak %%%%%%%%%%%%%
 Aksak = {\time 9/8 \AksakBeams }
+
+AksakBars = { s2 \bar "!" s8*5 }
 
 AksakBarsUsul = {
   \time 9/8 s2 \nibar "!" s4 s4. \nibar ""
