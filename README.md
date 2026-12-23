@@ -1,6 +1,6 @@
-# Modal music scores
+# Modal Music Treasury
 
-**Read the scores: <https://phaedon.github.io/modal-music-scores/>**
+**Read the scores: <https://phaedon.github.io/modal-music-treasury/>**
 
 Makam and related music from Turkey, Greece, the Balkans and their neighbours,
 engraved with [LilyPond](https://lilypond.org), plus the shared library of makam, usul
