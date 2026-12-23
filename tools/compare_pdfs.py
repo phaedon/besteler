@@ -10,7 +10,8 @@ Usage: compare_pdfs.py OLD_DIR NEW_DIR REPORT.html
 Writes a self-contained web page with every page that looks different, and
 prints a short summary in Markdown. New and removed PDFs are only named in the
 summary. Compares what the pages look like, not the files, so a PDF that only has a
-new creation date counts as unchanged.
+new creation date counts as unchanged. Ink that only moved a hair isn't highlighted;
+pages where nothing else changed are named in the summary but not shown.
 """
 import base64
 import html
@@ -21,7 +22,13 @@ from pathlib import Path
 import numpy as np
 import pymupdf
 
-DPI = 110
+DPI = 220
+# How far ink can move without being highlighted, in pixels: about half a millimetre.
+# At 5, swapping one kind of sharp for another is barely noticed.
+TOLERANCE = 4
+# Ink is darker than INK; a place is empty if it is lighter than BLANK. The gap between
+# them ignores the grey edges of lines that fall between two pixels.
+INK, BLANK = 128, 200
 # How much a pixel has to change (out of 255), to ignore invisible rounding.
 THRESHOLD = 32
 
@@ -43,21 +50,47 @@ def pad(page, shape):
     return padded
 
 
-def overlay(old, new):
-    """Old ink in red, new ink in blue, unchanged ink in grey, changes highlighted."""
-    image = np.stack([new, np.minimum(old, new), old], axis=-1)
-    moved = np.abs(old.astype(int) - new) > THRESHOLD
-    image[~moved] = (128 + new[~moved] // 2)[:, None]
+def differs(old, new):
+    """Mark every pixel that isn't the same."""
+    return np.abs(old.astype(int) - new) > THRESHOLD
 
-    # Yellow behind every square that has a change in it or next to it.
-    size = 12
-    rows, cols = (np.arange(n) // size for n in moved.shape)
+
+def darkest_nearby(page):
+    """Give each pixel the darkest value within TOLERANCE of it."""
+    height, width = page.shape
+    padded = np.pad(page, TOLERANCE, constant_values=255)
+    darkest = page.copy()
+    reach = range(-TOLERANCE, TOLERANCE + 1)
+    for dy in reach:
+        for dx in reach:
+            if dy * dy + dx * dx <= TOLERANCE * TOLERANCE:
+                y, x = TOLERANCE + dy, TOLERANCE + dx
+                np.minimum(darkest, padded[y : y + height, x : x + width], out=darkest)
+    return darkest
+
+
+def changes(old, new):
+    """Mark the ink on either page that has no ink near it on the other."""
+    added = (new < INK) & (darkest_nearby(old) > BLANK)
+    removed = (old < INK) & (darkest_nearby(new) > BLANK)
+    return added | removed
+
+
+def overlay(old, new, changed):
+    """Old ink in red, new ink in blue, unchanged ink in grey, changes highlighted."""
+    # The highlight covers every square that has a change in it or next to it.
+    size = 24
+    rows, cols = (np.arange(n) // size for n in changed.shape)
     squares = np.zeros((rows[-1] + 3, cols[-1] + 3), bool)
-    y, x = np.nonzero(moved)
+    y, x = np.nonzero(changed)
     for dy in range(3):
         for dx in range(3):
             squares[rows[y] + dy, cols[x] + dx] = True
     near = squares[1:-1, 1:-1][rows][:, cols]
+
+    image = np.stack([new, np.minimum(old, new), old], axis=-1)
+    moved = near & differs(old, new)
+    image[~moved] = (128 + new[~moved] // 2)[:, None]
     image[near & ~moved & (new > 200)] = (255, 240, 130)
     return image
 
@@ -80,23 +113,26 @@ def main():
         {p.relative_to(d).as_posix() for p in d.rglob("*.pdf")} for d in (old_dir, new_dir)
     )
     names = sorted(old_names & new_names)
-    summary, sections = [], []
+    summary, sections, nudged = [], [], []
     for name in names:
         old_pages, new_pages = pages(old_dir / name), pages(new_dir / name)
-        changed, figures = [], []
+        changed, figures, slightly = [], [], False
         for number, (old, new) in enumerate(zip_longest(old_pages, new_pages), 1):
             shape = tuple(max(s) for s in zip(*(p.shape for p in (old, new) if p is not None)))
             a, b = pad(old, shape), pad(new, shape)
-            moved = np.abs(a.astype(int) - b) > THRESHOLD
-            if old is not None and new is not None and not moved.any():
+            marked = changes(a, b)
+            if old is not None and new is not None and not marked.any():
+                slightly = slightly or differs(a, b).any()
                 continue
             changed.append(number)
             figures.append(
                 f"<figure><figcaption>Page {number}</figcaption>"
-                + img(overlay(a, b), "changes") + img(a, "before") + img(b, "after")
+                + img(overlay(a, b, marked), "changes") + img(a, "before") + img(b, "after")
                 + "</figure>"
             )
         if not changed:
+            if slightly:
+                nudged.append(name)
             continue
         what = f"page{'s' * (len(changed) > 1)} {', '.join(map(str, changed))}"
         if len(old_pages) != len(new_pages):
@@ -109,7 +145,11 @@ def main():
         print("\n".join(summary))
     else:
         print(f"All {len(names)} existing PDFs look the same as before.")
-    for label, only in ("New", new_names - old_names), ("Removed", old_names - new_names):
+    for label, only in (
+        ("Differences too small to show", nudged),
+        ("New", new_names - old_names),
+        ("Removed", old_names - new_names),
+    ):
         if only:
             print(f"\n{label}: " + ", ".join(f"`{name}`" for name in sorted(only)))
 
