@@ -26,23 +26,23 @@ Then, from the top of the repo:
 
 For a single score:
 
-    make build/aaa-instrumental/Ussak_SS-aziz_dede.pdf
+    make build/instrumental/Ussak_SS-aziz_dede.pdf
 
 or without `make`:
 
-    lilypond -I "$PWD/aaa-makam-inits" bbb-pieces/aaa-instrumental/Ussak_SS-aziz_dede.ly
+    lilypond -I "$PWD/lib" scores/instrumental/Ussak_SS-aziz_dede.ly
 
 The `-I` flag is required: it is how scores find the shared library. In
-[Frescobaldi](https://frescobaldi.org), add the full path of `aaa-makam-inits` to
+[Frescobaldi](https://frescobaldi.org), add the full path of `lib` to
 the LilyPond include path in the preferences instead.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `bbb-pieces/aaa-instrumental/` | Peşrev, saz semâîsi, longa |
-| `bbb-pieces/bbb-vocal/` | Beste |
-| `aaa-makam-inits/` | Shared library |
+| `scores/instrumental/` | Peşrev, saz semâîsi, longa |
+| `scores/vocal/` | Beste |
+| `lib/` | Shared library |
 | `scripts/make_index.py` | Writes the index page for the website |
 | `build/` | Generated PDFs (not committed) |
 
@@ -51,11 +51,11 @@ The library:
 | File | Contents |
 | --- | --- |
 | `makam-DEV.ly` | Note names, accidentals and makam key signatures |
-| `makam-includes.ly` | Pulls in the four files below |
-| `makam-notation.ly` | Staff style, segno/coda, tuplets, text spanners |
-| `usul-notation.ly` | Usul time signatures, beaming, barlines, drum patterns |
-| `makam-paper-settings_letterALL.ly` | US Letter page, titles and headers |
-| `makam-text.ly` | Makam, form, usul and composer names with diacritics |
+| `makam-includes.ily` | Pulls in the four files below |
+| `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
+| `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
+| `makam-paper-settings_letterALL.ily` | US Letter page, titles and headers |
+| `makam-text.ily` | Makam, form, usul and composer names with diacritics |
 
 The remaining files are alternative paper settings and experiments that no score
 currently includes.
@@ -68,7 +68,7 @@ The easiest start is to copy an existing piece. Every score begins with:
 \version "2.26.0"
 
 \include "makam-DEV.ly"
-\include "makam-includes.ly"
+\include "makam-includes.ily"
 ```
 
 **Accidentals** are suffixes on the note name, measured in ninths of a whole tone:
@@ -103,7 +103,7 @@ New scores appear on the site automatically.
 
 When a new stable version comes out, commit your work, then:
 
-    convert-ly -e aaa-makam-inits/*.ly bbb-pieces/*/*.ly
+    convert-ly -e lib/*.*ly scores/*/*.ly
     make check
     git diff
 

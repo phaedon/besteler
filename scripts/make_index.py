@@ -11,14 +11,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-PIECES = ROOT / "bbb-pieces"
+SCORES = ROOT / "scores"
 BUILD = ROOT / "build"
-SECTIONS = {"aaa-instrumental": "Instrumental", "bbb-vocal": "Vocal"}
 
 TEXTS = dict(
     re.findall(
         r'^(\w+)\s*=\s*"([^"]*)"',
-        (ROOT / "aaa-makam-inits" / "makam-text.ly").read_text(encoding="utf-8"),
+        (ROOT / "lib" / "makam-text.ily").read_text(encoding="utf-8"),
         re.M,
     )
 )
@@ -34,14 +33,14 @@ def header_field(source, field, skip=()):
         if name in skip:
             continue
         if name and name not in TEXTS:
-            sys.exit(f"{field}: \\{name} is not defined in makam-text.ly")
+            sys.exit(f"{field}: \\{name} is not defined in makam-text.ily")
         words.append(TEXTS[name] if name else quoted or word)
     return " ".join(w for w in words if w)
 
 
 def entry(score):
     source = score.read_text(encoding="utf-8")
-    pdf = score.relative_to(PIECES).with_suffix(".pdf")
+    pdf = score.relative_to(SCORES).with_suffix(".pdf")
     if not (BUILD / pdf).exists():
         sys.exit(f"build/{pdf} is missing: run make first")
     title = header_field(source, "titleLC") or score.stem
@@ -56,10 +55,10 @@ def entry(score):
 
 
 body = []
-for folder in sorted(p for p in PIECES.iterdir() if p.is_dir()):
+for folder in sorted(p for p in SCORES.iterdir() if p.is_dir()):
     items = sorted(entry(score) for score in folder.glob("*.ly"))
     if items:
-        body.append(f"<h2>{html.escape(SECTIONS.get(folder.name, folder.name))}</h2>")
+        body.append(f"<h2>{html.escape(folder.name.capitalize())}</h2>")
         body.append("<ul>\n" + "\n".join(item for _, item in items) + "\n</ul>")
 
 (BUILD / "index.html").write_text(
