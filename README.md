@@ -104,13 +104,13 @@ wrong signature, and no warning.
 
 ## Automatic builds
 
-GitHub Actions runs `bazel build //...` on every pull request and every push to `master`
+GitHub Actions runs `bazel build //...` on every pull request and every push to `main`
 (see `.github/workflows/scores.yml`).
 
 - **Pull requests:** the PDFs are attached to the workflow run as `scores`, and a
   comment lists the pages that look different, with a
   [before-and-after report](#seeing-what-changed).
-- **`master`:** the PDFs are published to the website linked at the top.
+- **`main`:** the PDFs are published to the website linked at the top.
 
 New scores appear on the site automatically, with an image of their first line. The
 makam, form, usul and composer menus are filled in from each score's `\header`:
