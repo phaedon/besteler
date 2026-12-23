@@ -8,8 +8,9 @@
 Usage: compare_pdfs.py OLD_DIR NEW_DIR REPORT.html
 
 Writes a self-contained web page with every page that looks different, and
-prints a short summary in Markdown. Compares what the pages look like, not the
-files, so a PDF that only has a new creation date counts as unchanged.
+prints a short summary in Markdown. New and removed PDFs are only named in the
+summary. Compares what the pages look like, not the files, so a PDF that only has a
+new creation date counts as unchanged.
 """
 import base64
 import html
@@ -27,8 +28,6 @@ THRESHOLD = 32
 
 def pages(pdf):
     """Return each page as a greyscale array."""
-    if not pdf.exists():
-        return []
     with pymupdf.open(pdf) as doc:
         images = [page.get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY) for page in doc]
     return [
@@ -77,9 +76,10 @@ def main():
         if not any(folder.rglob("*.pdf")):
             sys.exit(f"No PDFs in {folder}")
 
-    names = sorted(
-        {p.relative_to(d).as_posix() for d in (old_dir, new_dir) for p in d.rglob("*.pdf")}
+    old_names, new_names = (
+        {p.relative_to(d).as_posix() for p in d.rglob("*.pdf")} for d in (old_dir, new_dir)
     )
+    names = sorted(old_names & new_names)
     summary, sections = [], []
     for name in names:
         old_pages, new_pages = pages(old_dir / name), pages(new_dir / name)
@@ -98,22 +98,20 @@ def main():
             )
         if not changed:
             continue
-        if not old_pages:
-            what = "new"
-        elif not new_pages:
-            what = "removed"
-        else:
-            what = f"page{'s' * (len(changed) > 1)} {', '.join(map(str, changed))}"
-            if len(old_pages) != len(new_pages):
-                what += f" (was {len(old_pages)} long, now {len(new_pages)})"
+        what = f"page{'s' * (len(changed) > 1)} {', '.join(map(str, changed))}"
+        if len(old_pages) != len(new_pages):
+            what += f" (was {len(old_pages)} long, now {len(new_pages)})"
         summary.append(f"- `{name}`: {what}")
         sections.append(f"<h2>{html.escape(name)}: {what}</h2>" + "".join(figures))
 
     if summary:
-        print(f"**{len(summary)} of {len(names)} PDFs look different:**\n")
+        print(f"**{len(summary)} of {len(names)} existing PDFs look different:**\n")
         print("\n".join(summary))
     else:
-        print(f"All {len(names)} PDFs look the same as before.")
+        print(f"All {len(names)} existing PDFs look the same as before.")
+    for label, only in ("New", new_names - old_names), ("Removed", old_names - new_names):
+        if only:
+            print(f"\n{label}: " + ", ".join(f"`{name}`" for name in sorted(only)))
 
     report.write_text(
         PAGE + ("".join(sections) or "<p>No visible changes.</p>") + "</main></body></html>\n",
