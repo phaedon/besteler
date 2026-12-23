@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the website: every PDF, plus index.html linking to them.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_TEXT SCORE.ly... SCORE.pdf...
+Usage: make_index.py OUTPUT_DIR MAKAM_TEXT SCORE.ly... SCORE.pdf... SCORE.preview.svg...
 
 Bazel runs this; see defs.bzl.
 
@@ -12,6 +12,7 @@ import html
 import re
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
@@ -27,12 +28,12 @@ TEXTS = dict(
 
 
 def header_field(source, field, skip=()):
-    """Return a \\markup header field as plain text."""
-    match = re.search(rf"^\s*{field}\s*=\s*\\markup\s*\{{(.*)\}}", source, re.M)
+    """Return a header field, \\markup or a single name, as plain text."""
+    match = re.search(rf"^\s*{field}\s*=\s*(?:\\markup\s*\{{(.*)\}}|(\\\w+))", source, re.M)
     if not match:
         return ""
     words = []
-    for quoted, name, word in re.findall(r'"([^"]*)"|\\(\w+)|([^\s"\\]+)', match[1]):
+    for quoted, name, word in re.findall(r'"([^"]*)"|\\(\w+)|([^\s"\\]+)', match[1] or match[2]):
         if name in skip:
             continue
         if name and name not in TEXTS:
@@ -41,36 +42,78 @@ def header_field(source, field, skip=()):
     return " ".join(w for w in words if w)
 
 
-def entry(score):
+def turkish_order(text):
+    """Sort key for Turkish: ç after c, ı before i, and so on."""
+    text = text.replace("I", "ı").replace("İ", "i").lower()
+    text = text.translate(str.maketrans("âîû", "aiu"))
+    return [ALPHABET.find(letter) for letter in text]
+
+
+ALPHABET = " abcçdefgğhıijklmnoöpqrsştuüvwxyz"
+FILTERS = {"makam": "Makam", "form": "Form", "usul": "Usul", "composer": "Composer"}
+
+
+def read_score(score):
     source = score.read_text(encoding="utf-8")
-    pdf = Path(score.parent.name, score.stem + ".pdf")
     title = header_field(source, "titleLC") or score.stem
-    details = [
-        header_field(source, "composername", skip=("MuzikText", "BesteCompText")),
-        header_field(source, "usulname", skip=("UsuluText",)),
-        header_field(source, "subtitleText").strip("()"),
-    ]
+    form = header_field(source, "formLC")
+    credit = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
+    return {
+        "pdf": f"{score.parent.name}/{score.stem}.pdf",
+        "title": title,
+        "makam": title.removesuffix(form).strip() if form else "",
+        # A title says "Uşşak Peşrevi"; on its own the form is a "Peşrev".
+        "form": "Peşrev" if form == "Peşrevi" else form,
+        "usul": header_field(source, "usulname", skip=("UsuluText",)),
+        "composer": re.sub(r"\s*\([^()]*\d[^()]*\)$", "", credit),
+        "credit": credit,
+        "subtitle": header_field(source, "subtitleText").strip("()"),
+    }
+
+
+def first_line(svg):
+    """Return the image for use inside the page, so it takes the text colour."""
+    svg = svg[svg.index("<svg") :]
+    svg = re.sub(r"<style.*?</style>", "", svg, flags=re.S)
+    return re.sub(r' width="[^"]*" height="[^"]*"', ' aria-hidden="true"', svg, count=1)
+
+
+def entry(score):
+    data = " ".join(f'data-{key}="{html.escape(score[key])}"' for key in FILTERS)
+    details = [score["credit"], score["usul"], score["subtitle"]]
     details = " · ".join(html.escape(d) for d in details if d)
-    link = f'<a href="{quote(pdf.as_posix())}">{html.escape(title)}</a>'
-    return title, f"<li>{link}<br><small>{details}</small></li>"
+    return (
+        f'<li {data}><a href="{quote(score["pdf"])}">{html.escape(score["title"])}'
+        f'<span class="line">{first_line(IMAGES[score["pdf"]])}</span></a>'
+        f"<small>{details}</small></li>"
+    )
 
 
-folders = {}
+def menu(key, label):
+    counts = Counter(score[key] for score in SCORES if score[key])
+    options = "".join(
+        f'<option value="{html.escape(value)}">{html.escape(value)} ({counts[value]})</option>'
+        for value in sorted(counts, key=turkish_order)
+    )
+    return (
+        f'<label>{label} <select name="{key}"><option value="">All</option>'
+        f"{options}</select></label>"
+    )
+
+
+SCORES, IMAGES = [], {}
 for file in FILES:
+    path = f"{file.parent.name}/{file.name}"
     if file.suffix == ".ly":
-        folders.setdefault(file.parent.name, []).append(file)
+        SCORES.append(read_score(file))
+    elif file.suffix == ".svg":
+        IMAGES[path.replace(".preview.svg", ".pdf")] = file.read_text(encoding="utf-8")
     else:
-        (OUT / file.parent.name).mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(file, OUT / file.parent.name / file.name)
+        (OUT / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, OUT / path)
+SCORES.sort(key=lambda s: (turkish_order(s["title"]), s["pdf"]))
 
-body = []
-for folder, scores in sorted(folders.items()):
-    items = sorted(entry(score) for score in scores)
-    body.append(f"<h2>{html.escape(folder.capitalize())}</h2>")
-    body.append("<ul>\n" + "\n".join(item for _, item in items) + "\n</ul>")
-
-(OUT / "index.html").write_text(
-    """<!DOCTYPE html>
+PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -78,11 +121,19 @@ for folder, scores in sorted(folders.items()):
 <title>besteler</title>
 <style>
 :root { color-scheme: light dark; }
-body { font: 1.1rem/1.5 Georgia, "Times New Roman", serif; max-width: 38rem; margin: 3rem auto; padding: 0 1rem; }
-h1, h2 { font-weight: normal; }
+body { font: 1.1rem/1.5 Georgia, "Times New Roman", serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+h1 { font-weight: normal; }
+form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 2rem 0 1rem; }
+label { font-size: .85rem; }
+select { display: block; font: inherit; font-size: 1rem; max-width: 100%%; }
+button { font: inherit; font-size: 1rem; align-self: end; }
 ul { list-style: none; padding: 0; }
-li { margin: 0 0 1rem; }
+li { margin: 0 0 2rem; }
 small { opacity: .75; }
+[hidden] { display: none !important; }
+.line { display: block; overflow-x: auto; margin: .5rem 0 .25rem; color: CanvasText; }
+.line svg { display: block; width: 100%%; min-width: 34rem; }
+.line text { font-family: Times, "Times New Roman", serif; white-space: pre; }
 </style>
 </head>
 <body>
@@ -90,8 +141,61 @@ small { opacity: .75; }
 <p>Turkish classical / Ottoman music, engraved with
 <a href="https://lilypond.org">LilyPond</a>.
 <a href="https://github.com/phaedon/besteler">Source on GitHub</a>.</p>
+<form hidden>
+%(menus)s
+<button type="reset">Show all</button>
+</form>
+<p id="none" role="status" hidden>No pieces match.</p>
+<ul>
+%(items)s
+</ul>
+<script>
+// The choices are kept in the address, so a filtered list can be linked to.
+const form = document.querySelector("form");
+const menus = [...form.querySelectorAll("select")];
+const items = [...document.querySelectorAll("li")];
+
+function show() {
+  let any = false;
+  for (const item of items) {
+    item.hidden = menus.some((m) => m.value && m.value !== item.dataset[m.name]);
+    any ||= !item.hidden;
+  }
+  document.querySelector("#none").hidden = any;
+  form.querySelector("button").hidden = menus.every((m) => !m.value);
+}
+
+function load() {
+  const chosen = new URLSearchParams(location.search);
+  for (const m of menus) {
+    m.value = chosen.get(m.name) ?? "";
+    if (m.selectedIndex < 0) m.value = "";
+  }
+  show();
+}
+
+function save() {
+  const chosen = new URLSearchParams();
+  for (const m of menus) if (m.value) chosen.set(m.name, m.value);
+  history.replaceState(null, "", chosen.size ? "?" + chosen : location.pathname);
+  show();
+}
+
+form.addEventListener("change", save);
+form.addEventListener("reset", () => setTimeout(save));
+addEventListener("pageshow", load);
+form.hidden = false;
+load();
+</script>
+</body>
+</html>
 """
-    + "\n".join(body)
-    + "\n</body>\n</html>\n",
+
+(OUT / "index.html").write_text(
+    PAGE
+    % {
+        "menus": "\n".join(menu(key, label) for key, label in FILTERS.items()),
+        "items": "\n".join(map(entry, SCORES)),
+    },
     encoding="utf-8",
 )

@@ -1,1 +1,4 @@
-exports_files(["make_index.py"])
+exports_files([
+    "first-line.ily",
+    "make_index.py",
+])

@@ -107,7 +107,9 @@ GitHub Actions runs `bazel build //...` on every pull request and every push to 
   comment lists the pages that look different, with a before-and-after report.
 - **`master`:** the PDFs are published to the website linked at the top.
 
-New scores appear on the site automatically.
+New scores appear on the site automatically, with an image of their first line. The
+makam, form, usul and composer menus are filled in from each score's `\header`:
+`titleLC`, `formLC`, `usulname` and `composername`.
 
 ## Upgrading LilyPond
 
