@@ -21,6 +21,10 @@ needs `python3`. From anywhere in the repo:
     bazel build //scores/instrumental:Ussak_SS-aziz_dede   # a single score
     bazel build //:site                                    # the website
 
+Every score is made on US Letter paper and, with `-A4` added to its name, on A4. The
+build fails if the two have different numbers of pages. To fix that, adjust the
+spacing in the score's `\paper` block.
+
 PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
 `index.html` there to browse every score. LilyPond warnings are errors.
 
@@ -55,7 +59,7 @@ The library:
 | `makam-includes.ily` | The one file scores include; pulls in the four below and `turkish-makam.ly` |
 | `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
-| `makam-paper-settings_letterALL.ily` | US Letter page, titles and headers |
+| `makam-paper-settings_letterALL.ily` | US Letter or A4 page, titles and headers |
 | `makam-text.ily` | Makam, form, usul and composer names with diacritics |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,

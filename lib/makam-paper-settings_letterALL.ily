@@ -32,7 +32,8 @@ date = #(strftime "%d.%m.%Y" (localtime (current-time)))
 
 
 %%%%% MARGINS...IMPORTANT FOR MY BOOK, TURN ON FOR letter BOOK!!!
-  #(set-paper-size "letter")
+  %% Bazel also makes A4 versions, by defining paperSize before the score.
+  #(set-paper-size (if (defined? 'paperSize) paperSize "letter"))
   
 
   oddFooterMarkup=##f

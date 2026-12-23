@@ -110,10 +110,10 @@ def main():
         sections.append(f"<h2>{html.escape(name)}: {what}</h2>" + "".join(figures))
 
     if summary:
-        print(f"**{len(summary)} of {len(names)} scores look different:**\n")
+        print(f"**{len(summary)} of {len(names)} PDFs look different:**\n")
         print("\n".join(summary))
     else:
-        print(f"All {len(names)} scores look the same as before.")
+        print(f"All {len(names)} PDFs look the same as before.")
 
     report.write_text(
         PAGE + ("".join(sections) or "<p>No visible changes.</p>") + "</main></body></html>\n",
