@@ -136,7 +136,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modal music scores</title>
+<title>Modal Music Treasury</title>
 <meta name="description" content="Makam and related music from Turkey, Greece, the Balkans and their neighbours. Scores in A4 and US Letter.">
 <style>
 /* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
@@ -192,10 +192,10 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 </style>
 </head>
 <body>
-<h1>Modal music scores</h1>
+<h1>Modal Music Treasury</h1>
 <p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
 <a href="https://lilypond.org">LilyPond</a>.
-<a href="https://github.com/phaedon/modal-music-scores">Source on GitHub</a>.</p>
+<a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
 <form hidden>
 %(menus)s
 <button type="reset">Show all</button>

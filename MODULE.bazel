@@ -1,4 +1,4 @@
-module(name = "modal-music-scores")
+module(name = "modal-music-treasury")
 
 bazel_dep(name = "rules_lilypond", version = "0.1.0")
 
