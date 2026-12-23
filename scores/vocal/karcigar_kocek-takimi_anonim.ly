@@ -613,7 +613,7 @@ BarlinesForm = {
   \repeat unfold 5 { \AksakBars }
   % uzakdanGecer
   \repeat unfold 14 { \AksakBars }
-  s2 \bar "!" \grace s8 s8*5
+  s2 \bar "!" \noBreak \grace s8 s8*5
   \repeat unfold 10 { \AksakBars }
   % yuruDilber
   \repeat unfold 68 { s2 }
@@ -659,7 +659,116 @@ BarlinesForm = {
   \repeat unfold 10 { \AksakBars }
 }
 
-TheBreaks = { }
+% Where each line ends, chosen to follow the verses and repeats
+TheBreaks = {
+  % agirlama
+  \repeat unfold 3 { s8*9*2 \break }
+  s8*9*3 \break
+  % bulbulKondu
+  s8*9*4 \break
+  \repeat unfold 7 { s8*9*3 \break }
+  \repeat unfold 2 { s8*9*2 \break }
+  % ikimiziDa
+  s8*9*4 \break
+  \repeat unfold 7 { s8*9*3 \break }
+  \repeat unfold 2 { s8*9*2 \break }
+  % gelDerim
+  s8*9*2 \break
+  s8*9*3 \break
+  s8*9*2 \break
+  \repeat unfold 2 { s8*9*3 \break }
+  \repeat unfold 2 { s8*9*4 \break }
+  s8*9*3 \break
+  s8*9*3 s8*6 \break
+  s8*9*3 \break
+  s8*9*2 \break
+  % uzakdanGecer
+  s8*9*2 \break
+  \repeat unfold 4 { s8*9*3 \break }
+  s8*9*4 \break
+  s8*9*3 \break
+  s8*9*4 \break
+  % yuruDilber
+  \repeat unfold 2 { s8*4*8 \break }
+  s8*4*7 \break
+  s8*4*8 \break
+  s8*4*7 \break
+  \repeat unfold 3 { s8*4*8 \break }
+  s8*4*6 \break
+  % araNagme
+  s8*5 s8*9*3 \break
+  \repeat unfold 6 { s8*9*3 \break }
+  % benliyiAldim
+  \repeat unfold 2 { s8*9*3 \break }
+  s8*9*4 \break
+  s8*9*3 \break
+  s8*9*4 \break
+  \repeat unfold 2 { s8*9*3 \break }
+  s8*9*4 \break
+  s8*9*3 \break
+  % birinciCik
+  \repeat unfold 2 { s8*9*3 \break }
+  s8*9*4 \break
+  s8*9*3 \break
+  s8*9*4 \break
+  \repeat unfold 3 { s8*9*3 \break }
+  % elemCekme
+  \repeat unfold 4 { s8*9*4 \break }
+  s8*9*3 \break
+  s8*9*4 \break
+  s8*9*3 s8*6 \break
+  % yabandanGeldim
+  s8*8*4 \break
+  \repeat unfold 3 { s8*8*3 \break }
+  s8*8*4 \break
+  % aleylim
+  s8*9*4 \break
+  s8*8*4 \break
+  s8*4*6 \break
+  s8*4*5 \break
+  s8*8*4 \break
+  s8*8*3 \break
+  s8*8*2 s8*9 \break
+  s8*9*4 \break
+  s8*9*3 \break
+  s8*9*2 s8*8 \break
+  s8*8*3 s8*4 \break
+  \repeat unfold 2 { s8*4*5 \break }
+  % yineYol
+  \repeat unfold 3 { s8*5*6 \break }
+  s8*5*5 \break
+  \repeat unfold 2 { s8*5*6 \break }
+  s8*5*5 \break
+  s8*5*6 \break
+  s8*5*5 \break
+  s8*5*6 \break
+  \repeat unfold 3 { s8*5*5 \break }
+  % gelAyvazim
+  s8*5*6 \break
+  \repeat unfold 2 { s8*5*5 \break }
+  s8*5*6 \break
+  \repeat unfold 2 { s8*5*5 \break }
+  s8*5*6 \break
+  s8*5*5 \break
+  s8*5*6 \break
+  s8*5*5 \break
+  s8*5*6 \break
+  \repeat unfold 2 { s8*5*5 \break }
+  s8*5*6 \break
+  s8*5*5 \break
+  % yineDeKaynadi
+  s8*7*2 s8*4 \break
+  \repeat unfold 2 { s8*7*4 \break }
+  s8*7 s8*4 s8*7*2 \break
+  \repeat unfold 2 { s8*7*4 \break }
+  s8*7*3 \break
+  s8*7*4 s8*4 \break
+  \repeat unfold 5 { s8*7*4 \break }
+  % agirlamaSon
+  \repeat unfold 2 { s8*9*2 \break }
+  s8*9*3 \break
+  s8*9*3
+}
 
 MelodyForm = {
   \Aksak
