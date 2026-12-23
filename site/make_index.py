@@ -196,6 +196,8 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 <p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
 <a href="https://lilypond.org">LilyPond</a>.
 <a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
+<p>Many of these scores, and the notation library behind them, are the work of
+<a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.</p>
 <form hidden>
 %(menus)s
 <button type="reset">Show all</button>

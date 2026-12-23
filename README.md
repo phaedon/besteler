@@ -6,6 +6,22 @@ Makam and related music from Turkey, Greece, the Balkans and their neighbours,
 engraved with [LilyPond](https://lilypond.org), plus the shared library of makam, usul
 and text definitions the scores are built on.
 
+## Adam Good
+
+This collection exists because of **Adam Good**. For some two decades he has engraved
+Turkish classical music in LilyPond and shared his scores generously with friends and
+collaborators. Many of the scores here are his work, a small sample of a much larger
+library, and so are the foundations of the makam, usul and text definitions they're
+built on.
+
+His work reaches well beyond this repository. He worked with LilyPond's developers to
+bring [native support for Turkish classical music](https://lilypond.org/doc/v2.27/Documentation/notation/turkish-classical-music)
+into LilyPond itself. He is the author of `turkish-makam.ly`, the file that provides the
+note names, accidentals and makam key signatures for every score here, and that now
+ships with LilyPond for anyone to use.
+
+Thank you, Adam. Most saz semâîsi are in ten, but yours go to eleven.
+
 ## Building
 
 Install [Bazelisk](https://github.com/bazelbuild/bazelisk), which runs the right
