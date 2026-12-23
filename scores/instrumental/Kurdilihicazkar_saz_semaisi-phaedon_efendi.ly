@@ -127,9 +127,18 @@ UsulFormMidi = {
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {""}
+  copyright = \markup \center-column {
+    "© 2014 Phaedon Ioannis Sinis. Free to download, print and perform with credit."
+    "Recording, arranging and publishing require written permission from the composer."
+  }
 }
 
 \paper {
+  % The shared settings turn footers off; this one carries the copyright notice.
+  oddFooterMarkup = \markup \column {
+    \vspace #1
+    \fill-line { \abs-fontsize #9 \fromproperty #'header:copyright }
+  }
   ragged-last-bottom = ##f %t is default
   %system-system-spacing.padding = #1 % default
   %system-system-spacing.basic-distance = #12 % default
