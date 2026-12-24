@@ -167,9 +167,11 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   of the next, even if the source does that. Give every bar the same division where
   the music allows it, and use more lines for a bar with many short notes.
 - For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
-  `\DevriHindiBars` prevent a break at the dotted barline. The helpers for long usuls,
-  such as `\SakilBars`, allow one, so LilyPond will start a new bar in the middle of a
-  line unless you set the breaks yourself.
+  `\DevriHindiBars` prevent a break at the dotted barline.
+- The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
+  at every dotted barline, so **every `|` in the music then fails**. Don't drop the `|`.
+  Write the barlines in the score instead, with a `\dottedLine` as in
+  `scores/instrumental/segah_pesrev_kemani-hizir-aga_karabatak.ly`.
 - Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For
   a long usul, turn off automatic breaks and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:
@@ -177,7 +179,8 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
       SakilLines = { s4*14 \break s4*18 \break s4*16 \break }
       TheBreaks = { \autoLineBreaksOff \repeat unfold 5 \SakilLines }
 
-  With automatic breaks off, music without a `\break` runs off the page with no
+  Otherwise LilyPond will start a new bar in the middle of a line. With automatic breaks
+  off, music without a `\break` runs off the page with no
   warning, so check the end of every line in the finished PDF. First and second endings
   that are only part of a bar need their own breaks.
 
