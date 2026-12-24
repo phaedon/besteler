@@ -453,6 +453,7 @@ DevriKebir = { \time 28/4 \quarterBeams }
 DevriKebirBars = \usulBars 4 6,4,4,6,4,4
 DevriKebirFourteen = { \time 14/4 \quarterBeams }
 DevriKebirFourteenBars = \usulBars 4 7,7
+DevriKebirFourteenTwo = { \time 14/2 \quarterBeams }
 
 DevriKebirPattern = \drummode {
   kdl2^\DUM kdl^\DUM kdh_\TEK
