@@ -46,8 +46,8 @@ PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
 New scores in the existing folders are picked up automatically. A new folder under
 `scores/` only needs a copy of `scores/vocal/BUILD.bazel`.
 
-The build uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond) with a
-small patch, explained in `MODULE.bazel`. Text fonts still come from your system.
+The build uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond). Text
+fonts still come from your system.
 
 ### Editing with Frescobaldi
 
@@ -66,7 +66,6 @@ the shared library as `lib/makam-includes.ily`.
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `tools/` | The score formatter, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
-| `patches/` | Changes to `rules_lilypond`, for the Bazel build |
 
 The library:
 
@@ -207,9 +206,8 @@ the website from before your change and compare:
 
 ## Upgrading LilyPond
 
-Bazel's LilyPond version is set by `rules_lilypond`. Move to a release with the new
-version, or extend `patches/rules_lilypond.patch` to change `LILYPOND_VERSION` and
-the `_INTEGRITY` hashes. Then, with the new LilyPond also installed for its
+Bazel's LilyPond version is set by `rules_lilypond`, so move to a release with the
+new version in `MODULE.bazel`. Then, with the new LilyPond also installed for its
 `convert-ly`, commit your work and run:
 
     convert-ly -e lib/*.*ly scores/*/*.ly
