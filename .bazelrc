@@ -1,7 +1,7 @@
 # rules_lilypond isn't in the Bazel Central Registry yet, so also look in the
 # pull request that adds it. Delete these two "registry" lines once it's merged:
 # https://github.com/bazelbuild/bazel-central-registry/pull/12583
-common --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/fec6b89dbb2034aff2a7eee35dd534ae090d3342
+common --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/9334f689bdc37616adf78aa91ae6727dbcc407b1
 common --registry=https://bcr.bazel.build
 
 # Leaves local file paths out of the PDFs.
