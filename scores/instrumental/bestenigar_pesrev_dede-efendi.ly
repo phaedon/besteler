@@ -98,7 +98,7 @@ mulazimeLast = \relative c'' {
 
 MulazimeMark = \mark \markup {"Mülâzime"}
 
-% As in the source, an accidental lasts only as far as the next dotted barline.
+% An accidental lasts only as far as the next dotted barline.
 forgetAccidentals =
 \context Staff \applyContext
 #(lambda (context)
@@ -107,30 +107,35 @@ forgetAccidentals =
 
 dottedLine = { \bar "!" \forgetAccidentals }
 
-% One cycle, with a dotted barline after every two half notes, as in the source.
-CycleBars = { \repeat unfold 6 { s1 \dottedLine } s1 }
+% One cycle, divided as the usul is: 3+2+2+3+2+2 half notes. The source has a dotted
+% barline after every two.
+CycleBars = {
+  s1. \dottedLine s1 \dottedLine s1 \dottedLine
+  s1. \dottedLine s1 \dottedLine s1
+}
 
 BarlinesForm = {
   % I. Hâne, Mülâzime
   \repeat unfold 3 \CycleBars
-  \repeat unfold 6 { s1 \dottedLine } s1 \forgetAccidentals s1
+  \CycleBars \forgetAccidentals s1
   % II. Hâne, Mülâzime
   \repeat unfold 4 \CycleBars \forgetAccidentals s1 \dottedLine s1
-  % III. Hâne
-  \repeat unfold 2 \CycleBars \forgetAccidentals \repeat unfold 4 { s1 \dottedLine } s1
+  % III. Hâne. The second ending starts inside the usul's second group.
+  \repeat unfold 2 \CycleBars \forgetAccidentals
+  s2 \dottedLine s1 \dottedLine s1. \dottedLine s1 \dottedLine s1
   % Mülâzime
   \repeat unfold 2 \CycleBars \forgetAccidentals s1 \dottedLine s1
   % IV. Hâne, Mülâzime
   \repeat unfold 6 \CycleBars
 }
 
-% Each bar takes two lines, 16+12 quarters, and lines break only at the usul's divisions.
-CycleLines = { s1*4 \break s1*3 \break }
+% Each bar takes two lines, the two halves of the usul: 3+2+2 half notes each.
+CycleLines = { s2*7 \break s2*7 \break }
 
 TheBreaks = {
   \autoLineBreaksOff
   \repeat unfold 3 \CycleLines
-  s1*4 \break s1*4 \break
+  s2*7 \break s2*9 \break
   \repeat unfold 4 \CycleLines s1*2 \break
   \repeat unfold 2 \CycleLines s1*5 \break
   \repeat unfold 2 \CycleLines s1*2 \break
