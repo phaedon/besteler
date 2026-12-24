@@ -1,0 +1,38 @@
+# Prepares the machine for GitHub's coding agents, before their internet access is
+# limited. GitHub looks for this file name and job name, on the main branch.
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # Provides a Times equivalent; Linux doesn't have the font itself.
+      - name: Install fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-urw-base35
+
+      - uses: bazel-contrib/setup-bazel@0.19.2
+        with:
+          bazelisk-cache: true
+          repository-cache: true
+
+      # Downloads Bazel and LilyPond, so that later builds don't need to.
+      - run: bazel build //...
+
+      # For the formatter, and for turning PDFs into images.
+      - name: Install Python tools
+        run: |
+          pipx install uv
+          tools/format_scores.py --check
+          uv run --with pymupdf python -c "import pymupdf"
