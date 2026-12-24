@@ -83,13 +83,15 @@ notes from. This makes both:
     import sys, pymupdf
     pdf, out, bands = sys.argv[1], sys.argv[2], int(sys.argv[3])
     for n, page in enumerate(pymupdf.open(pdf), 1):
-        page.get_pixmap(dpi=100).save(f"{out}/page{n}.png")
         r = page.rect
+        # Photos count as huge pages, so limit the width in pixels too.
+        whole, strip = (int(min(dpi, 72 * width / r.width)) for dpi, width in ((100, 1200), (250, 3000)))
+        page.get_pixmap(dpi=whole).save(f"{out}/page{n}.jpg", jpg_quality=90)
         h = r.height / bands
         for k in range(bands):
             clip = pymupdf.Rect(r.x0, max(r.y0, r.y0 + (k - .25) * h),
                                 r.x1, min(r.y1, r.y0 + (k + 1.25) * h))
-            page.get_pixmap(dpi=250, clip=clip).save(f"{out}/page{n}_{k + 1}.png")
+            page.get_pixmap(dpi=strip, clip=clip).save(f"{out}/page{n}_{k + 1}.jpg", jpg_quality=90)
     PY
     mkdir -p /tmp/scan && uv run --with pymupdf python /tmp/strips.py /tmp/source.pdf /tmp/scan 4
 
