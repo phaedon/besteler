@@ -1,0 +1,59 @@
+name: Transcription request
+description: Ask for a scanned score to be turned into LilyPond
+title: "Transcribe: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in what you know and leave the rest empty. One piece per request, please.
+        **This repository is public, so anyone can see the scan and what you write here.**
+  - type: textarea
+    id: scan
+    attributes:
+      label: Scan
+      description: Drag a PDF or PNG into this box and wait until its link appears.
+    validations:
+      required: true
+  - type: input
+    id: piece
+    attributes:
+      label: Name of the piece
+      description: For a song, its first line.
+    validations:
+      required: true
+  - type: input
+    id: makam
+    attributes:
+      label: Makam
+    validations:
+      required: true
+  - type: input
+    id: form
+    attributes:
+      label: Form
+      placeholder: şarkı, peşrev, saz semâîsi ...
+  - type: input
+    id: usul
+    attributes:
+      label: Usul
+      placeholder: Türk Aksağı (5/8)
+  - type: input
+    id: composer
+    attributes:
+      label: Composer
+      description: With dates, if you know them.
+  - type: input
+    id: lyricist
+    attributes:
+      label: Lyricist
+      description: With dates, if you know them.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Who wrote the score down, the publisher, or the TRT repertoire number.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything to watch out for?
+      description: For example a missing edge, a faint line, or a mistake you know of in the scan.
