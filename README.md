@@ -218,3 +218,17 @@ new version in `MODULE.bazel`. Then, with the new LilyPond also installed for it
 everything. Read its "Not smart enough" messages, and look at the
 [before-and-after report](#seeing-what-changed) on the pull request: some changes
 alter the output without any warning.
+
+## License
+
+- **Scores:** the files in `scores/`, and the PDFs and images made from them, are under
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You can share and
+  adapt them for non-commercial purposes if you give credit. The full text is in
+  [`LICENSE-SCORES`](LICENSE-SCORES).
+- **Everything else:** the shared library in `lib/`, the website and the build are under
+  the [MIT license](LICENSE-CODE).
+
+The license for the scores covers our engravings, not the music itself. Many of the
+pieces are old enough to be in the public domain, but some are not, and their composers,
+lyricists or publishers keep their rights. A score with its own copyright notice follows
+that notice.
