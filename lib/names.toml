@@ -101,6 +101,7 @@ Pesrev = "Peşrevi"
 RumeliTurkuleri = "Rumeli Türküleri"
 RumeliTurkusu = "Rumeli Türküsü"
 Sarki = "Şarkı"
+SazEseri = "Saz Eseri"
 SazSemaisi = "Saz Semâîsi"
 Sirto = "Sirto"
 Turku = "Türkü"
@@ -260,6 +261,7 @@ SevkiBey = { name = "Şevki Bey", born = 1860, died = 1891 }
 SeyfettinOsmanoglu = { name = "Seyfettin Osmanoğlu", born = 1874, died = 1926 }
 SeyhEthemEfendi = { name = "Şeyh Ethem Efendi" }
 SeyyidAhmetAga = { name = "Seyyid Ahmet Ağa", born = 1728, died = 1794 }
+SofiaLabropoulou = { name = "Sofia Labropoulou", living = true }
 SolakzadeMehmedHemdemiEfendi = { name = "Solak-zâde Mehmet Hemdemî Efendi (Çelebi)", born = "c. 1590", died = 1657 }
 SultanAbdulaziz = { name = "Sultan Abdülazîz", born = 1830, died = 1876 }
 SultanBayezid = { name = "Sultan II. Bâyezîd Hân", born = 1481, died = 1512 }
