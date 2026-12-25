@@ -9,4 +9,5 @@
 \include "makam-notation.ily"
 \include "usul-engraving.ily"
 \include "usul-notation.ily"
+\include "makam-names.ily"
 \include "makam-text.ily"

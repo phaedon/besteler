@@ -1,0 +1,287 @@
+# The names that scores print, with their Turkish letters. After changing this file, run
+# tools/make_names.py and commit lib/makam-names.ily too.
+#
+# From the lists that Adam Good started in 2007.
+#
+# The word before "=" makes the LilyPond commands. Keep each list in its alphabetical order.
+
+# Ussak = "Uşşak" gives \UssakText (UŞŞAK) and \UssakTextLC (Uşşak). For capitals that
+# don't follow from the name, add them: { name = "...", capitals = "..." }.
+[makams]
+Acem = "Acem"
+AcemAsiran = "Acem Aşîrân"
+AcemKurdi = "Acem Kürdî"
+Arazbar = "Arazbar"
+BesteNigar = "Bestenigâr"
+Beyati = "Beyâti"
+BeyatiAraban = "Beyâti Arabân"
+Buselik = "Bûselik"
+Cargah = "Çârgâh"
+Dilkeshaveran = "Dilkeşhâveran"
+Dilkeside = "Dilkeşide"
+Dugah = "Dügâh"
+Evcara = { name = "Evc-arâ", capitals = "EVC-ÂRÂ" }
+Evic = "Eviç"
+Ferahfeza = "Ferahfezâ"
+Ferahnak = "Ferahnâk"
+Gerdaniye = "Gerdâniye"
+Gevest = "Geveşt"
+Gulizar = "Gülizâr"
+Hicaz = "Hicâz"
+HicazHumayun = "Hicâz Hümâyûn"
+Hicazkar = "Hicazkâr"
+HicazUzzal = "Hicâz Uzzâl"
+Hisar = "Hisâr"
+HisarBuselik = "Hisâr Bûselik"
+Huseyni = "Hüseynî"
+HuseyniAsiran = "Hüseynî Aşîrân"
+Huzzam = "Hüzzâm"
+Irak = "Irâk"
+Isfahan = "İsfahan"
+Karabatak = "Karabatak"
+Karcigar = "Karcığar"
+Kurdi = "Kürdî"
+KurdiliHicazkar = "Kürdîli Hicazkâr"
+Mahur = "Mâhûr"
+Muhayyer = "Muhayyer"
+MuhayyerKurdi = "Muhayyer Kürdi"
+MuhayyerSunbule = "Muhayyer Sünbüle"
+Mustear = "Müsteâr"
+Neva = "Nevâ"
+Neveser = "Nev'eser"
+Nihavend = "Nihavend"
+Nikriz = "Nikriz"
+Nisabur = "Nişâbûr"
+Nisaburek = "Nişâbûrek"
+Nuhuft = "Nühüft"
+Pencgah = "Pençgâh"
+Pesendide = "Pesendide"
+Rahatulervah = "Râhatü'l-Ervâh"
+Rast = "Râst"
+Rehavi = "Rehâvî"
+Saba = "Saba"
+SabaZemzeme = "Saba Zemzeme"
+Sazkar = "Sâzkâr"
+SedAraban = "Şedarabân"
+Segah = "Segâh"
+Sehnaz = "Şehnâz"
+SehnazBuselik = "Şehnâz Bûselik"
+Sevkefza = "Şevk-efzâ"
+Sevkitarab = "Şevk-i Tarab"
+SultaniYegah = "Sultânî Yegâh"
+Sunbule = "Sünbüle"
+Suzidil = "Sûz-i Dil"
+Suzidilara = "Sûz-i Dilârâ"
+Suznak = "Sûz'nâk"
+Tahir = "Tâhir"
+TahirBuselik = "Tâhir Bûselik"
+Ussak = "Uşşak"
+Yegah = "Yegâh"
+Zavil = "Zâvil"
+Zirgule = "Zirgüle"
+
+# The same as for makams. The text can have the ending that titles need: Peşrevi.
+[forms]
+AgirSemai = "Ağır Semâî"
+Ayinserif = "Âyîn-i Şerîf'i"
+Beste = "Beste"
+BirinciSelam = "Birinci Selâm"
+Ciftetelli = "Çiftetelli"
+Ciftetellisi = "Çiftetellisi"
+Havasi = "Havası"
+Ilahi = "İlâhi"
+Kar = "Kâr"
+KocekTakimi = "Köçek Takımı"
+Longa = "Longa"
+Mandira = "Mandıra"
+NakisAgirSemai = "Nakış Ağır Semâî"
+NakisBeste = "Nakış Beste"
+OyunHavasi = "Oyun Havası"
+Pesrev = "Peşrevi"
+RumeliTurkuleri = "Rumeli Türküleri"
+RumeliTurkusu = "Rumeli Türküsü"
+Sarki = "Şarkı"
+SazSemaisi = "Saz Semâîsi"
+Sirto = "Sirto"
+Turku = "Türkü"
+Uvertur = "Uvertür"
+YurukSemaiMAIN = "Yürük Semâî"
+Zeybek = "Zeybek"
+
+# Aksak = "Aksak" gives \AksakText.
+[usuls]
+AgirAksak = "Ağır Aksak"
+AgirCenber = "Ağır Çenber"
+AgirDuyek = "Ağır Düyek"
+AgirHafif = "Ağır Hafîf"
+AgirSakil = "Ağır Sakîl"
+Aksak = "Aksak"
+AksakSemai = "Aksak Semâî"
+AyinDevriRevani = "Âyîn Devr-i Revânı"
+Berefsan = "Berefşân"
+Cenber = "Çenber"
+CifteDuyek = "Çifte Düyek"
+CifteSofyan = "Çifte Sofyan"
+Curcuna = "Curcuna"
+Darbeyn = "Darbeyn"
+DarbiFetih = "Darb-ı Fetîh"
+DevriHindi = "Devr-i Hindî"
+DevriKebir = "Devr-i Kebîr"
+DevriRevan = "Devr-i Revân"
+DevriTuran = "Devr-i Tûran"
+Duyek = "Düyek"
+Evfer = "Evfer"
+Evsat = "Evsat"
+Fahte = "Fahte"
+Hafif = "Hafîf"
+Havi = "Hâvi"
+Karsilama = "Karşılama"
+LenkFahte = "Lenk Fahte"
+Muhammes = "Muhammes"
+Musemmen = "Müsemmen"
+MuzaafDevriKebir = "Muzaaf Devr-i Kebîr"
+NimBerefsan = "Nim Berefşân"
+NimSakil = "Nim Sakîl"
+NimSofyan = "Nim Sofyân"
+Oynak = "Oynak"
+RaksAksagi = "Raks Aksağı"
+Remel = "Remel"
+Sakil = "Sakîl"
+Semai = "Semâî"
+SenginSemai = "Sengin Semâî"
+Sofyan = "Sofyân"
+TurkAksagi = "Türk Aksağı"
+YurukSemai = "Yürük Semâî"
+Zencir = "Zencîr"
+ZeybekUsul = "Zeybek"
+
+# Composers and poets. AhmetRasim gives \AhmetRasim and, for the years, \AhmetRasimDATE.
+#
+# born, died    A year, or text such as "1864?" or "c. 1831". Leave out what isn't known: it
+#               prints as ??.
+# living        true if they're alive, so that no ?? is printed.
+# dates         Instead of the others, for anything else, such as "18th century".
+[people]
+AbdulkadirMeragi = { name = "Abdülkâdir-i Merâgî", born = "1353?", died = 1435 }
+AbdulkadirTore = { name = "Abdülkâdir Töre", born = 1873, died = 1946 }
+AhmetBey = { name = "Ahmet Bey" }
+AhmetRasim = { name = "Ahmet Râsim Bey", born = "1864?", died = 1932 }
+AlekoBacanos = { name = "Aleko Bacanos", born = 1888, died = 1950 }
+AliSeftakiBey = { name = "Ali Şeftaki Bey" }
+AliUfkiBey = { name = "Ali Ufkî Bey", born = 1610, died = 1675 }
+Anonim = { name = "Anonim", dates = "" }
+Arapzade = { name = "Arapzade", died = 1746 }
+ArtakiCandan = { name = "Artaki Candan", born = 1885, died = 1948 }
+AslanHepgur = { name = "Aslan Hepgür" }
+AvramNaumEfendi = { name = "Avram Naûm Efendi" }
+BenliHasanAga = { name = "Benli Hasan Ağa", born = 1607, died = 1664 }
+BimenSen = { name = "Bîmen Şen", born = 1873, died = 1943 }
+BolahenkNuriBey = { name = "Bolâhenk Nuri Bey", born = 1834, died = 1910 }
+BuhurizadeMustafaItriEfendi = { name = "Buhûrî-zâde Mustafa Itrî", born = "1630/40", died = 1712 }
+CerrahpasaMuezziniHalifEfendi = { name = "Cerrahpaşa Müezzini Halif Efendi" }
+Cevdetcagla = { name = "Cevdet Çağla", born = 1900, died = 1988 }
+CinucenTanrikorur = { name = "Cinuçen Tanrıkorur", born = 1938, died = 2000 }
+Corci = { name = "Kemâni Corci", born = "1680?", died = 1760 }
+DedeEfendi = { name = "Hammâmîzâde İsmâil Dede Efendi", born = 1778, died = 1846 }
+DilhayatKalfa = { name = "Dilhayat Kalfa", born = 1710, died = 1780 }
+DimitrieCantemir = { name = "Dimitrie Cantemir (Kantemiroğlu)", born = 1673, died = 1723 }
+DrSuphiZuhduEzgi = { name = "Dr. Suphi Zühdü Ezgi", born = 1869, died = 1962 }
+EbuBekirAga = { name = "Ebû-Bekir Ağa", born = 1685, died = 1759 }
+EdirneliMehmedCelebi = { name = "Edirneli Mehmed Çelebi" }
+FahriEfendi = { name = "Fahri Efendi", died = "1905?" }
+FahriKopuz = { name = "Fahri Kopuz", born = 1882, died = 1968 }
+FazilAhmetAykac = { name = "Fâzıl Ahmet Aykaç", born = 1884, died = 1967 }
+GaziGirayHan = { name = "Gâzî Giray Han", born = 1554, died = 1607 }
+GiriftzenAsimBey = { name = "Giriftzen Asım Bey", born = 1851, died = 1929 }
+GokselBaktagir = { name = "Göksel Baktagir", born = 1966, living = true }
+HaciArifBey = { name = "Hacı Arif Bey", born = "c. 1831", died = 1885 }
+HaciFaikBey = { name = "Hacı Fâik Bey", born = "c. 1831", died = 1891 }
+HaciSadullahAga = { name = "Hacı Sâdullah Ağa", died = 1808 }
+HanendeAsdikAga = { name = "Hanende Asdik Ağa", born = 1840, died = 1913 }
+HasanCan = { name = "Hasan Can" }
+HasimBey = { name = "Haşim Bey" }
+HaydarBey = { name = "Haydar Bey", born = 1846, died = 1904 }
+HikmetBey = { name = "Hikmet Bey" }
+HuseyinFahreddinDede = { name = "Hüseyin Fahreddin Dede", born = 1854, died = 1911 }
+IrticalDede = { name = "İrticâl Dede" }
+IsmailHakkiBey = { name = "İsmail Hakkı Bey", born = 1865, died = 1927 }
+KanuniHaciArifBey = { name = "Kânuni Haci Ârif Bey", born = 1862, died = 1911 }
+KanuniOmerEfendi = { name = "Kânuni Ömer Efendi", died = 1870 }
+KatipCelebi = { name = "Kâtip Çelebi", born = 1609, died = 1657 }
+KeciArifMehmetAga = { name = "Keci Ârif Mehmet Ağa" }
+KemalBatanay = { name = "Kemal Batanay", born = 1893, died = 1981 }
+KemalNiyaziSeyhun = { name = "Kemâl Niyazi Seyhun", born = 1885, died = 1967 }
+KemaniAliAga = { name = "Kemâni Ali Ağa", born = "1765 or 1770?", died = 1830 }
+KemaniHizirAga = { name = "Kemâni Hızır Ağa", died = 1760 }
+KemaniKevserHanim = { name = "Kemâni Kevser Hanım", born = "188?", died = "195?" }
+KemaniRizaEfendi = { name = "Kemâni Riza Efendi", born = 1780, died = 1852 }
+KemaniSadiIsilay = { name = "Kemâni Sâdi Işılay", born = 1899, died = 1969 }
+KemaniSebuh = { name = "Kemâni Kör Sebuh", born = "1828?", died = 1894 }
+KemaniTatyosEfendi = { name = "Kemâni Tatyos Efendi", born = 1855, died = 1913 }
+KemenceciNikolaki = { name = "Kemençeci Nikolaki", died = "1915?" }
+KemenceciVasilaki = { name = "Kemençeci Vasilaki", born = 1845, died = 1907 }
+LavtaciAndon = { name = "Lavtacı Andon", died = "1915?" }
+LeonHanciyan = { name = "Leon Hancıyan", died = 1947 }
+MahmudI = { name = "Mahmud I.", born = 1696, died = 1754 }
+MahmutCelaleddinPasa = { name = "Mahmut Celaleddin Paşa", born = 1839, died = 1899 }
+MehmetSadiBey = { name = "Mehmet Sâdi Bey", born = 1839, died = 1904 }
+MesutCemil = { name = "Mesut Cemil", born = 1902, died = 1963 }
+MisirliUdiIbrahimEfendi = { name = "Mısır'lı Udi İbrâhim Efendi", born = 1872, died = 1933 }
+MunirNureddinSelcuk = { name = "Münir Nûreddin Selçuk", born = "1900?", died = 1981 }
+NayiOsmanDede = { name = "Nayi Osman Dede", born = 1652, died = 1730 }
+NecatiCelik = { name = "Necati Çelik", born = 1955, living = true }
+NecipGulses = { name = "Necip Gülses", born = 1952, living = true }
+NecmettinHakkiIzmirli = { name = "Necmettin Hakkı İzmirli", born = 1952, living = true }
+Nedim = { name = "Nedim", born = "1681?", died = 1730 }
+NedimAga = { name = "Nedim Ağa", died = 1850 }
+NefiriBehram = { name = "Nefirî Behram Ağa", died = 1560 }
+NeyzenAzizDede = { name = "Neyzen Aziz Dede", born = 1840, died = 1905 }
+NeyzenDedeSalihEfendi = { name = "Neyzen Dede Salih Efendi", born = 1818, died = 1888 }
+NeyzenEminDede = { name = "Neyzen Emin Dede", born = 1883, died = 1945 }
+NeyzenSalimBey = { name = "Neyzen Sâlim Bey", born = 1829, died = 1884 }
+NeyzenTevfik = { name = "Neyzen Tevfik Kolaylı", born = 1879, died = 1953 }
+NuriHalilPoyraz = { name = "Nuri Halil Poyraz", born = 1885, died = 1950 }
+PhaedonSinis = { name = "Phaedon Sinis", born = 1975, living = true }
+RaifBey = { name = "Raif Bey" }
+RaufYektaBey = { name = "Rauf Yekta Bey", born = 1871, died = 1935 }
+RefikFersan = { name = "Refik Fersan", born = 1893, died = 1965 }
+RefikTalatAlpman = { name = "Refik Talat Alpman", born = 1894, died = 1947 }
+ResatAysu = { name = "M. Reşat Aysu", born = 1910, died = 1999 }
+RifatAhmedBey = { name = "Rif'at Ahmed Bey" }
+SadeddinArel = { name = "Hüseyin Sadeddin Arel", born = 1880, died = 1955 }
+SadettinKaynak = { name = "Sadettin Kaynak", born = 1895, died = 1961 }
+SaidDede = { name = "Said Dede" }
+SanturiEthemEfendi = { name = "Santûri Ethem Efendi", born = 1855, died = 1926 }
+SedatOztoprak = { name = "Sedat Öztoprak", born = 1890, died = 1942 }
+SehzadeKorkut = { name = "Şehzade Korkut", born = 1467, died = 1513 }
+Serif = { name = "Şerif" }
+SerifMuhiddinTargan = { name = "Şerif Muhiddin Targan", born = 1892, died = 1967 }
+SevkiBey = { name = "Şevki Bey", born = 1860, died = 1891 }
+SeyfettinOsmanoglu = { name = "Seyfettin Osmanoğlu", born = 1874, died = 1926 }
+SeyhEthemEfendi = { name = "Şeyh Ethem Efendi" }
+SeyyidAhmetAga = { name = "Seyyid Ahmet Ağa", born = 1728, died = 1794 }
+SolakzadeMehmedHemdemiEfendi = { name = "Solak-zâde Mehmet Hemdemî Efendi (Çelebi)", born = "c. 1590", died = 1657 }
+SultanAbdulaziz = { name = "Sultan Abdülazîz", born = 1830, died = 1876 }
+SultanBayezid = { name = "Sultan II. Bâyezîd Hân", born = 1481, died = 1512 }
+SultanSelimIII = { name = "Sultan Selim III", born = 1761, died = 1808 }
+SultanVeled = { name = "Sultan Veled", born = 1226, died = 1312 }
+TabiMustafaEfendi = { name = "Tab'î Mustafa Efendi", died = 1774 }
+TanburiAliEfendi = { name = "Tanbûrî Ali Efendi", born = 1836, died = 1890 }
+TanburiCemilBey = { name = "Tanbûrî Cemil Bey", born = 1871, died = 1916 }
+TanburiCemilOzbal = { name = "Tanbûrî Cemil Özbal" }
+TanburiEminAga = { name = "Tanbûrî Emin Ağa" }
+TanburiIsak = { name = "Tanbûrî İsak", born = 1745, died = 1814 }
+TanburiKucukOsmanBey = { name = "Tanbûrî Küçük Osman Bey", dates = "18th century" }
+TanburiNumanAga = { name = "Tanbûrî Numan Ağa", born = 1750, died = 1834 }
+TanburiOsmanBey = { name = "Tanbûrî Büyük Osman Bey", born = 1816, died = 1885 }
+UdiNevresBey = { name = "Ûdi Nevres Bey", born = 1873, died = 1937 }
+VeliDede = { name = "Veli Dede", born = "1808?", died = "1860?" }
+YesariAsimArsoy = { name = "Yesari Asım Arsoy", born = "1896?", died = 1992 }
+YorgoBacanos = { name = "Yorgo Bacanos", born = 1900, died = 1977 }
+YunusEmre = { name = "Yûnus Emre", born = 1238, died = 1320 }
+YusufPasa = { name = "Yusuf Ziya Paşa", born = 1840, died = 1895 }
+ZaharyaEfendi = { name = "Zaharya Efendi", died = 1740 }
+ZekaiArifAtaergin = { name = "Zeki Ârif Ataergin", born = 1896, died = 1964 }
+ZekaiDede = { name = "Zekâi Dede", born = 1825, died = 1897 }
+ZekiMehmedAga = { name = "Zeki Mehmed Ağa", born = 1776, died = 1846 }
+ZurnazenIbrahimAga = { name = "Zurnazen İbrahim Ağa", born = 1715 }

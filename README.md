@@ -67,19 +67,21 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
-| `tools/` | The score formatter, and the before-and-after comparison of PDFs |
+| `tools/` | The score formatter, the script for `names.toml`, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 
 The library:
 
 | File | Contents |
 | --- | --- |
-| `makam-includes.ily` | The one file scores include; pulls in the five below and `turkish-makam.ly` |
+| `makam-includes.ily` | The one file scores include; pulls in the `.ily` files below and `turkish-makam.ly` |
 | `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: `\nibar`, beams and the kudüm staff |
 | `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
-| `makam-text.ily` | Makam, form, usul and composer names with diacritics |
+| `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
+| `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
+| `makam-text.ily` | Other words with diacritics, such as "Hâne" and "Müzik:" |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
 which ships with LilyPond.
@@ -142,6 +144,28 @@ wrong signature, and no warning.
 starts a new number, and so does each first or second ending that has a barline before it.
 In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
 and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count.
+
+### Adding a name
+
+Makams, forms, usuls, composers and poets are in `lib/names.toml`, one on each line, in
+alphabetical order:
+
+```toml
+[makams]
+Ussak = "Uşşak"
+
+[people]
+AhmetRasim = { name = "Ahmet Râsim Bey", born = "1864?", died = 1932 }
+```
+
+That makes the commands `\UssakText` (UŞŞAK), `\UssakTextLC` (Uşşak), `\AhmetRasim` and
+`\AhmetRasimDATE`. The comments in the file explain the rest. After changing it, run this,
+and commit both files:
+
+    tools/make_names.py
+
+It needs [uv](https://docs.astral.sh/uv/), or Python 3.11 or later with
+`python3 tools/make_names.py`. Pull requests fail if the two files don't match.
 
 ### Formatting
 

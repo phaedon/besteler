@@ -12,7 +12,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-# name:     in makam-text.ily, which is also how scores name their usul
+# name:     in names.toml, which is also how scores name their usul
 # time:     the time signature
 # groups:   how the cycle divides, in beats, with ; between the usuls of a longer one
 # patterns: in usul-notation.ily, with what to call them on the page

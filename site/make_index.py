@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the website: every PDF, index.html linking to them, and usuls.html.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
+Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
 
 Bazel runs this; see defs.bzl.
 
@@ -19,12 +19,12 @@ from urllib.parse import quote
 
 import usuls
 
-OUT, MAKAM_TEXT, USUL_NOTATION, USUL_IMAGES, *FILES = map(Path, sys.argv[1:])
+OUT, MAKAM_NAMES, MAKAM_TEXT, USUL_NOTATION, USUL_IMAGES, *FILES = map(Path, sys.argv[1:])
 
 TEXTS = dict(
     re.findall(
         r'^(\w+)\s*=\s*"([^"]*)"',
-        MAKAM_TEXT.read_text(encoding="utf-8"),
+        MAKAM_NAMES.read_text(encoding="utf-8") + MAKAM_TEXT.read_text(encoding="utf-8"),
         re.M,
     )
 )
@@ -40,7 +40,7 @@ def header_field(source, field, skip=()):
         if name in skip:
             continue
         if name and name not in TEXTS:
-            sys.exit(f"{field}: \\{name} is not defined in makam-text.ily")
+            sys.exit(f"{field}: \\{name} is not defined in names.toml or makam-text.ily")
         words.append(TEXTS[name] if name else quoted or word)
     return " ".join(w for w in words if w)
 
