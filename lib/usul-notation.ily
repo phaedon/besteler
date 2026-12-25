@@ -254,7 +254,7 @@ EvferVelvele = \drummode {
 
 %%%%%%%%%% Raks Aksağı: 5+4
 
-RaksAksagi = { \time 9/8 \set Timing.beatStructure = 2,2,2,3 \beamGroups 1/16 4,4,4,4,2 }
+RaksAksagi = { \time 9/8 \set Timing.beatStructure = 2,3,2,2 }
 
 RaksAksagiPattern = \drummode {
   kdl4^\DUM
