@@ -38,12 +38,13 @@ sectionA = \relative c' {
   \riff \bar "||"
 }
 
-% The double barlines inside this passage are where the source has them.
+% The source also has double barlines after the first and fourth bars, in the middle of the
+% phrase. They are left out here.
 sectionAend = \relative c' {
-  r4 d'8 e e4 f8 e d | \bar "||"
+  r4 d'8 e e4 f8 e d |
   e4 e8 a e4 efb8 d c |
   c8 bfc c bfc d bfc bfc a g |
-  a4 d8 e e4 f8 e d | \bar "||"
+  a4 d8 e e4 f8 e d |
   e4 e8 a e4 efb8 d c |
   c8 bfc c bfc d bfc bfc a g | \bar ".|:-||"
 }
@@ -121,8 +122,6 @@ taksim = \relative c' {
   \JumpText "After the taksim: back to E"
 }
 
-BarlinesForm = { \repeat unfold 48 { \AksakBars } }
-
 TheBreaks = {
   % sectionA
   \repeat unfold 2 { s8*9*4 \break }
@@ -195,7 +194,6 @@ MelodyForm = {
 \book {
   \score {
     \new Staff <<
-      \new Voice = "BarlinesForm" { \BarlinesForm }
       \new Voice = "BreaksForm" { \TheBreaks }
       \new Voice = "MelodyForm" { \StaffOverides \MelodyForm }
     >>
