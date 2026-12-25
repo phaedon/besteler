@@ -5,6 +5,8 @@ the build.
 
 - **To transcribe a PDF or scan into a score,** follow every step of
   `.github/agents/transcribe-score.agent.md`.
+- **To correct a score** from a list or a comment, also in a pull request that you opened
+  yourself, follow every step of `.github/agents/correct-score.agent.md`.
 - Build with `bazel build //...`. LilyPond warnings are errors: fix the cause, never
   the check.
 - Run `tools/format_scores.py` on any score you change.

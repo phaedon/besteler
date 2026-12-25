@@ -66,13 +66,13 @@ hanefourBsecondending = \relative c' {
 BarlinesForm = {
   \MuhammesBars
   \MuhammesBars
-  \MuhammesBars s1
+  \MuhammesBars s1 \nibar "|"
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
-  s1 \bar "||"
+  s1 \nibar "||"
   \MuhammesBars
   s1 \bar "!"
   %\repeat unfold 4 { \MuhammesBars }
@@ -191,7 +191,6 @@ UsulFormMidi = \repeat unfold 8 {
     >>
     \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }

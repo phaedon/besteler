@@ -88,7 +88,7 @@ BarlinesForm = {
   \repeat unfold 4 { \CifteDuyekBars }
 
   \CifteDuyekBars \CifteDuyekBars
-  s1 \bar "||" s1 \bar "||" s1 \bar "||"
+  s1 \nibar "||" s1 \nibar "||" s1 \nibar "||"
 
   \repeat unfold 4 { \CifteDuyekBars }
   \repeat unfold 4 { \CifteDuyekBars }
@@ -185,7 +185,6 @@ UsulFormMidi = \repeat unfold 24 {
     >>
     \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }

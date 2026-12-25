@@ -1,0 +1,35 @@
+name: Correct a score
+description: List mistakes in a score that is on the website
+title: "Correct: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One score per issue, please. **Anyone can see what you write here.**
+        For a new score that isn't on the website yet, comment on its pull request instead.
+  - type: input
+    id: score
+    attributes:
+      label: Score
+      description: A link to its PDF, or the makam, form and composer.
+      placeholder: https://phaedon.github.io/modal-music-treasury/...
+    validations:
+      required: true
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Corrections
+      description: |
+        One per line, in your own words. Say which bar, and what it should be. The small
+        number at the start of each line of music is the number of its first bar.
+      placeholder: |
+        - Bar 3: this is a hicaz tetrachord on D, so the F needs a sharp.
+        - Bar 12: the last two notes should be sixteenths, not eighths.
+        - Words, second line: "sevda", not "seyda".
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: For example the original page, another edition, or how it's usually played. If you're not sure, say so.

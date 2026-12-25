@@ -359,31 +359,42 @@ CifteDuyekBeams = {
 }
 
 %% NIBAR
-increaseBarNumber = \applyContext
-#(lambda (x)
-   (let ((measurepos (ly:context-property x 'measurePosition)))
-     (if (< 0 (ly:moment-main-numerator measurepos))
-         (begin
+%% Puts a barline anywhere and starts counting beats again after it. Only a real barline
+%% makes a new bar number: dotted ("!") and invisible ("") ones are inside an usul.
+increaseBarNumber =
+#(define-music-function (newbar) (boolean?)
+   #{
+     \applyContext
+     #(lambda (x)
+        (define (add-one name)
           (ly:context-set-property!
-           (ly:context-property-where-defined x 'internalBarNumber)
-           'internalBarNumber
-           (1+ (ly:context-property x 'internalBarNumber)))
-          (ly:context-set-property!
-           (ly:context-property-where-defined x 'currentBarNumber)
-           'currentBarNumber
-           (1+ (ly:context-property x 'currentBarNumber)))
-          (ly:context-set-property!
-           (ly:context-property-where-defined x 'measurePosition)
-           'measurePosition
-           (ly:make-moment 0 1
-             (ly:moment-grace-numerator measurepos)
-             (ly:moment-grace-denominator measurepos)))))))
+           (ly:context-property-where-defined x name)
+           name
+           (1+ (ly:context-property x name))))
+        (let ((measurepos (ly:context-property x 'measurePosition)))
+          (if (< 0 (ly:moment-main-numerator measurepos))
+              (begin
+               (add-one 'internalBarNumber)
+               (if newbar
+                   (begin
+                    (add-one 'currentBarNumber)
+                    ;; Otherwise a number here is in brackets, as if inside a bar.
+                    (ly:context-set-property!
+                     (ly:context-property-where-defined x 'currentBarNumber)
+                     'measureStartNow #t)))
+               (ly:context-set-property!
+                (ly:context-property-where-defined x 'measurePosition)
+                'measurePosition
+                (ly:make-moment 0 1
+                  (ly:moment-grace-numerator measurepos)
+                  (ly:moment-grace-denominator measurepos)))))))
+   #})
 
 
 nibar = #(define-music-function (x) (string?)
            #{
              \bar $x
-             \increaseBarNumber
+             \increaseBarNumber #(not (member x '("!" "")))
            #})
 
 %% SOME THINGS FOR MAKING USUL NOTATION

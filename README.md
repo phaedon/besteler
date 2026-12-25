@@ -140,6 +140,11 @@ wrong signature, and no warning.
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 
+**Bar numbers** are printed at the start of each line by the library. Every full barline
+starts a new number, and so does each first or second ending that has a barline before it.
+In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
+and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count.
+
 ### Formatting
 
 To tidy the indentation, braces and trailing spaces of every score (needs
