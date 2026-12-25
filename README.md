@@ -6,6 +6,9 @@ Makam and related music from Turkey, Greece, the Balkans and their neighbours,
 engraved with [LilyPond](https://lilypond.org), plus the shared library of makam, usul
 and text definitions the scores are built on.
 
+**Found a mistake, or have a score to add?** See [how to contribute](CONTRIBUTING.md). You
+don't need to know LilyPond.
+
 ## Adam Good
 
 This collection exists because of **Adam Good**. For some two decades he has engraved
