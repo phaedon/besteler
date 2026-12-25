@@ -1,34 +1,21 @@
-%{
-  Shortcuts common for Turkish Classical / Ottoman music notation.
-  Key Signatures for various makams in plain Latin characters
-  Notation for usuls
-  
-  by Adam Good, 2007
-%}
+%% How the melody looks: staff style, tuplets, repeats, signs and text over the staff.
+%%
+%% By Adam Good, 2007.
 
 \version "2.26.0"
 
-%looksfaster = {\shiftDurations #1 #0}
+%%%%%%%%%% Staff style
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% TURKISH MUSIC NOTATION STAFF OVERIDES
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Every score starts its melody with this.
 StaffOverides = {
-  \set Staff.extraNatural = ##f
-  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
+  % The key and time signature aren't announced at the end of the line before, and
+  % natural signs don't cancel the old key.
   \set Staff.explicitKeySignatureVisibility = #end-of-line-invisible
   \set Staff.printKeyCancellation = ##f
+  \set Staff.extraNatural = ##f
+  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
 
-  %{\override Score.BreakAlignment.break-align-orders =
-  #(make-vector  3
-    '(left-edge
-      clef
-      key-cancellation
-      staff-bar
-      key-signature
-      time-signature
-  )) %}
-  
+  % The space after a barline, by what follows it.
   \override Score.BarLine.space-alist = #'(
     (time-signature . (extra-space . 0.75))
     (custos . (minimum-space . 2.0))
@@ -40,238 +27,116 @@ StaffOverides = {
     (right-edge . (extra-space . 0.0))
   )
 
-  \override Score.VoltaBracket.font-name = #"C059"
-  \override Score.VoltaBracket.font-size = #-2.0
-  \override BreathingSign.Y-offset = #3
   \override NoteHead.font-size = #-1
-  
+  \override BreathingSign.Y-offset = #3
+  \override TupletBracket.bracket-visibility = ##t
+  \override Score.VoltaBracket.font-name = "C059"
+  \override Score.VoltaBracket.font-size = #-2
+
+  % Section names, such as "Teslim", start above the clef.
+  \override Score.RehearsalMark.break-align-symbols = #'(clef)
   \override Score.RehearsalMark.self-alignment-X = #LEFT
   \override Score.RehearsalMark.X-offset = #1.3
-  \override Score.RehearsalMark.break-align-symbols = #'(clef)
-  \override Score.RehearsalMark.font-size = #'-0.1
-  \override TupletBracket.bracket-visibility = ##t
+  \override Score.RehearsalMark.font-size = #-0.1
 }
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% TUPLETS AND TRIPLETS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-TupletString = {
-  \tupletSpan 4 \tupletUp
-}
+%%%%%%%%%% Tuplets
 
-TupletStringSixteenths = {
-  \tupletSpan 8 \tupletUp
-}
+% Brackets above the staff, one for each quarter note. Goes before a \tuplet.
+TupletString = { \tupletSpan 4 \tupletUp }
 
-Triplet = #(define-music-function (music) (ly:music?)
-  #{ \tupletSpan 4 \tupletUp \tuplet 3/2
-    $music #})
+% Triplets, with a bracket for each quarter: \Triplet { c8 d e }
+Triplet =
+#(define-music-function (music) (ly:music?)
+   #{ \tupletSpan 4 \tupletUp \tuplet 3/2 $music #})
 
-TripletSixteen = #(define-music-function (music) (ly:music?)
-  #{ \tupletSpan 8 \tupletUp \tuplet 3/2
-    $music #})
+% Triplets, with a bracket for each eighth: \TripletSixteen { c16 d e }
+TripletSixteen =
+#(define-music-function (music) (ly:music?)
+   #{ \tupletSpan 8 \tupletUp \tuplet 3/2 $music #})
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% DIFFERENT ENDINGS ON REPEATS OR HANEYE MARKINGS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-MyVolta = #(define-music-function (marktext) (markup?)
-  #{ 
-    \set Score.repeatCommands = #(list (list 'volta
-  #{ \markup { $marktext } #}
-))
-#})
+%%%%%%%%%% Endings
 
-% Like \MyVolta, for an ending that directly follows another: closes that one first.
-MyVoltaNext = #(define-music-function (marktext) (markup?)
-  #{
-    \set Score.repeatCommands = #(list '(volta #f) (list 'volta marktext))
-  #})
+% Starts an ending with any text over it, such as "1." or "II. Hâneye".
+MyVolta =
+#(define-music-function (text) (markup?)
+   #{ \set Score.repeatCommands = #`((volta ,text)) #})
+
+% The same, for an ending that directly follows another: closes that one first.
+MyVoltaNext =
+#(define-music-function (text) (markup?)
+   #{ \set Score.repeatCommands = #`((volta #f) (volta ,text)) #})
 
 MyVoltaOff = { \set Score.repeatCommands = #'((volta #f)) }
 
-#(define-public (bracket-stencils grob)
-  (let ((lp (grob-interpret-markup grob (markup #:fontsize 3.5 #:translate (cons -0.3 -0.5) "[")))
-	(rp (grob-interpret-markup grob (markup #:fontsize 3.5 #:translate (cons -0.3 -0.5) "]"))))
-       (list lp rp)))
+%%%%%%%%%% Segno and coda
 
-bracketify = #(define-music-function (arg) (ly:music?)
-  (_i "Tag @var{arg} to be parenthesized.")
-  #{
-    \once \override Parentheses.stencils = #bracket-stencils
-    \parenthesize $arg
-#})
+% A sign above the clef, with two texts after it. The second one is in italics.
+signAtClef =
+#(define-music-function (sign offset name instruction)
+   (string? number-pair? string? string?)
+   #{
+     \once \override Score.RehearsalMark.X-offset = #(car offset)
+     \once \override Score.RehearsalMark.Y-offset = #(cdr offset)
+     \once \override Score.RehearsalMark.font-size = 0
+     \mark \markup {
+       \normalsize \musicglyph $sign
+       \hspace #0.2 \raise #-1.5 $name
+       \hspace #0.2 \raise #-1.5 \italic $instruction
+     }
+   #})
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% SEGNO AND FINES
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-CustomSegno = #(define-music-function (markp marktext) (string? string?) 
-  #{ 
-    \once \override Score.RehearsalMark.break-align-symbols = #'(clef)
-    \once \override Score.RehearsalMark.X-offset = #2.0
-    \once \override Score.RehearsalMark.Y-offset = #1.0
-    \once \override Score.RehearsalMark.font-size = #'0.0
-    \mark \markup {\normalsize \musicglyph "scripts.segno"
-      \hspace #0.2 \raise #-1.5 $markp \hspace #0.2 \raise #-1.5 \italic $marktext }
-#})
+% At the start of a section: \CustomSegno "Teslim" ""
+CustomSegno = \signAtClef "scripts.segno" #'(2 . 1) \etc
+CustomCoda = \signAtClef "scripts.coda" #'(0 . 2) \etc
 
-CustomSegnoBox = #(define-music-function (markp marktext) (string? string?) 
-  #{ 
-    \once \override Score.RehearsalMark.break-align-symbols = #'(clef)
-    \once \override Score.RehearsalMark.X-offset = #2.0
-    \once \override Score.RehearsalMark.Y-offset = #1.0
-    \once \override Score.RehearsalMark.font-size = #'0.0
-    \mark \markup {\normalsize \musicglyph "scripts.segno"
-      \hspace #0.2 \raise #-1.5 \bold \box $markp \hspace #0.2 \raise #-1.5 $marktext }
-#})
-
-CustomCoda = #(define-music-function (markp marktext) (string? string?) 
-  #{ 
-    \once \override Score.RehearsalMark.break-align-symbols = #'(clef)
-    \once \override Score.RehearsalMark.X-offset = #0.0
-    \once \override Score.RehearsalMark.Y-offset = #2.0
-    \once \override Score.RehearsalMark.font-size = #'0.0
-    \mark \markup {\normalsize \musicglyph "scripts.coda"
-      \hspace #0.2 \raise #-1.5 $markp \hspace #0.2 \raise #-1.5 \italic $marktext }
-#})
-
-CustomCodaBox = #(define-music-function (markp marktext) (string? string?) 
-  #{ 
-    \once \override Score.RehearsalMark.break-align-symbols = #'(clef)
-    \once \override Score.RehearsalMark.X-offset = #0.0
-    \once \override Score.RehearsalMark.Y-offset = #2.0
-    \once \override Score.RehearsalMark.font-size = #'0.0
-    \mark \markup {\normalsize \musicglyph "scripts.coda"
-      \hspace #0.2 \raise #-1.5 \bold \box $markp \hspace #0.2 \raise #-1.5 $marktext }
-#})
-
-% Function to print a break after a specific number of beats
-breakafter = #(define-music-function (count beats) (integer? ly:music?)
-  #{
-    \repeat unfold $count $beats \break
-  #}
-)
-
-% Function to print a specified number of slashes
-MySkip = #(define-music-function (count) ( integer?)
-  #{
-    \repeat unfold $count { \skip1 }
-  #}
-)
-
-MyRehearse =
-#(define-music-function (specify marktext) (pair? string?)
-  (make-music 'TextScriptEvent
-    'text (markup #:hspace 0.0 #:raise 0.0 #:translate specify #:italic #:fontsize -1 marktext)))
-
+% Over a note, moved by a pair of distances: d4-\MySegno #'(1 . 0)
 MySegno =
-#(define-music-function (specify) (pair?)
-  (make-music 'TextScriptEvent
-    'direction UP
-    'text (markup #:hspace 0.0 #:raise 0.0 #:translate specify #:musicglyph "scripts.segno")))
+#(define-event-function (offset) (number-pair?)
+   #{ ^\markup { \hspace #0 \translate $offset \musicglyph "scripts.segno" } #})
 
-MyCoda = { \mark \markup { \musicglyph "scripts.coda" } }
+%%%%%%%%%% Text
 
-#(define-markup-command (rehearse layout props name) (string?)
-  (interpret-markup layout props
-    (markup #:hspace 0.0 #:raise 0.0 name)))
+% Small italic text by a note, moved by a pair of distances: d4-\MyRehearse #'(0 . 0) "Fine"
+MyRehearse =
+#(define-event-function (offset text) (number-pair? string?)
+   #{ -\markup { \hspace #0 \translate $offset \italic \fontsize #-1 $text } #})
 
-% Function to print a specified number of slashes
-comp = #(define-music-function (count) ( integer?)
-  #{
-    \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
-    \override Rest.thickness = #0.48
-    \override Rest.slope = #1.7
-    \repeat unfold $count { r4 }
-    \revert Rest.stencil
-  #}
-)
-
-DaCapoAlFineDOWN=_\markup{ \hspace #-8 \raise #-2.0 "D.C. al fine" }
-DaCapoAlFineUP=^\markup{ \hspace #-8 \raise #0.0 "D.C. al fine" }
-
+% Italic text above the staff, where a tempo mark would be.
 MessageMU =
-#(define-music-function
-  (text)
-  (string?)
-  #{
-    \tempo \markup \override #'(font-series . normal) \italic $text
-  #})
+#(define-music-function (text) (string?)
+   #{ \tempo \markup \override #'(font-series . normal) \italic $text #})
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% TEXT SPANNERS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-SpanTextUp = #(define-music-function (spantext) (string?) 
-  #{ 
-\override TextSpanner.direction = #UP
-\once \override TextSpanner.bound-details.left.padding = #-0.7
-\once \override TextSpanner.bound-details.left.text = \markup { \small { \concat { $spantext } } }
-\once \override TextSpanner.style = #'dashed-line
-\once \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
-\once \override TextSpanner.bound-details.right.text =
-    \markup { \draw-line #'(0 . -1) }
-\once \override TextSpanner.bound-details.right.padding = #0
-\once \override TextSpanner.font-shape = #'italic
-#})
+% A dashed line with a text at its start, for passages such as "(SAZ)". The passage itself
+% is marked with \startTextSpan and \stopTextSpan.
+spanText =
+#(define-music-function (direction hook padding text)
+   (ly:dir? number? number? string?)
+   #{
+     \override TextSpanner.direction = $direction
+     \once \override TextSpanner.style = #'dashed-line
+     \once \override TextSpanner.font-shape = #'italic
+     \once \override TextSpanner.bound-details.left.text = \markup \small $text
+     \once \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
+     \once \override TextSpanner.bound-details.left.padding = #-0.7
+     \once \override TextSpanner.bound-details.right.text =
+       \markup \draw-line #(cons 0 hook)
+     \once \override TextSpanner.bound-details.right.padding = $padding
+   #})
 
-xSpanTextUp = #(define-music-function (spantext) (string?) 
-  #{ 
-\override TextSpanner.direction = #UP
-\once \override TextSpanner.bound-details.left.padding = #-0.7
-\once \override TextSpanner.staff-padding = #6
-\once \override TextSpanner.bound-details.left.text = \markup { \small { \concat { $spantext } } }
-\once \override TextSpanner.style = #'line
-\once \override TextSpanner.bound-details.left.stencil-align-dir-y = #LEFT
-\once \override TextSpanner.bound-details.right.text =
-    \markup { \draw-line #'(0 . -1) }
-\once \override TextSpanner.bound-details.right.padding = #-1
-\once \override TextSpanner.font-shape = #'italic
-#})
+SpanTextUp = \spanText #UP #-1 #0 \etc
+SpanTextDown = \spanText #DOWN #1 #-1 \etc
 
-SpanTextDown = #(define-music-function (spantext) (string?) 
-  #{ 
-\override TextSpanner.direction = #DOWN
-\once \override TextSpanner.bound-details.left.padding = #-0.7
-\once \override TextSpanner.bound-details.left.text = \markup { \small { \concat { $spantext } } }
-\once \override TextSpanner.style = #'dashed-line
-\once \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
-\once \override TextSpanner.bound-details.right.text =
-    \markup { \draw-line #'(0 . 1) }
-\once \override TextSpanner.bound-details.right.padding = #-1
-\once \override TextSpanner.font-shape = #'italic
-#})
+%%%%%%%%%% Skips and line breaks
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% MISC
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-rs = {
-  \once \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
-  \once \override Rest.thickness = #0.48
-  \once \override Rest.slope = #1.7
-  r4
-}
+% A number of whole notes of empty music.
+MySkip =
+#(define-music-function (count) (integer?)
+   #{ \repeat unfold $count { \skip 1 } #})
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% TRANSPOSITION DEFINITIONS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-bolahenktuning = {\transposition g,} %%% rast on D
-% davudtuning = {\transposition a,} %%% rast on E
-% sahtuning = {\transposition bfk,} %%% rast on F
-% mansurtuning = {\transposition c,} %%% rast on G
-% kiztuning = {\transposition d,} %%% rast on A
-% mustahsentuning = {\transposition e,} %%% rast on B
-% supurdetuning = {\transposition f,} %%% rast on C
-% girift = {\transposition c,}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% BREAKING RULES
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-breakUsulOn=\break
-breakUsulOff={}
-
-breakSectionOn={\break}
-breakSectionOff={}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% END
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Scores choose one of each pair, to turn all their breaks after an usul or a section on
+% or off in one place.
+breakUsulOn = \break
+breakUsulOff = {}
+breakSectionOn = { \break }
+breakSectionOff = {}

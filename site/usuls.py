@@ -16,40 +16,39 @@ from pathlib import Path
 # time:     the time signature
 # groups:   how the cycle divides, in beats, with ; between the usuls of a longer one
 # patterns: in usul-notation.ily, with what to call them on the page
-# Shortest first. A pattern written in longer or shorter notes than the time
-# signature says is adjusted to fit.
+# Shortest first.
 USULS = [
-    ("NimSofyan", "2/4", "2", {"Basic": "NimSofyanPatternOne"}),
-    ("Semai", "3/4", "3", {"Basic": "SemaiPatternOne"}),
-    ("Sofyan", "4/4", "4", {"Basic": "SofyanPatternOne", "Velvele": "SofyanPatternVelOne"}),
-    ("TurkAksagi", "5/8", "2+3", {"Basic": "TurkAksagiPatternOne", "Velvele": "TurkAksagiPatternVelOne"}),
-    ("YurukSemai", "6/8", "3+3", {"Basic": "YurukSemaiPatternOne", "Velvele": "YurukSemaiPatternVelOne"}),
+    ("NimSofyan", "2/4", "2", {"Basic": "NimSofyanPattern"}),
+    ("Semai", "3/4", "3", {"Basic": "SemaiPattern"}),
+    ("Sofyan", "4/4", "4", {"Basic": "SofyanPattern", "Velvele": "SofyanVelvele"}),
+    ("TurkAksagi", "5/8", "2+3", {"Basic": "TurkAksagiPattern", "Velvele": "TurkAksagiVelvele"}),
+    ("YurukSemai", "6/8", "3+3", {"Basic": "YurukSemaiPattern", "Velvele": "YurukSemaiVelvele"}),
     ("SenginSemai", "6/4", "3+3", {"Basic": "SenginSemaiPattern"}),
-    ("DevriHindi", "7/8", "3+2+2", {"Basic": "DevriHindiPatternOne", "Velvele 1": "DevriHindiPatternVelOne", "Velvele 2": "DevriHindiPatternVelTwo"}),
-    ("DevriTuran", "7/8", "2+2+3", {"Basic": "DevriTuranPatternOne", "Velvele": "DevriTuranPatternVelOne"}),
-    ("Duyek", "8/8", "4+4", {"Basic": "DuyekPatternOne", "Velvele": "DuyekPatternVelOne"}),
-    ("AgirDuyek", "8/4", "4+4", {"Velvele": "AgirDuyekPattern"}),
-    ("Musemmen", "8/8", "3+2+3", {"Basic": "MusemmenPatternOne", "Velvele": "MusemmenPatternVelOne"}),
-    ("Aksak", "9/8", "2+2+2+3", {"Basic": "AksakPatternOne", "Velvele": "AksakPatternVelOne"}),
-    ("AgirAksak", "9/4", "2+2+2+3", {"Basic": "AgirAksakPatternOne", "Velvele": "AgirAksakPatternVelOne"}),
-    ("Evfer", "9/8", "2+2+2+3", {"Basic": "EvferPatternOne", "Velvele": "EvferPatternVelOne"}),
-    ("RaksAksagi", "9/8", "2+3+2+2", {"Basic": "RaksAksagiPatternOne", "Velvele": "RaksAksagiPatternVelOne"}),
-    ("CifteSofyan", "9/8", "2+2+2+3", {"Basic": "CifteSofyanPatternOne", "Velvele": "CifteSofyanPatternVelOne"}),
-    ("AksakSemai", "10/8", "3+2+2+3", {"Basic": "AksakSemaiPattern", "Velvele": "AksakSemaiPatternVel"}),
-    ("Curcuna", "10/8", "3+2+2+3", {"Basic": "CurcunaPatternOne"}),
-    ("AyinDevriRevani", "14/8", "3+4+3+4", {"Basic": "AyinDevriRevaniPatternOne", "Velvele": "AyinDevriRevaniPatternTwo"}),
-    ("CifteDuyek", "16/4", "4+4+4+4", {"Basic": "CifteDuyekPattern", "Velvele": "CifteDuyekPatternVel"}),
-    ("Fahte", "20/4", "4+6+6+4", {"Basic": "FahtePatternOne", "Velvele 1": "FahtePatternVelOne", "Velvele 2": "FahtePatternVelTwo"}),
-    ("Cenber", "24/4", "4+4+6+6+4", {"Basic": "CenberPatternOne", "Velvele 1": "CenberPatternVelOne", "Velvele 2": "CenberPatternVelTwo"}),
-    ("DevriKebir", "28/4", "6+4+4+6+4+4", {"Basic 1": "DevriKebirPatternOne", "Basic 2": "DevriKebirPatternTwo", "Velvele 1": "DevriKebirPatternVelOne", "Velvele 2": "DevriKebirPatternVelTwo", "Velvele 3": "DevriKebirPatternVelThree"}),
-    ("Hafif", "32/4", "4+4+4+4+4+4+4+4", {"Basic 1": "HafifPatternOne", "Basic 2": "HafifPatternTwo", "Velvele": "HafifPatternVelOne"}),
-    ("Muhammes", "32/4", "4+4+4+4+4+4+4+4", {"Basic": "MuhammesPatternOne", "Velvele": "MuhammesPatternVelOne"}),
-    ("Berefsan", "32/4", "6+6+4+4+4+4+4", {"Basic": "BerefsanPattern", "Velvele": "BerefsanPatternVel"}),
+    ("DevriHindi", "7/8", "3+2+2", {"Basic": "DevriHindiPattern", "Velvele 1": "DevriHindiVelvele", "Velvele 2": "DevriHindiVelveleTwo"}),
+    ("DevriTuran", "7/8", "2+2+3", {"Basic": "DevriTuranPattern", "Velvele": "DevriTuranVelvele"}),
+    ("Duyek", "8/8", "4+4", {"Basic": "DuyekPattern", "Velvele": "DuyekVelvele"}),
+    ("AgirDuyek", "8/4", "4+4", {"Velvele": "AgirDuyekVelvele"}),
+    ("Musemmen", "8/8", "3+2+3", {"Basic": "MusemmenPattern", "Velvele": "MusemmenVelvele"}),
+    ("Aksak", "9/8", "2+2+2+3", {"Basic": "AksakPattern", "Velvele": "AksakVelvele"}),
+    ("AgirAksak", "9/4", "2+2+2+3", {"Basic": "AgirAksakPattern", "Velvele": "AgirAksakVelvele"}),
+    ("Evfer", "9/8", "2+2+2+3", {"Basic": "EvferPattern", "Velvele": "EvferVelvele"}),
+    ("RaksAksagi", "9/8", "2+3+2+2", {"Basic": "RaksAksagiPattern", "Velvele": "RaksAksagiVelvele"}),
+    ("CifteSofyan", "9/8", "2+2+2+3", {"Basic": "CifteSofyanPattern", "Velvele": "CifteSofyanVelvele"}),
+    ("AksakSemai", "10/8", "3+2+2+3", {"Basic": "AksakSemaiPattern", "Velvele": "AksakSemaiVelvele"}),
+    ("Curcuna", "10/8", "3+2+2+3", {"Basic": "CurcunaPattern"}),
+    ("AyinDevriRevani", "14/8", "3+4+3+4", {"Basic": "AyinDevriRevaniPattern", "Velvele": "AyinDevriRevaniVelvele"}),
+    ("CifteDuyek", "16/4", "4+4+4+4", {"Basic": "CifteDuyekPattern", "Velvele": "CifteDuyekVelvele"}),
+    ("Fahte", "20/4", "4+6+6+4", {"Basic": "FahtePattern", "Velvele 1": "FahteVelvele", "Velvele 2": "FahteVelveleTwo"}),
+    ("Cenber", "24/4", "4+4+6+6+4", {"Basic": "CenberPattern", "Velvele 1": "CenberVelvele", "Velvele 2": "CenberVelveleTwo"}),
+    ("DevriKebir", "28/4", "6+4+4+6+4+4", {"Basic 1": "DevriKebirPattern", "Basic 2": "DevriKebirPatternTwo", "Velvele 1": "DevriKebirVelvele", "Velvele 2": "DevriKebirVelveleTwo", "Velvele 3": "DevriKebirVelveleThree"}),
+    ("Hafif", "32/4", "4+4+4+4+4+4+4+4", {"Basic 1": "HafifPattern", "Basic 2": "HafifPatternTwo", "Velvele": "HafifVelvele"}),
+    ("Muhammes", "32/4", "4+4+4+4+4+4+4+4", {"Basic": "MuhammesPattern", "Velvele": "MuhammesVelvele"}),
+    ("Berefsan", "32/4", "6+6+4+4+4+4+4", {"Basic": "BerefsanPattern", "Velvele": "BerefsanVelvele"}),
     ("Sakil", "48/4", "4+6+4+6+6+6+4+4+4+4", {"Basic": "SakilPattern"}),
     ("AgirSakil", "48/2", "4+6+4+6+6+6+4+4+4+4", {"Basic": "AgirSakilPattern"}),
-    ("MuzaafDevriKebir", "56/4", "6+4+4+6+4+4; 6+4+4+6+4+4", {"Velvele": "MuzaafDevriKebirPatternOne"}),
+    ("MuzaafDevriKebir", "56/4", "6+4+4+6+4+4; 6+4+4+6+4+4", {"Velvele": "MuzaafDevriKebirVelvele"}),
     ("Havi", "64/4", "4+4+6+6+4+4+4+4+4+4+4+4+4+4+4", {"Basic": "HaviPattern"}),
-    ("Zencir", "120/4", "4+4+4+4; 4+6+6+4; 4+4+6+6+4; 6+4+4+6+4+4; 6+6+4+4+4+4+4", {"Velvele": "ZencirPatternVel"}),
+    ("Zencir", "120/4", "4+4+4+4; 4+6+6+4; 4+4+6+6+4; 6+4+4+6+4+4; 6+6+4+4+4+4+4", {"Velvele": "ZencirVelvele"}),
 ]  # fmt: skip
 
 # More than this and the engraving gets crowded.
@@ -61,8 +60,7 @@ class Library:
 
     TOKEN = re.compile(
         r"""\s*(?:
-          (?P<skip>\\(?:stemUp|stemDown|drummode|break)\b|\\(?:ni)?bar\s*"[^"]*"|[{}])
-        | \\repeat\s+unfold\s+(?P<times>\d+)\s*\{(?P<again>[^{}]*)\}
+          (?P<skip>\\drummode\b|[{}])
         | \\(?P<name>\w+)
         | (?P<note>kdl|kdh|<\s*kd[lh]\s+kd[lh]\s*>)(?P<length>\d+\.?)?[_^]\\(?P<syllable>[A-Z]+)
         )""",
@@ -71,12 +69,11 @@ class Library:
 
     def __init__(self, path):
         text = path.read_text(encoding="utf-8")
-        text = re.sub(r"%\{.*?%\}", "", text, flags=re.S)
         self.text = re.sub(r"%.*", "", text)
-        self.syllables = dict(re.findall(r'^([A-Z]+)=\\markup.*?\{"([^"]+)"\}', self.text, re.M))
+        self.syllables = dict(re.findall(r'^([A-Z]+) = \\syllable \S+ "([^"]+)"', self.text, re.M))
 
     def block(self, name):
-        match = re.search(rf"^{name}\s*=\s*\{{(.*?)^\}}", self.text, re.M | re.S)
+        match = re.search(rf"^{name} = (?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
         return match[1] if match else sys.exit(f"{name} isn't in usul-notation.ily")
 
     def strokes(self, name):
@@ -93,10 +90,7 @@ class Library:
             if not token:
                 sys.exit(f"{name}: can't read {text[at:at + 40].strip()!r}")
             at = token.end()
-            if token["times"]:
-                # A length carries over from before the repeat and out of it.
-                text = text[:at] + f" {token['again']} " * int(token["times"]) + text[at:]
-            elif token["name"]:
+            if token["name"]:
                 self._read(token["name"], self.block(token["name"]), found)
             elif token["note"]:
                 length = token["length"] or length
@@ -117,9 +111,8 @@ def read(path):
         for label, variable in patterns.items():
             strokes = [(length * unit, *rest) for length, *rest in library.strokes(variable)]
             total = sum(s[0] for s in strokes)
-            if total not in (beats, beats * 2, Fraction(beats, 2)):
+            if total != beats:
                 sys.exit(f"{variable} lasts {total} beats, but {name} is {time}")
-            strokes = [(length * beats / total, *rest) for length, *rest in strokes]
             found.append({"label": label, "file": variable, "strokes": strokes})
         usuls.append({"name": name, "time": time, "beats": beats, "unit": unit, "sections": sections, "patterns": found})
     return usuls
