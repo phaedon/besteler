@@ -164,9 +164,10 @@ easiest to find; in a long usul, one phrase per line may read better.
 GitHub Actions runs `bazel build //...` on every pull request and every push to `main`
 (see `.github/workflows/scores.yml`).
 
-- **Pull requests:** the PDFs are attached to the workflow run as `scores`, and a
-  comment lists the pages that look different, with a
-  [before-and-after report](#seeing-what-changed).
+- **Pull requests:** a comment links to the PDFs of new scores, and lists the pages of
+  existing ones that look different, with a
+  [before-and-after report](#seeing-what-changed). It's updated after every build. All the
+  PDFs together are attached to the workflow run as `scores`.
 - **`main`:** the PDFs are published to the website linked at the top.
 
 New scores appear on the site automatically, with an image of their first line. The

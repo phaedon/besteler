@@ -39,11 +39,10 @@ PDF afterwards, because the agent can misunderstand.
 
 New transcriptions wait in a [pull request](https://github.com/phaedon/modal-music-treasury/pulls)
 until someone who knows the music has checked them. The description has a "To check" list
-of the places that were hard to read. To see the score:
+of the places that were hard to read.
 
-1. Open the pull request and its **Checks** tab.
-2. Choose **Scores**, and download **scores** under **Artifacts**. You have to be signed in.
-3. Unzip it, and open the PDF.
+To see the score, scroll down to the comment by **github-actions** and click **US Letter**
+or **A4**. You have to be signed in. The links always lead to the latest version.
 
 Compare it with the scan, which is in the issue that the pull request names. Then put all
 your corrections in one comment, in the same style as above. If everything is right, say
