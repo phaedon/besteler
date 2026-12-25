@@ -198,7 +198,6 @@ UsulFormMidi = \repeat unfold 9 {
     >>
     \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" }
       \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
