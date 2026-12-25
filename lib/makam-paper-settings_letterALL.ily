@@ -23,6 +23,17 @@ date = #(strftime "%d.%m.%Y" (localtime (current-time)))
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \layout {
+  \context {
+    \Score
+    % Small bar numbers at the start of each line. They take up no room, so that they
+    % never move the music or add a page. A number in brackets means that the line goes on
+    % with a bar from the line before, as in long usuls.
+    barNumberVisibility = #first-bar-number-invisible
+    \override BarNumber.font-size = #-3
+    \override BarNumber.outside-staff-priority = ##f
+    \override BarNumber.Y-extent = #empty-interval
+    \override BarNumber.vertical-skylines = ##f
+  }
 }
 
 \paper {

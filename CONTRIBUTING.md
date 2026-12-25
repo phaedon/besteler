@@ -8,7 +8,7 @@ your comments and any scans you attach.
 
 | You want to | Do this |
 | --- | --- |
-| Correct a score on the [website](https://phaedon.github.io/modal-music-treasury/) | [Open an issue](https://github.com/phaedon/modal-music-treasury/issues/new/choose) |
+| Correct a score on the [website](https://phaedon.github.io/modal-music-treasury/) | [Fill in a correction](https://github.com/phaedon/modal-music-treasury/issues/new?template=correction.yml) |
 | Correct a new score that isn't on the website yet | Comment on its [pull request](https://github.com/phaedon/modal-music-treasury/pulls) |
 | Have a scan turned into a score | [Fill in a transcription request](https://github.com/phaedon/modal-music-treasury/issues/new?template=transcription-request.yml) |
 | Edit or add LilyPond files yourself | [Open a pull request](#editing-the-files-yourself) |
@@ -17,13 +17,14 @@ your comments and any scans you attach.
 
 Write a list in plain language, as you would to another musician. For example:
 
-> - Page 1, line 1, bar 3: this is a hicaz tetrachord on D, so the F needs a sharp.
-> - Page 1, line 2, bar 2: the last two notes should be sixteenths, not eighths.
+> - Bar 3: this is a hicaz tetrachord on D, so the F needs a sharp.
+> - Bar 12: the last two notes should be sixteenths, not eighths.
 > - Words, second line: "sevda", not "seyda".
 
 - **Say which score,** with a link to its PDF if you can. One issue per score, please.
-- **Say where.** The scores have no bar numbers, so give the page, line and bar of our PDF.
-  Count first and second endings as separate bars. In a long usul, also say which part of
+- **Say where,** by bar number. The small number at the start of each line of music is the
+  number of its first bar. It's in brackets if the line begins in the middle of that bar.
+  First and second endings count as separate bars. In a long usul, also say which part of
   the bar you mean, such as "after the second dotted barline".
 - **Say what it should be,** not only that it's wrong. Naming the makam or tetrachord
   helps, because it settles the size of the accidentals too.
