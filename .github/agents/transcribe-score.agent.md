@@ -70,11 +70,15 @@ Otherwise use what the page supports, and list it as a question.
 ## 2. Learn the house style
 
 Read `README.md`, both example scores, `lib/makam-notation.ily`, and the parts of
-`lib/usul-notation.ily` and `lib/makam-text.ily` for this makam, usul and form. For an
+`lib/usul-notation.ily` and `lib/names.toml` for this makam, usul and form. For an
 instrumental piece also read a score of the same form in `scores/instrumental/`. For the
 key signature, search `turkish-makam.ly`:
 
     grep -n -i -A8 '<makam>' "$(find -L "$(bazel info output_base)/external" -name turkish-makam.ly | head -1)"
+
+If a makam, form, usul or person is missing from `lib/names.toml`, add it as the README
+describes under "Adding a name", and run `python3 tools/make_names.py`. Don't edit
+`lib/makam-names.ily` by hand.
 
 ## 3. Read the scan
 
