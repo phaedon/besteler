@@ -110,6 +110,8 @@ all of those **before** writing the score, with a smaller `clip` and a higher `d
 - faded or overwritten notes and words
 - first and second endings, repeat signs, handwritten corrections
 - the key signature, at the start of several staves
+- double barlines in the middle of a staff: one of the two lines is often the stem of the
+  next note, printed close to a single barline
 - wavy lines at the end of a staff, which mean that the bar goes on in the next one
 
 Use the music to settle doubts: the bar has to add up, parallel passages usually match,
@@ -210,6 +212,9 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   Notes, rhythms and the time signature stay as written; notes held across the source's
   extra barlines stay tied. Work out how long each accidental lasts from the **source's**
   barlines, before you move them. Say in the pull request how the source was divided.
+- **No dotted barlines in Aksak (9/8).** The bar is short enough to read without them, so
+  leave out `\AksakBars`, even though older scores here have it. The exception is a
+  köçekçe suite (köçek takımı), which is complex enough for them to help.
 - For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
   `\DevriHindiBars` prevent a break at the dotted barline.
 - The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
