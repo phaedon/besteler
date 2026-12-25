@@ -44,7 +44,7 @@ Kurdi = "Kürdî"
 KurdiliHicazkar = "Kürdîli Hicazkâr"
 Mahur = "Mâhûr"
 Muhayyer = "Muhayyer"
-MuhayyerKurdi = "Muhayyer Kürdi"
+MuhayyerKurdi = "Muhayyer Kürdî"
 MuhayyerSunbule = "Muhayyer Sünbüle"
 Mustear = "Müsteâr"
 Neva = "Nevâ"
@@ -205,16 +205,16 @@ HikmetBey = { name = "Hikmet Bey" }
 HuseyinFahreddinDede = { name = "Hüseyin Fahreddin Dede", born = 1854, died = 1911 }
 IrticalDede = { name = "İrticâl Dede" }
 IsmailHakkiBey = { name = "İsmail Hakkı Bey", born = 1865, died = 1927 }
-KanuniHaciArifBey = { name = "Kânuni Haci Ârif Bey", born = 1862, died = 1911 }
+KanuniHaciArifBey = { name = "Kânuni Hacı Ârif Bey", born = 1862, died = 1911 }
 KanuniOmerEfendi = { name = "Kânuni Ömer Efendi", died = 1870 }
 KatipCelebi = { name = "Kâtip Çelebi", born = 1609, died = 1657 }
-KeciArifMehmetAga = { name = "Keci Ârif Mehmet Ağa" }
+KeciArifMehmetAga = { name = "Keçi Ârif Mehmet Ağa" }
 KemalBatanay = { name = "Kemal Batanay", born = 1893, died = 1981 }
 KemalNiyaziSeyhun = { name = "Kemâl Niyazi Seyhun", born = 1885, died = 1967 }
 KemaniAliAga = { name = "Kemâni Ali Ağa", born = "1765 or 1770?", died = 1830 }
 KemaniHizirAga = { name = "Kemâni Hızır Ağa", died = 1760 }
 KemaniKevserHanim = { name = "Kemâni Kevser Hanım", born = "188?", died = "195?" }
-KemaniRizaEfendi = { name = "Kemâni Riza Efendi", born = 1780, died = 1852 }
+KemaniRizaEfendi = { name = "Kemâni Rıza Efendi", born = 1780, died = 1852 }
 KemaniSadiIsilay = { name = "Kemâni Sâdi Işılay", born = 1899, died = 1969 }
 KemaniSebuh = { name = "Kemâni Kör Sebuh", born = "1828?", died = 1894 }
 KemaniTatyosEfendi = { name = "Kemâni Tatyos Efendi", born = 1855, died = 1913 }
