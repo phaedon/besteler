@@ -242,8 +242,8 @@ that notice.
 
 Every page has the license and the address of this repository in small print at the bottom
 right. When a composer or another rights holder has their own terms, put their notice in the
-score's `\header`. It's printed in the middle of the bottom of every page, and the small
-print then leaves the license out:
+score's `\header`. It's printed at the bottom left of every page, and the small print
+then leaves the license out:
 
     copyright = "© 2014 Phaedon Ioannis Sinis. Free to download, print and perform with credit."
 

@@ -127,7 +127,7 @@ UsulFormMidi = {
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {""}
-  copyright = \markup \center-column {
+  copyright = \markup \column {
     "© 2014 Phaedon Ioannis Sinis. Free to download, print and perform with credit."
     "Recording, arranging and publishing require written permission from the composer."
   }
