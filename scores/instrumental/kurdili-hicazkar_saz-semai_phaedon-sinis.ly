@@ -41,7 +41,7 @@ hanethree = \relative c' {
 }
 
 hanefour = \relative c' {
-  \mark \markup {"IV." \HaneText "- Sengin Semâi"}
+  \mark \markup {"IV." \HaneText "-" \SenginSemaiText}
 
   \repeat volta 2 {
     bfk'4 efk d8 efk g f16 efk efk4. r8
