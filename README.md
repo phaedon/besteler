@@ -74,17 +74,15 @@ The library:
 
 | File | Contents |
 | --- | --- |
-| `makam-includes.ily` | The one file scores include; pulls in the four below and `turkish-makam.ly` |
+| `makam-includes.ily` | The one file scores include; pulls in the five below and `turkish-makam.ly` |
 | `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
-| `makam-paper-settings_letterALL.ily` | US Letter or A4 page, titles and headers |
+| `usul-engraving.ily` | What the usuls are built from: `\nibar`, beams and the kudüm staff |
+| `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles and headers |
 | `makam-text.ily` | Makam, form, usul and composer names with diacritics |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
 which ships with LilyPond.
-
-The remaining files are alternative paper settings and experiments that no score
-currently includes.
 
 ## Naming a score
 
