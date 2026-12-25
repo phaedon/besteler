@@ -148,6 +148,10 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
     piece on A, a plain B becomes B koma flat (`bfc`).
   - Where the music clearly moves to another makam, use that makam's accidentals there. A
     sign that only leads to the next note is usually bakiye.
+  - In hüseynî, a **high** B is natural where the passage is a hüseynî pentachord on E,
+    because it's the perfect fifth above E. It stays B koma flat where the passage is
+    muhayyer, with an uşşak tetrachord on the high A. If you can't tell which, write B koma
+    flat and list the bar.
   - Change only the size of an accidental. If the source and the makam disagree about
     more than that, such as a sharp where the makam has a flat, keep the source's note.
   - Don't do this to pieces that aren't in a makam, such as waltzes and polkas.
