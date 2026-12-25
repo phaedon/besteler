@@ -24,6 +24,17 @@
 %
 % The license covers our engraving and not the music. A score with its own copyright notice
 % follows that notice, so there the license is left out.
+%
+% The text is here and not in the Scheme code below, where LilyPond on Linux can't read
+% characters such as the dot.
+repositoryLink = \markup \with-url "https://github.com/phaedon/modal-music-treasury"
+  "github.com/phaedon/modal-music-treasury"
+licenseAndRepositoryLinks = \markup \concat {
+  \with-url "https://creativecommons.org/licenses/by-nc/4.0/" "Engraving: CC BY-NC 4.0"
+  "  ·  "
+  \repositoryLink
+}
+
 #(define-markup-command (page-footer layout props) ()
    #:properties ((header:copyright #f))
    (interpret-markup layout props
@@ -42,9 +53,7 @@
        \fill-line {
          \null
          \with-color #(rgb-color 0.45 0.45 0.45) \abs-fontsize #7
-         #(string-append
-            (if header:copyright "" "Engraving: CC BY-NC 4.0  ·  ")
-            "github.com/phaedon/modal-music-treasury")
+         #(if header:copyright repositoryLink licenseAndRepositoryLinks)
        }
      #}))
 
