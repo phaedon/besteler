@@ -172,7 +172,7 @@ MelodyForm = {
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 25, 2026"}
-  copyright = \markup \center-column {
+  copyright = \markup \column {
     "© Sofia Labropoulou. Free to download, print and perform with credit."
     "Recording, arranging and publishing require written permission from the composer."
   }
