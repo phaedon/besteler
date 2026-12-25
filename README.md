@@ -159,13 +159,16 @@ AhmetRasim = { name = "Ahmet Râsim Bey", born = "1864?", died = 1932 }
 ```
 
 That makes the commands `\UssakText` (UŞŞAK), `\UssakTextLC` (Uşşak), `\AhmetRasim` and
-`\AhmetRasimDATE`. The comments in the file explain the rest. After changing it, run this,
-and commit both files:
+`\AhmetRasimDATE`. The comments in the file explain the rest.
+
+The commands are in `lib/makam-names.ily`, which `bazel build` updates by itself before it
+starts (see `tools/bazel`). Without Bazel, such as in Frescobaldi, run this after changing
+`names.toml`:
 
     tools/make_names.py
 
-It needs [uv](https://docs.astral.sh/uv/), or Python 3.11 or later with
-`python3 tools/make_names.py`. Pull requests fail if the two files don't match.
+Either way, commit both files. Pull requests fail if they don't match. Updating needs
+[uv](https://docs.astral.sh/uv/) or Python 3.11 or later.
 
 ### Formatting
 
