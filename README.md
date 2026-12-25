@@ -78,7 +78,7 @@ The library:
 | `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: `\nibar`, beams and the kudüm staff |
-| `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles and headers |
+| `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
 | `makam-text.ily` | Makam, form, usul and composer names with diacritics |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
@@ -239,3 +239,13 @@ The license for the scores covers our engravings, not the music itself. Many of 
 pieces are old enough to be in the public domain, but some are not, and their composers,
 lyricists or publishers keep their rights. A score with its own copyright notice follows
 that notice.
+
+Every page has the license and the address of this repository in small print at the bottom
+right. When a composer or another rights holder has their own terms, put their notice in the
+score's `\header`. It's printed in the middle of the bottom of every page, and the small
+print then leaves the license out:
+
+    copyright = "© 2014 Phaedon Ioannis Sinis. Free to download, print and perform with credit."
+
+For two lines, see
+[`kurdili-hicazkar_saz-semai_phaedon-sinis.ly`](scores/instrumental/kurdili-hicazkar_saz-semai_phaedon-sinis.ly).
