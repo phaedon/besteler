@@ -18,9 +18,9 @@
   }
 }
 
-% The bottom of every page. The copyright notice is in the middle, for scores that have one.
-% In the margin below it, on the right, is the license and where the score comes from. That
-% line takes up no room, so that it never moves the music.
+% The bottom of every page. The copyright notice is on the left, for scores that have one.
+% In the margin on the right is the license and where the score comes from. That line takes up
+% no room, so that it never moves the music. The last line of the notice is level with it.
 %
 % The license covers our engraving and not the music. A score with its own copyright notice
 % follows that notice, so there the license is left out.
@@ -41,12 +41,13 @@ licenseAndRepositoryLinks = \markup \concat {
      #{
        \markup \combine
        #(if header:copyright
-            #{
-              \markup \general-align #Y #DOWN \column {
-                \vspace #1
-                \fill-line { \abs-fontsize #9 #header:copyright }
-              }
-            #}
+            (let ((notice #{
+                    \markup \general-align #Y #DOWN \column {
+                      \vspace #1
+                      \abs-fontsize #9 #header:copyright
+                    }
+                  #}))
+              #{ \markup \with-dimensions-from #notice \translate #'(0 . -1.9) #notice #})
             #{ \markup \null #})
        \with-dimensions #'(0 . 0) #'(0 . 0)
        \translate #'(0 . -1.5)
