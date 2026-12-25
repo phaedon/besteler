@@ -13,7 +13,7 @@ benBuyiVefa = \relative c'' {
   \repeat volta 2 {
     g4 d' a8 |
     c16[ bfk bfk a] g4. |
-    d'16[ efk d cb] d[ efk f g a f] |
+    d'16[ efb d cb] d[ efb fb g a fb] |
     fb16[ efk efk d] d4. |
     d8[ c16 b] c8[ d efk] |
     fb16[ g a bfk] a[ g fb efk d8] |
