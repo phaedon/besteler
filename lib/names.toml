@@ -1,5 +1,5 @@
-# The names that scores print, with their Turkish letters. After changing this file, run
-# tools/make_names.py and commit lib/makam-names.ily too.
+# The names that scores print, with their Turkish letters. After changing this file, build
+# with Bazel or run tools/make_names.py, and commit lib/makam-names.ily too.
 #
 # From the lists that Adam Good started in 2007.
 #

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Bazelisk runs this instead of Bazel. It updates lib/makam-names.ily if lib/names.toml has
+# changed, because a build can't change the source files itself. Then it starts Bazel.
+set -eu
+script="$(dirname "$0")/make_names.py"
+
+case " $* " in
+  *" build "* | *" test "* | *" run "*)
+    if python3 -c 'import tomllib' 2>/dev/null; then
+      python3 "$script" >&2
+    elif command -v uv >/dev/null; then
+      uv run --quiet --script "$script" >&2
+    else
+      echo "Didn't check lib/makam-names.ily: that needs Python 3.11 or later, or uv." >&2
+    fi
+    ;;
+esac
+
+exec "$BAZEL_REAL" "$@"

@@ -6,7 +6,8 @@
 
 Usage: make_names.py [--check]
 
-Run it after changing names.toml, and commit both files. With --check, changes nothing
+Bazel runs it before each build; see tools/bazel. Without Bazel, run it after changing
+names.toml. Commit both files. With --check, changes nothing
 and fails if makam-names.ily is out of date.
 """
 import argparse
