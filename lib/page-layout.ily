@@ -18,6 +18,36 @@
   }
 }
 
+% The bottom of every page. The copyright notice is in the middle, for scores that have one.
+% In the margin below it, on the right, is the license and where the score comes from. That
+% line takes up no room, so that it never moves the music.
+%
+% The license covers our engraving and not the music. A score with its own copyright notice
+% follows that notice, so there the license is left out.
+#(define-markup-command (page-footer layout props) ()
+   #:properties ((header:copyright #f))
+   (interpret-markup layout props
+     #{
+       \markup \combine
+       #(if header:copyright
+            #{
+              \markup \general-align #Y #DOWN \column {
+                \vspace #1
+                \fill-line { \abs-fontsize #9 #header:copyright }
+              }
+            #}
+            #{ \markup \null #})
+       \with-dimensions #'(0 . 0) #'(0 . 0)
+       \translate #'(0 . -1.5)
+       \fill-line {
+         \null
+         \with-color #(rgb-color 0.45 0.45 0.45) \abs-fontsize #7
+         #(string-append
+            (if header:copyright "" "Engraving: CC BY-NC 4.0  ·  ")
+            "github.com/phaedon/modal-music-treasury")
+       }
+     #}))
+
 \paper {
   % Bazel also makes A4 versions, by defining paperSize before the score.
   #(set-paper-size (if (defined? 'paperSize) paperSize "letter"))
@@ -35,7 +65,8 @@
     }
   }
   evenHeaderMarkup = \oddHeaderMarkup
-  oddFooterMarkup = ##f
+  oddFooterMarkup = \markup \page-footer
+  evenFooterMarkup = \oddFooterMarkup
 
   % The title and subtitle, with the usul, tempo and source on the left, and the composer
   % and poet on the right.

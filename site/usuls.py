@@ -209,7 +209,7 @@ def source(usul, pattern, commands):
 \include "lib/makam-includes.ily"
 {TAG_STROKES}
 \header {{ tagline = ##f }}
-\paper {{ indent = 0 line-width = {width}\mm page-breaking = #ly:one-page-breaking }}
+\paper {{ indent = 0 line-width = {width}\mm page-breaking = #ly:one-page-breaking oddFooterMarkup = ##f evenFooterMarkup = ##f }}
 \score {{
   \new DrumStaff <<
     \kudumstaff

@@ -28,6 +28,8 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 - Say so at the top of the pull request if the piece may be in copyright: the source has a
   copyright notice, it is a modern published edition, or the composer or lyricist died
   less than about 70 years ago or can't be dated.
+  Set `copyright` in the `\header` only to a notice that the rights holder or the task
+  gives you. Never write one yourself. The shared footer adds our license and address.
 - Work on one piece per pull request. Never merge it.
 - When someone asks for corrections to a finished transcription, follow
   `.github/agents/correct-score.agent.md` instead of the steps below.

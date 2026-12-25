@@ -119,7 +119,7 @@ UsulFormMidi = {
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText "Phaedon Sinis"}
+  composername = \markup {\MuzikText \PhaedonSinis \PhaedonSinisDATE}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
@@ -134,11 +134,6 @@ UsulFormMidi = {
 }
 
 \paper {
-  % The shared settings turn footers off; this one carries the copyright notice.
-  oddFooterMarkup = \markup \column {
-    \vspace #1
-    \fill-line { \abs-fontsize #9 \fromproperty #'header:copyright }
-  }
   ragged-last-bottom = ##f %t is default
   %system-system-spacing.padding = #1 % default
   %system-system-spacing.basic-distance = #12 % default
