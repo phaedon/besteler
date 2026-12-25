@@ -179,7 +179,6 @@ UsulFormMidi = {}
     >>
     \layout {
       ragged-right=##f
-      \context { \Score \remove "Bar_number_engraver" }
     }
   }
   \LyricsPrint
