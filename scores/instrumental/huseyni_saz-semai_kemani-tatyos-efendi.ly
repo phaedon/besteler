@@ -31,8 +31,9 @@ PartTwo = \relative c'' {
 
 PartThree = \relative c'' {
   a4 g'8 fb[ e] d8[ cb16 d] bfc4 bfc8 |
-  a8[ bfc cb] d[ e fb g] a8.[ bfc16] g16[ bfc] |
-  a8.[ bfc16] a16[ g] fb8.[ e16] e8.[ d16] g16[ fb e d] cb[ bfc] |
+  % The high B is natural here: a hüseyni pentachord on E
+  a8[ bfc cb] d[ e fb g] a8.[ b16] g16[ b] |
+  a8.[ b16] a16[ g] fb8.[ e16] e8.[ d16] g16[ fb e d] cb[ bfc] |
   % The source has d4 at the end, an eighth too short
   cb16[ bfc a8] a'16[ g] fb8.[ e16] e16[ fb e d] d4. |
 }
