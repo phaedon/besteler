@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the website: every PDF, index.html linking to them, and usuls.html.
+"""Write the website: every PDF, index.html linking to them, a page for each collection, and usuls.html.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
+Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg... FONT.otf...
 
 Bazel runs this; see defs.bzl.
 
@@ -31,8 +31,8 @@ TEXTS = dict(
 
 
 def header_field(source, field, skip=()):
-    """Return a header field, \\markup or a single name, as plain text."""
-    match = re.search(rf"^\s*{field}\s*=\s*(?:\\markup\s*\{{(.*)\}}|(\\\w+))", source, re.M)
+    """Return a header field, \\markup or a single name or string, as plain text."""
+    match = re.search(rf'^\s*{field}\s*=\s*(?:\\markup\s*\{{(.*)\}}|(\\\w+|"[^"]*"))', source, re.M)
     if not match:
         return ""
     words = []
@@ -101,6 +101,18 @@ def turkish_order(text):
 ALPHABET = " abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 FILTERS = {"makam": "Makam", "form": "Form", "usul": "Usul", "composer": "Composer"}
 
+# Scores with one of these as their "collection" are also listed on a page of their own.
+# For each: the page's name and introduction.
+COLLECTIONS = {
+    "Kereakoglow Collection": (
+        "kereakoglow",
+        "Music written out in the early 1900s by Konstantinos Nikolaou Kereakoglow (born 1888), "
+        "a musician from the village of Kapi on Lesvos. Many of the Ottoman pieces are his own "
+        "versions of well-known works. Panayotis League’s dissertation "
+        "<cite>Echoes of the Great Catastrophe</cite> (Harvard, 2017) describes the collection.",
+    ),
+}
+
 
 def read_score(score):
     source = score.read_text(encoding="utf-8")
@@ -109,6 +121,9 @@ def read_score(score):
     # Older scores have all of it in composername.
     composer = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
     credit = f'{composer} {header_field(source, "composerdate")}'.strip()
+    collection = header_field(source, "collection")
+    if collection and collection not in COLLECTIONS:
+        sys.exit(f'{score}: "{collection}" is not in COLLECTIONS in make_index.py')
     return {
         "letter": f"{score.parent.name}/{score.stem}.pdf",
         "a4": f"{score.parent.name}/{score.stem}_a4.pdf",
@@ -119,6 +134,7 @@ def read_score(score):
         "usul": header_field(source, "usulname", skip=("UsuluText",)),
         "composer": re.sub(r"\s*\([^()]*\d[^()]*\)$", "", credit),
         "credit": credit,
+        "collection": collection,
         "subtitle": header_field(source, "subtitleText").strip("()"),
     }
 
@@ -151,8 +167,8 @@ def entry(score):
     )
 
 
-def menu(key, label):
-    counts = Counter(score[key] for score in SCORES if score[key])
+def menu(key, label, scores):
+    counts = Counter(score[key] for score in scores if score[key])
     options = "".join(
         f'<option value="{html.escape(value)}">{html.escape(value)} ({counts[value]})</option>'
         for value in sorted(counts, key=turkish_order)
@@ -171,6 +187,9 @@ for file in FILES:
         NAME_ERRORS.append(name_error(file, SCORES[-1]))
     elif file.suffix == ".svg":
         IMAGES[path.replace(".preview.svg", ".pdf")] = file.read_text(encoding="utf-8")
+    elif file.suffix == ".otf":
+        (OUT / "fonts").mkdir(exist_ok=True)
+        shutil.copyfile(file, OUT / "fonts" / file.name)
     else:
         (OUT / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(file, OUT / path)
@@ -201,8 +220,8 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modal Music Treasury</title>
-<meta name="description" content="Makam and related music from Turkey, Greece, the Balkans and their neighbours. Scores in A4 and US Letter.">
+<title>%(title)s</title>
+<meta name="description" content="%(description)s">
 <link rel="stylesheet" href="common.css">
 <style>
 form { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; font: 14px/1.4 var(--font-ui); }
@@ -213,11 +232,11 @@ button { align-self: end; }
 
 ul { list-style: none; margin: 32px 0 0; padding: 0; }
 li { padding: 24px 0; border-top: 1px solid var(--gridline); }
-.score { color: inherit; font: 600 19px/1.3 var(--font-ui); letter-spacing: -.01em; text-decoration: none; }
+.score { color: inherit; font: 23px/1.3 var(--font-score); text-decoration: none; }
 .score:hover { color: var(--accent); }
 .line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
 .line svg { display: block; width: 100%%; min-width: 544px; }
-.line text { font-weight: 400; letter-spacing: 0; font-family: C059, "Century Schoolbook", "New Century Schoolbook", Times, serif; white-space: pre; }
+.line text { font-family: var(--font-score); white-space: pre; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }
@@ -226,13 +245,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 </style>
 </head>
 <body>
-<h1>Modal Music Treasury</h1>
-<p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
-<a href="https://lilypond.org">LilyPond</a>.
-<a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
-<p>Many of these scores, and the notation library behind them, are the work of
-<a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.</p>
-<p>There’s also a <a href="usuls.html">guide to the usuls</a>, with sound.</p>
+%(intro)s
 <form hidden>
 %(menus)s
 <button type="reset">Show all</button>
@@ -283,13 +296,48 @@ load();
 </html>
 """
 
-(OUT / "index.html").write_text(
-    PAGE
-    % {
-        "menus": "\n".join(menu(key, label) for key, label in FILTERS.items()),
-        "items": "\n".join(map(entry, SCORES)),
-    },
-    encoding="utf-8",
+HOME_INTRO = """<h1>Modal Music Treasury</h1>
+<p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
+<a href="https://lilypond.org">LilyPond</a>.
+<a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
+<p>Many of these scores, and the notation library behind them, are the work of
+<a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.</p>
+<p>There’s also a <a href="usuls.html">guide to the usuls</a>, with sound.</p>"""
+
+
+def write_list(name, title, description, intro, scores):
+    """Write a page that lists scores, with menus to filter them."""
+    page = PAGE % {
+        "title": title,
+        "description": description,
+        "intro": intro,
+        "menus": "\n".join(menu(key, label, scores) for key, label in FILTERS.items()),
+        "items": "\n".join(map(entry, scores)),
+    }
+    (OUT / f"{name}.html").write_text(page, encoding="utf-8")
+
+
+links = ""
+for collection, (name, about) in COLLECTIONS.items():
+    scores = [score for score in SCORES if score["collection"] == collection]
+    if not scores:
+        continue
+    links += f'\n<p>The <a href="{name}.html">{collection}</a> has a page of its own.</p>'
+    write_list(
+        name,
+        f"{collection} – Modal Music Treasury",
+        f"Scores from the {collection}, in A4 and US Letter.",
+        f'<nav><a href="index.html">All scores</a></nav>\n<h1>{collection}</h1>\n<p>{about}</p>',
+        scores,
+    )
+
+write_list(
+    "index",
+    "Modal Music Treasury",
+    "Makam and related music from Turkey, Greece, the Balkans and their neighbours. "
+    "Scores in A4 and US Letter.",
+    HOME_INTRO + links,
+    SCORES,
 )
 
 SITE = Path(__file__).parent
