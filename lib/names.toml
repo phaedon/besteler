@@ -1000,7 +1000,7 @@ NihalErkutun = { name = "Nihâl Erkutun", died = 1989 }
 NihatACar = { name = "Nihat Açar" }
 NihatAdlim = { name = "Nihat Adlim" }
 NihatOzdemir = { name = "Nihat Özdemir" }
-NikogosAga = { name = "Nikoğos Ağa", died = 1885 }
+NikogosAga = { name = "Nikoğos Ağa", born = 1836, died = 1885 }
 Nikolaki = { name = "Nikolâki", died = 1915 }
 NilgunAygulBingOl = { name = "Nilgün Aygül Bingöl" }
 NilKurt = { name = "Nil Kurt" }
