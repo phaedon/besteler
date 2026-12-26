@@ -14,7 +14,14 @@ the `gh` command. That only works on your own computer.
 Choose a score from the menu. Changes stay until you close or reload the page.
 
 `source.mjs` changes the source, `settings.ily` links notes on the page to it, and `app.mjs`
-is the page. LilyPond comes from
-[our fork](https://github.com/phaedon/lilypond-wasm) of
-[goodgriefgnome/lilypond-wasm](https://github.com/goodgriefgnome/lilypond-wasm), which is
-GPL-3.0.
+is the page. LilyPond comes from [our fork](https://github.com/phaedon/lilypond-wasm) of
+[goodgriefgnome/lilypond-wasm](https://github.com/goodgriefgnome/lilypond-wasm).
+
+## License
+
+The files here are under the [MIT license](../LICENSE-CODE), like the rest of the code in this
+repository. LilyPond is under the GPL-3.0, and `fetch-engine.sh` downloads its license and
+those of its libraries into `vendor/`. Anyone who publishes the editor together with LilyPond
+has to follow the GPL-3.0 for the two as a whole: include those licenses, and offer the source
+of the same version of LilyPond and its libraries. The scores, `lib/` and the rest of the
+website keep their own licenses.
