@@ -12,7 +12,7 @@ haneOne = \relative c' {
   % Source page 1
   \once \override Score.MetronomeMark.extra-offset = #'(2 . 0.5)
   \tempo 2 = 76
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   fb8 r c' bfc16 dfb c4. dfb8 c8. bfc16 a4~ a8 r c bfc
   bfc a a g a8. c16 bfc8 a a g fb r fb4 g
   a8 bfc a16 bfc a8 bfc c bfc16 c bfc8 c8. dfb16 c8 dfb16 e dfb8 c c16 bfc a8 bfc8. dfb16 c4~ c c8 c |
@@ -40,7 +40,7 @@ endHigh = \relative c'' {
 }
 
 haneTwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   fb4 g r8 a4 bfc8 a8. g16 fb4 bfc16 c bfc a bfc8 c
   bfc8. a16 g4 c16 dfb c bfc c8 dfb c8. bfc16 a4 bfc16 c bfc a bfc c bfc c
   bfc dfb c4. c8. dfb16 e4~ e8 c4 dfb8 c dfb e4 e16 dfb c4 dfb8 c dfb c bfc |
@@ -51,7 +51,7 @@ haneTwo = \relative c' {
 
 haneThree = \relative c'' {
   % Source page 2, stave 5
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   d16 e d cb d8 e d4. r8 fb16 g fb e fb8 g fb4 e8 fb
   g4 a a8 g16 a g8 fb16 g fb e fb8 d4 e16 fb e8 fb16 g fb g
   fb a g4 a8 g a g a fb4 a8 bfc g4 g8 a g16 fb e8 fb g a2 |
@@ -70,7 +70,7 @@ haneThreeEndTwo = \relative c''' {
 
 haneFour = \relative c' {
   % Source page 3
-  \mark \markup {"IV." \HaneText}
+  \Hane "IV." ""
   fb4. g8 a g a bfc a g fb eb r4 fb8 g
   fb4 g a4. fb8 g fb a4~ a8 r cb d
   cb8. e16 d8 cb bfb8. d16 cb8 bfb a8. cb16 bfb8 a g4. a8 g4 a8 bfb a8. g16 fb4 |
@@ -96,7 +96,7 @@ mulazimeLast = \relative c'' {
   fb8 eb d eb fb4~ fb8 r |
 }
 
-MulazimeMark = \mark \markup {"Mülâzime"}
+MulazimeMark = \HaneNoText \MulazimeText ""
 
 % An accidental lasts only as far as the next dotted barline.
 forgetAccidentals =
@@ -104,8 +104,6 @@ forgetAccidentals =
 #(lambda (context)
    (ly:context-set-property! context 'localAlterations
                              (ly:context-property context 'keyAlterations)))
-
-dottedLine = { \bar "!" \forgetAccidentals }
 
 % One cycle, divided as the usul is: 3+2+2+3+2+2 half notes. The source has a dotted
 % barline after every two.
@@ -199,11 +197,14 @@ usulcreate = {
   formUC = \PesrevText
   formLC = \PesrevTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \DedeEfendi \DedeEfendiDATE}
+  composername = \DedeEfendi
+  composerdate = \DedeEfendiDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \DevriKebirText}
   tempopiece = \markup {""}
-  musicsource = \markup {"Notaya alan: Necmi Pişkin"}
+  musicsource = \markup {""}
+  scribe = "Necmi Pişkin"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {""}
@@ -236,8 +237,6 @@ usulcreate = {
       >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
 }
