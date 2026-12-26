@@ -143,7 +143,8 @@ UsulFormMidi = {}
   formUC = \SarkiText
   formLC = \SarkiTextLC
   subtitleText = \markup {"(Σαρκί σαπάχ)"}
-  composername = \markup {\MuzikText \Anonim}
+  composername = \Anonim
+  composerfield = \markup {\MuzikText \composername}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \NimSofyanText}
   tempopiece = \markup {""}
@@ -161,6 +162,7 @@ UsulFormMidi = {}
   %system-system-spacing.padding = #1 % default
   %system-system-spacing.basic-distance = #12 % default
   system-system-spacing.basic-distance = #14
+  max-systems-per-page = 8
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -186,8 +188,6 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}
