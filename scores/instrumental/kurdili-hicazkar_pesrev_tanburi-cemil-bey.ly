@@ -12,8 +12,8 @@ haneone = \relative c'' {
   % Source page 1
   \Hane "I." ""
   c4~ c16 bfk' afk g g2 f8[ g f efk] f4 g
-  r4 f8 g f[ c' bfk afk] afk8 g4 f8 f8. efk16 g8. f16 afk8.[ g16 f8 g] f4 efk8 f
-  g8 efk f g afk16 g afk bfk afk g f8 g8.[ f16 efk8 f] efk4 f8 g f8 efk d16 g f efk efk2 |
+  r4 f8 g f[ c bfk' afk] afk8 g4 f8 f8. efk16 g8. f16 bfk8.[ g16 f8 g] f4 efk8 f
+  g8 efk f g afk16 g afk bfk afk g f8 g8.[ f16 efk8 f] efk16 d efk afk fb8 g f8 efk d16 g f efk efk2 |
   bfk8 c16 d efk8 d efk8. d16 efk8 g f8[ efk d c] bfk8. afk16 g4 afk'8. g16 f8 r g8. f16 efk8 r
   f8. efk16 d8 r efk8. d16 c16 b c d c4 d d c8 d d8[ efk f g] f[ efk d c]
   c16 bfk c d bfk8 afk g f~ f16 efk' d c c4. f8 efc f g4 |
