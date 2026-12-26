@@ -134,7 +134,9 @@ UsulFormMidi = {}
   formUC = \SarkiText
   formLC = \SarkiTextLC
   subtitleText = \markup {"(Ben bûy-i vefâ bekler iken sûy-i çemenden – Σαρκή Ναβέντ)"}
-  composername = \markup {\MuzikText \HaciArifBey \HaciArifBeyDATE}
+  composername = \HaciArifBey
+  composerdate = \HaciArifBeyDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \TurkAksagiText}
   tempopiece = \markup {""}
@@ -178,7 +180,6 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
     }
   }
   \LyricsPrint
