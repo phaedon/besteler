@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Score editor prototype</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <h1 id="name"></h1>
+      <p id="status" role="status">Loading LilyPond…</p>
+      <button id="undo" disabled>Undo</button>
+    </header>
+    <main>
+      <div id="pages" tabindex="0" aria-label="Score. Arrow keys select and move notes."></div>
+      <aside>
+        <p><b>Click a note</b>, then press <kbd>↑</kbd> <kbd>↓</kbd> to move it, or
+          <kbd>←</kbd> <kbd>→</kbd> to select another. <kbd>⇧</kbd> <kbd>↑</kbd> moves it an octave.</p>
+        <p><b>To add, remove or change notes</b>, shift-click to select more of them, then press
+          <kbd>⏎</kbd> and type.</p>
+        <p id="selected"></p>
+        <fieldset id="accidentals" disabled>
+          <legend>Accidental, in commas <span>(<kbd>−</kbd> lower, <kbd>+</kbd> higher)</span></legend>
+        </fieldset>
+        <h2>Changes</h2>
+        <p id="unchanged">None yet. In the full version, these would become a pull request.</p>
+        <div id="diff"></div>
+        <details id="problem" hidden><summary>LilyPond reported a problem</summary><pre></pre></details>
+      </aside>
+    </main>
+    <form id="replace" hidden>
+      <label for="typed">Replace with</label>
+      <textarea id="typed" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <p id="check" role="status"></p>
+      <div><button type="button" id="cancel">Cancel</button> <button id="apply">Replace</button></div>
+    </form>
+  </body>
+</html>
