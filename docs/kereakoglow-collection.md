@@ -16,17 +16,16 @@ These rules are for transcribing it, in addition to
   Turkish come first.
 - The composer is whoever wrote the piece, if known. He almost never names them. If the
   composer isn't known, say so in the pull request and use `anonim`.
-- `musicsource` credits him in English, with the book and pages.
+- `scribe` is his name. It's printed as a signature at the bottom of the first page.
+- `musicsource` is the collection, with the book and pages, in English.
 - `collection` is always the same, so that the scores can be listed together later.
 
 For example:
 
 ```lilypond
 subtitleText = \markup {"(Πιστρέφη ουσάκη)"}
-musicsource = \markup \column {
-  "As transcribed by Konstantinos Nikolaou Kereakoglow"
-  "Kereakoglow Collection, Book I, p. 23"
-}
+musicsource = \markup {"Kereakoglow Collection, Book I, p. 23"}
+scribe = "Konstantinos Nikolaou Kereakoglow"
 collection = "Kereakoglow Collection"
 ```
 
