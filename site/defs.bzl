@@ -194,12 +194,12 @@ def _usul_images(ctx, info):
 def _score_site_impl(ctx):
     info = _merge(ctx.attr.scores)
     usul_images = _usul_images(ctx, info)
-    page_files = [ctx.file._script, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
+    page_files = [ctx.file._script, ctx.file._names, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
     out = ctx.actions.declare_directory(ctx.label.name)
     args = ctx.actions.args()
     args.add(ctx.file._script)
     args.add_all([out], expand_directories = False)
-    args.add_all([ctx.file._texts, ctx.file._notation])
+    args.add_all([ctx.file._names, ctx.file._texts, ctx.file._notation])
     args.add_all([usul_images], expand_directories = False)
     args.add_all(ctx.files.scores)
     args.add_all(info.images)
@@ -228,6 +228,10 @@ score_site = rule(
         ),
         "_script": attr.label(
             default = "//site:make_index.py",
+            allow_single_file = True,
+        ),
+        "_names": attr.label(
+            default = "//lib:makam-names.ily",
             allow_single_file = True,
         ),
         "_texts": attr.label(
