@@ -166,12 +166,14 @@ def entry(score):
         usul = f'<a href="usuls.html#{USUL_IDS[usul]}">{usul}</a>'
     details = " · ".join(d for d in (credit, usul, subtitle) if d)
     a4, letter = quote(score["a4"]), quote(score["letter"])
+    edit = f"editor/?score={quote(score['letter'].removesuffix('.pdf'))}.ly"
     return (
         f'<li {data}><a class="score" href="{a4}">{html.escape(score["title"])}'
         f'<span class="line">{first_line(IMAGES[score["letter"]])}</span></a>'
         f'<div class="about"><span>{details}</span>'
         # Windows shows the flag as "US", which still reads well.
-        f'<span class="sizes"><a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a></span>'
+        f'<span class="sizes"><a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a>'
+        f'<a href="{edit}" title="Correct this score in your browser">✏️ Edit</a></span>'
         "</div></li>"
     )
 
