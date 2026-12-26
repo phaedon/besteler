@@ -22,7 +22,7 @@ mahmurBakisin = \relative c'' {
   g'4 a8[ bfk] a[ g] fb[ efb] |
   fb16[ g a bfk] a[ g g a] g8[ fb16 g] g4 |
   g4 bfk8[ a] g[ fb] efb[ d] |
-  efb8[ d] g[ fb16 g] fb[ efb a g] fb[ efb \slashedGrace fb8 efb16 d] |
+  bfb'8[ d,] g16 a[ db16 a] fb[ efb a g] fb[ efb \slashedGrace fb8 efb16 d] |
   % The source has a bracket over this bar, without a number. There is no closing
   % repeat sign after it.
   \MyVolta ""
