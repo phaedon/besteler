@@ -1224,6 +1224,7 @@ SirriSarisOzen = { name = "Sırrı Sarısözen" }
 SirriUzunhasanoglu = { name = "Sırrı Uzunhasanoğlu" }
 SiveliogluYorgaki = { name = "Şivelioğlu Yorgaki" }
 SiyamiOzel = { name = "Siyami Özel" }
+SofiaLabropoulou = { name = "Sofia Labropoulou", living = true }
 SolakzadeMehmedHemdemiEfendi = { name = "Solak-zâde Mehmet Hemdemî Efendi (Çelebi)", born = "c. 1590", died = 1657 }
 SuatSayin = { name = "Suat Sayın" }
 SuhanIrden = { name = "Sühan İrden" }
