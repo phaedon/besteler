@@ -12,8 +12,9 @@
 
 MuzikText = "Music:"
 BesteCompText = "Music:"
-GufteText = "Güfte:"
-SozText = "Söz: "
+GufteText = "Text:"
+SozText = "Text: "
+ScribeText = "Transcription:"
 UsuluText = "Usûlü:"
 UsulText = "usûlü"
 ForFasilText = "(for fasıl)"
