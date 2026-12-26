@@ -7,6 +7,7 @@ import {
   describeChanges,
   hasLyrics,
   moveNote,
+  onlyNotesDiffer,
   readNotes,
   readPassage,
   replacePassage,
@@ -112,6 +113,39 @@ test('describes the changes for a pull request', () => {
   const changes = 'Changed in the score editor:\n\n```diff\n@@ line 2 @@\n-b\n+c\n```\n'
   assert.equal(describeChanges(' ', 'a\nb', 'a\nc'), changes)
   assert.equal(describeChanges('B is flat.\n', 'a\nb', 'a\nc'), `B is flat.\n\n${changes}`)
+})
+
+test('tells changes to notes from others', () => {
+  const text =
+    '% a note\nx = \\relative c\' { \\key a \\ussak g\'8 a-. #(f "c") \\tuplet 3/2 { b c d } }\n\\header { title = "a b" }'
+  const change = ([from, to]) => {
+    assert.ok(text.includes(from), from)
+    return onlyNotesDiffer(text, text.replace(from, () => to))
+  }
+  assert.equal(onlyNotesDiffer(text, text), true)
+  for (const pair of [
+    ["g'8 a", "g'16 a( g~ fb) r8 a"],
+    ['b c d', 'bfc4 [c8]'],
+    [' }\n', '\n}\n'],
+  ])
+    assert.equal(change(pair), true, pair[1])
+  for (const pair of [
+    ['b c d', 'b #(system "x") d'],
+    ['b c d', 'b $(system "x") d'],
+    ['b c d', 'b \\evil d'],
+    ['b c d', 'b "x" d'],
+    ['b c d', 'b evil d'],
+    ['b c d', 'b % d'],
+    ['b c d', 'b <c e> d'],
+    ['% a note\n', '% a \nnote '],
+    ['% a note\n', '% a note '],
+    ['(f "c")', '(a "c")'],
+    ['(f "c")', '(f "d")'],
+    ['"a b"', '"a c"'],
+    ['3/2', '3/4'],
+    ['a-.', 'a.'],
+  ])
+    assert.equal(change(pair), false, pair[1])
 })
 
 test('knows whether there are lyrics', () => {

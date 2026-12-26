@@ -16,6 +16,9 @@ from pathlib import Path
 
 from scores import scores
 
+# Signs readers in and sends their corrections. See worker/README.md.
+SERVICE = "https://treasury-editor.phaedonsinis.workers.dev"
+
 OUT = Path(sys.argv[1])
 FILES = dict(argument.split("=", 1) for argument in sys.argv[2:])
 
@@ -39,5 +42,5 @@ def write_json(name, value):
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
 
 
-write_json("versions.json", [{"branch": "main", "changed": []}])
+write_json("versions.json", [{"branch": "main", "changed": [], "service": SERVICE}])
 write_json("scores.json", {"commit": version, "scores": scores(texts)})
