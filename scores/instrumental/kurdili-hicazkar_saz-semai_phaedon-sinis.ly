@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 haneone = \relative c' {
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   g''4 f8 g4 c16 bfk afk bfk g4 r8
   d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d
   bfk'4 a8   bfk16 c bfk8   a16 bfk a8  g8 fb efb
@@ -25,7 +25,7 @@ teslim = \relative c' {
 }
 
 hanetwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   g''4 bfc16 c bfc afb g fb g8 afb g fb efb
   afb4. fb4 g efb r8
   d4 afb'8 g fb16 efb d16 c bfc d c8 bfc afb
@@ -33,7 +33,7 @@ hanetwo = \relative c' {
 }
 
 hanethree = \relative c' {
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   bfk''4 afk16 g g4 c16 bfk afc bfk c8 dfb efc
   f8. g16 efc dfb c8. bfk16 dfb16 c bfk a bfk4 r8
   bfk16 afc g afc g f efc8 cfc' bfk8 afc g4 f16 efc
@@ -41,7 +41,7 @@ hanethree = \relative c' {
 }
 
 hanefour = \relative c' {
-  \mark \markup {"IV." \HaneText "-" \SenginSemaiText}
+  \Hane "IV." \SenginSemaiText
 
   \repeat volta 2 {
     bfk'4 efk d8 efk g f16 efk efk4. r8
@@ -119,7 +119,9 @@ UsulFormMidi = {
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \PhaedonSinis \PhaedonSinisDATE}
+  composername = \PhaedonSinis
+  composerdate = \PhaedonSinisDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
@@ -164,8 +166,6 @@ UsulFormMidi = {
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

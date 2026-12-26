@@ -61,6 +61,25 @@ usulBars =
     (append (map (lambda (beats) (group beats "!")) (drop-right groups 1))
             (list (group (last groups) "|")))))
 
+% A dotted barline that doesn't start a new count, unlike \nibar, so that bar checks at the end
+% of the cycle still work. An accidental lasts only as far as the next one.
+dottedLine = {
+  \bar "!"
+  \context Staff \applyContext
+  #(lambda (context)
+     (ly:context-set-property! context 'localAlterations
+                               (ly:context-property context 'keyAlterations)))
+}
+
+% The dotted barlines of one cycle, with the same numbers as \usulBars. The full barline at
+% the end comes from the time signature.
+dottedBars =
+#(define-music-function (unit groups) (index? number-list?)
+   (define (skip beats) #{ \skip $(ly:make-duration (ly:intlog2 unit) 0 beats) #})
+   (make-sequential-music
+    (append (append-map (lambda (beats) (list (skip beats) dottedLine)) (drop-right groups 1))
+            (list (skip (last groups))))))
+
 %%%%%%%%%% Kudüm
 
 % The two drums, as note names: kdl is the low one, for düm, and kdh the high one, for tek.
@@ -76,11 +95,15 @@ drumPitchNames = #'((kdl . loconga) (kdh . hiconga))
 % A staff with a line for each drum: \new DrumStaff { \kudumstaff \drummode { ... } }
 kudumstaff = {
   \set DrumStaff.drumStyleTable =
-  #(alist->hash-table '((loconga default #f 5) (hiconga default #f -5)))
-  \override Staff.StaffSymbol.line-positions = #'(5 -5)
+  #(alist->hash-table '((loconga default #f 4) (hiconga default #f -4)))
+  \clef percussion
+  \override Staff.StaffSymbol.line-positions = #'(4 -4)
   \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
   \override NoteHead.font-size = #-1
-  \override Stem.length = #6.5
+  \override Stem.length = #7
   \override Stem.direction = #kudum-stem-direction
   \autoBeamOff
 }
+
+% Goes after \kudumstaff, to leave the syllables out.
+noSyllables = \omit TextScript

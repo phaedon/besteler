@@ -62,7 +62,8 @@ copy it from somewhere else.
 
 Take the makam, form, usul, composer, lyricist and transcriber from the task and the
 page. The person who wrote the page down is often not the composer: they go in
-`musicsource`, as "Notaya alan: ...". For a TRT sheet, `musicsource` names the
+`scribe`, as only their name, which is printed at the bottom of the first page. For a TRT
+sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
 access (the TRT repertoire is good for makam and form) and say where it came from.
 Otherwise use what the page supports, and list it as a question.
@@ -227,8 +228,9 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   `\DevriHindiBars` prevent a break at the dotted barline.
 - The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
   at every dotted barline, so **every `|` in the music then fails**. Don't drop the `|`.
-  Write the barlines in the score instead, with a `\dottedLine` as in
-  `scores/instrumental/segah_pesrev_kemani-hizir-aga_karabatak.ly`.
+  Use `\dottedBars` instead, with the numbers from the helper, such as
+  `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
+  `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
 - The library prints a bar number at the start of each line. Leave them on, and check that
   they go up by one for each full bar.
 - Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For

@@ -75,13 +75,13 @@ The library:
 | File | Contents |
 | --- | --- |
 | `makam-includes.ily` | The one file scores include; pulls in the `.ily` files below and `turkish-makam.ly` |
-| `makam-notation.ily` | Staff style, segno/coda, tuplets, text spanners |
+| `makam-notation.ily` | Staff style, section names, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
-| `usul-engraving.ily` | What the usuls are built from: `\nibar`, beams and the kudüm staff |
+| `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
 | `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
 | `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
 | `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
-| `makam-text.ily` | Other words with diacritics, such as "Hâne" and "Müzik:" |
+| `makam-text.ily` | Other words with diacritics, such as "Hâne" and "Usûlü:" |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
 which ships with LilyPond.
@@ -139,11 +139,26 @@ wrong signature, and no warning.
 | Usul | `\AksakSemai` |
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
+| Section name | `\Hane "I." ""`, `\Hane "IV." \SenginSemaiText` |
+| Drum pattern | `\HafifPattern`, or Kantemir's `\HafifKantemir` |
+
+**The composer** goes in three fields of the `\header`. The name is also printed at the top of
+every page after the first:
+
+```lilypond
+composername = \NeyzenAzizDede
+composerdate = \NeyzenAzizDedeDATE
+composerfield = \markup {\MuzikText \composername \composerdate}
+```
+
+**Whoever wrote the music down** goes in `scribe = "Adam Good"`, which prints "Transcription:
+Adam Good" at the bottom left of the first page.
 
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
 In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
-and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count.
+and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count. New scores of long usuls use
+`\dottedBars` instead, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. Bar checks work with it.
 
 ### Adding a name
 
