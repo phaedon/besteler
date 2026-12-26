@@ -148,10 +148,8 @@ UsulFormMidi = {}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \NimSofyanText}
   tempopiece = \markup {""}
-  musicsource = \markup \column {
-    "As transcribed by Konstantinos Nikolaou Kereakoglow"
-    "Kereakoglow Collection, Book I, p. 6"
-  }
+  musicsource = \markup {"Kereakoglow Collection, Book I, p. 6"}
+  scribe = "Konstantinos Nikolaou Kereakoglow"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 25, 2026"}
