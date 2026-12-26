@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, verify } from 'node:crypto'
 import { beforeEach, test } from 'node:test'
-import worker from './worker.mjs'
+import worker, { readPrivateKey } from './worker.mjs'
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 })
 const EDITOR = 'https://reader.example/editor/'
@@ -129,6 +129,14 @@ test('proves to GitHub that it is the app, and asks for this repository only', a
   assert.ok(verify('sha256', `${head}.${body}`, publicKey, Buffer.from(signature, 'base64url')))
   assert.equal(JSON.parse(Buffer.from(body, 'base64url')).iss, 'client')
   assert.deepEqual(request.data.repositories, ['scores'])
+})
+
+test('converts the private key exactly as OpenSSL does', () => {
+  // Cloudflare is stricter than Node about this, so using the key here proves too little.
+  const expected = privateKey.export({ type: 'pkcs8', format: 'der' })
+  assert.deepEqual(Buffer.from(readPrivateKey(env.GITHUB_PRIVATE_KEY)), expected)
+  const pkcs8 = privateKey.export({ type: 'pkcs8', format: 'pem' })
+  assert.deepEqual(Buffer.from(readPrivateKey(pkcs8)), expected)
 })
 
 test('refuses what the editor can’t do', async () => {

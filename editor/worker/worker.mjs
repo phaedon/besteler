@@ -154,8 +154,11 @@ export function readPrivateKey(pem) {
   const der = fromBase64(pem.replace(/-----[^-]+-----|\s|\\n/g, ''))
   if (!pem.includes('BEGIN RSA PRIVATE KEY')) return der
   const wrap = (tag, content) => {
-    const size = [content.length >> 16, (content.length >> 8) & 255, content.length & 255]
-    return Uint8Array.from([tag, 0x83, ...size, ...content])
+    // The length has to be as short as possible: Cloudflare refuses the key otherwise.
+    const size = []
+    for (let rest = content.length; rest; rest >>= 8) size.unshift(rest & 255)
+    const length = content.length < 128 ? size : [0x80 | size.length, ...size]
+    return Uint8Array.from([tag, ...length, ...content])
   }
   const version = [2, 1, 0]
   const rsa = [0x30, 13, 6, 9, 0x2a, 0x86, 0x48, 0x86, 0xf7, 13, 1, 1, 1, 5, 0]
