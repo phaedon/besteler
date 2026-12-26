@@ -27,26 +27,38 @@ USULS = [
     ("DevriHindi", "7/8", "3+2+2", {"Basic": "DevriHindiPattern", "Velvele 1": "DevriHindiVelvele", "Velvele 2": "DevriHindiVelveleTwo"}),
     ("DevriTuran", "7/8", "2+2+3", {"Basic": "DevriTuranPattern", "Velvele": "DevriTuranVelvele"}),
     ("Duyek", "8/8", "4+4", {"Basic": "DuyekPattern", "Velvele": "DuyekVelvele"}),
-    ("AgirDuyek", "8/4", "4+4", {"Velvele": "AgirDuyekVelvele"}),
+    ("AgirDuyek", "8/4", "4+4", {"Basic": "AgirDuyekPattern", "Velvele": "AgirDuyekVelvele"}),
     ("Musemmen", "8/8", "3+2+3", {"Basic": "MusemmenPattern", "Velvele": "MusemmenVelvele"}),
     ("Aksak", "9/8", "2+2+2+3", {"Basic": "AksakPattern", "Velvele": "AksakVelvele"}),
-    ("AgirAksak", "9/4", "2+2+2+3", {"Basic": "AgirAksakPattern", "Velvele": "AgirAksakVelvele"}),
+    ("AgirAksak", "9/4", "2+2+2+3", {"Basic 1": "AgirAksakPattern", "Basic 2": "AgirAksakPatternTwo", "Velvele": "AgirAksakVelvele"}),
     ("Evfer", "9/8", "2+2+2+3", {"Basic": "EvferPattern", "Velvele": "EvferVelvele"}),
     ("RaksAksagi", "9/8", "2+3+2+2", {"Basic": "RaksAksagiPattern", "Velvele": "RaksAksagiVelvele"}),
     ("CifteSofyan", "9/8", "2+2+2+3", {"Basic": "CifteSofyanPattern", "Velvele": "CifteSofyanVelvele"}),
     ("AksakSemai", "10/8", "3+2+2+3", {"Basic": "AksakSemaiPattern", "Velvele": "AksakSemaiVelvele"}),
     ("Curcuna", "10/8", "3+2+2+3", {"Basic": "CurcunaPattern"}),
+    ("AgirAksakSemai", "10/4", "3+2+2+3", {"Basic": "AgirAksakSemaiPattern"}),
+    ("CengiHarbi", "10/8", "2+2+3+3", {"Basic": "CengiHarbiPattern"}),
+    ("LenkFahte", "10/4", "6+4", {"Basic": "LenkFahtePattern"}),
+    ("TekVurus", "11/8", "5+6", {"Basic": "TekVurusPattern"}),
+    ("Firenkcin", "12/8", "3+3+2+2+2", {"Basic": "FirenkcinPattern"}),
+    ("IkizAksak", "12/8", "3+4+5", {"Basic": "IkizAksakPattern"}),
+    ("NimCenber", "12/8", "4+6+2", {"Basic": "NimCenberPattern"}),
+    ("NimEvsat", "13/8", "5+4+4", {"Basic": "NimEvsatPattern"}),
+    ("SarkiDevriRevani", "13/8", "3+4+4+2", {"Basic": "SarkiDevriRevaniPattern"}),
+    ("BektasiDevriRevani", "13/8", "4+5+4", {"Basic": "BektasiDevriRevaniPattern"}),
     ("AyinDevriRevani", "14/8", "3+4+3+4", {"Basic": "AyinDevriRevaniPattern", "Velvele": "AyinDevriRevaniVelvele"}),
+    ("Raksan", "15/8", "3+5+4+3", {"Basic": "RaksanPattern"}),
     ("CifteDuyek", "16/4", "4+4+4+4", {"Basic": "CifteDuyekPattern", "Velvele": "CifteDuyekVelvele"}),
     ("Fahte", "20/4", "4+6+6+4", {"Basic": "FahtePattern", "Velvele 1": "FahteVelvele", "Velvele 2": "FahteVelveleTwo"}),
-    ("Cenber", "24/4", "4+4+6+6+4", {"Basic": "CenberPattern", "Velvele 1": "CenberVelvele", "Velvele 2": "CenberVelveleTwo"}),
+    ("Cenber", "24/4", "4+4+6+6+4", {"Basic": "CenberPattern", "Velvele 1": "CenberVelvele", "Velvele 2": "CenberVelveleTwo", "Velvele 3": "CenberVelveleThree"}),
+    ("AgirCenber", "24/2", "4+4+6+6+4", {"Velvele": "AgirCenberVelvele"}),
     ("DevriKebir", "28/4", "6+4+4+6+4+4", {"Basic 1": "DevriKebirPattern", "Basic 2": "DevriKebirPatternTwo", "Velvele 1": "DevriKebirVelvele", "Velvele 2": "DevriKebirVelveleTwo", "Velvele 3": "DevriKebirVelveleThree"}),
     ("Hafif", "32/4", "4+4+4+4+4+4+4+4", {"Basic 1": "HafifPattern", "Basic 2": "HafifPatternTwo", "Velvele": "HafifVelvele"}),
     ("Muhammes", "32/4", "4+4+4+4+4+4+4+4", {"Basic": "MuhammesPattern", "Velvele": "MuhammesVelvele"}),
     ("Berefsan", "32/4", "6+6+4+4+4+4+4", {"Basic": "BerefsanPattern", "Velvele": "BerefsanVelvele"}),
     ("Sakil", "48/4", "4+6+4+6+6+6+4+4+4+4", {"Basic": "SakilPattern"}),
     ("AgirSakil", "48/2", "4+6+4+6+6+6+4+4+4+4", {"Basic": "AgirSakilPattern"}),
-    ("MuzaafDevriKebir", "56/4", "6+4+4+6+4+4; 6+4+4+6+4+4", {"Velvele": "MuzaafDevriKebirVelvele"}),
+    ("MuzaafDevriKebir", "56/4", "6+4+4+6+4+4; 6+4+4+6+4+4", {"Velvele 1": "MuzaafDevriKebirVelvele", "Velvele 2": "MuzaafDevriKebirVelveleTwo"}),
     ("Havi", "64/4", "4+4+6+6+4+4+4+4+4+4+4+4+4+4+4", {"Basic": "HaviPattern"}),
     ("Zencir", "120/4", "4+4+4+4; 4+6+6+4; 4+4+6+6+4; 6+4+4+6+4+4; 6+6+4+4+4+4+4", {"Velvele": "ZencirVelvele"}),
 ]  # fmt: skip
@@ -70,7 +82,7 @@ class Library:
     def __init__(self, path):
         text = path.read_text(encoding="utf-8")
         self.text = re.sub(r"%.*", "", text)
-        self.syllables = dict(re.findall(r'^([A-Z]+) = \\syllable \S+ "([^"]+)"', self.text, re.M))
+        self.syllables = dict(re.findall(r'^([A-Z]+) = \\syllable "([^"]+)"', self.text, re.M))
 
     def block(self, name):
         match = re.search(rf"^{name} = (?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
