@@ -10,7 +10,7 @@ measures={}
 
 HaneOne = \relative c' {
   % Source page 23
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   g'4 a | a4 \tuplet 3/2 {bfc8( a bfc)} | a8[ g16( a)] g8[ fb] | g2~ |
   g8[ c bfc d] | c8[ bfc] a16( gb a bfc) | a8[( g) fb( e)] | d2~ |
   d8 r g( a) | bfc4 d8[ c16( d)] | c8[ bfc16( c)] bfc8[ a16( bfc)] | a2~ |
@@ -30,7 +30,7 @@ HaneOneSecondEnding = \relative c' {
 }
 
 Teslim = \relative c' {
-  \mark \markup {"Teslim"}
+  \HaneNoText "Teslim" ""
   f'2~ | f4. g16( f) | e4. f16( e) | d8[ c16( d)] c8[ bfc] |
   bfc16( c) bfc-. a-. a4 | a8[ \grace g'8 f] e[ d16( e)] | bfc8[ c] \grace g'8 f16 e d e | d2 |
   \grace f8 e4 c | \partial 4 c4 | d4 \grace f8 e8. d16 | c4 \appoggiatura g'8 f16( e) d-. e-. |
@@ -50,7 +50,7 @@ TeslimSecondEnding = \relative c' {
 }
 
 HaneTwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   fb'4 d | fb16( efb) d-. efb-. d4 | c4 bfc | a8 g4. |
   c8 bfc4. | d4.( c8) | bfc4 a | r4 fb'8 g |
   g4 g16 a g fb | fb16( g) fb( efb) efb( fb) efb( d) | d16( f!) d( c) c( d) c( bfc) | r8 g'4 fb8 |
@@ -129,7 +129,9 @@ UsulFormMidi = { }
   formUC = \PesrevText
   formLC = \PesrevTextLC
   subtitleText = \markup {"(Πιστρέφη ουσάκη)"}
-  composername = \markup {\MuzikText \TanburiOsmanBey \TanburiOsmanBeyDATE}
+  composername = \TanburiOsmanBey
+  composerdate = \TanburiOsmanBeyDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \HafifText}
   tempopiece = \markup {""}
@@ -171,8 +173,6 @@ UsulFormMidi = { }
       >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
 }
