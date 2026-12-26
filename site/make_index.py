@@ -106,7 +106,7 @@ FILTERS = {"makam": "Makam", "form": "Form", "usul": "Usul", "composer": "Compos
 COLLECTIONS = {
     "Kereakoglow Collection": (
         "kereakoglow",
-        "Music written out in the early 1900s by Konstantinos Nikolaou Kereakoglow (born 1888), "
+        "Music written out in the early 1900s by Konstantinos Nikolaou Kereakoglow (1888–1974), "
         "a musician from the village of Kapi on Lesvos. Many of the Ottoman pieces are his own "
         "versions of well-known works. Panayotis League’s dissertation "
         "<cite>Echoes of the Great Catastrophe</cite> (Harvard, 2017) describes the collection.",
