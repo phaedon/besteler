@@ -625,7 +625,13 @@ function showScores(scores, changed) {
     const folder = path.split('/')[0]
     return folder[0].toUpperCase() + folder.slice(1)
   }
-  const groups = [...Map.groupBy(scores, group)].map(([label, members]) => {
+  // Not Map.groupBy, which iPhones have only since iOS 17.4.
+  const byLabel = new Map()
+  for (const score of scores) {
+    const label = group(score)
+    byLabel.set(label, [...(byLabel.get(label) ?? []), score])
+  }
+  const groups = [...byLabel].map(([label, members]) => {
     const element = document.createElement('optgroup')
     element.label = label
     const options = members.map(({ path, title, subtitle, composer }) => {
