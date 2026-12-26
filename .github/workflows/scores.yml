@@ -34,6 +34,9 @@ jobs:
       - name: Check that the names are up to date
         run: python3 tools/make_names.py --check
 
+      - name: Test the score editor
+        run: node --test editor/source.test.mjs editor/worker/worker.test.mjs
+
       # Fails on any LilyPond warning.
       - run: bazel build //...
 

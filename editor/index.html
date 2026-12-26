@@ -40,7 +40,6 @@
         <p id="unchanged">None yet.</p>
         <div id="diff"></div>
         <button id="propose" hidden>Create pull request…</button>
-        <p id="cannot-send" hidden>You can try corrections here, but not send them yet.</p>
         <details id="problem" hidden><summary>LilyPond reported a problem</summary><pre></pre></details>
         <footer>
           Drawn by <a href="https://lilypond.org">LilyPond</a>, which is free software under the
@@ -61,12 +60,16 @@
       <form id="proposal-form">
         <label>Title <input id="pr-title" required maxlength="200" /></label>
         <label>What was wrong? (optional)
-          <textarea id="pr-note" rows="3" placeholder="The third note should be B koma flat."></textarea></label>
+          <textarea id="pr-note" rows="3" maxlength="2000" placeholder="The third note should be B koma flat."></textarea></label>
         <p>The changed lines are added below your note.</p>
       </form>
+      <p id="signed-in" hidden>Signed in as <b id="reader"></b>. <button type="button" id="sign-out">Sign out</button></p>
+      <p id="sign-in-note" hidden>Sign in with GitHub first. It only tells us who you are, so that the
+        correction has your name on it. Your GitHub name will be public there.</p>
       <p id="proposal-status" role="status"></p>
       <div class="buttons">
         <button type="button" id="proposal-close">Close</button>
+        <button type="button" id="sign-in" hidden>Sign in with GitHub</button>
         <button id="send" form="proposal-form">Create pull request</button>
       </div>
     </dialog>

@@ -168,7 +168,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         try:
             if address.path == "/editor/versions.json":
                 versions = [{"branch": BRANCH, "changed": []}, *pull_requests()]
-                self.send_json(200, [{**version, "sends": True} for version in versions])
+                self.send_json(200, versions)
             elif address.path == "/editor/scores.json":
                 branch = urllib.parse.parse_qs(address.query).get("branch", [BRANCH])[0]
                 commit = latest(branch)

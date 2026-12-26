@@ -327,6 +327,62 @@ export const hasLyrics = (text) =>
     /\p{L}/u.test(m[1].replace(/\\\w+/g, '')),
   )
 
+const VERBATIM = new RegExp(
+  [
+    String.raw`%\{[\s\S]*?(?:%\}|$)|%[^\n]*`, // comments
+    String.raw`"(?:\\[\s\S]|[^"\\])*(?:"|$)`,
+    String.raw`\\(?:[a-zA-Z]+|[\s\S]|$)`, // commands
+    String.raw`[#$]`, // Scheme, which readScheme reads to its end
+    String.raw`[\p{L}\p{M}\p{N}]+|[\s\S]`,
+  ].join('|'),
+  'uy',
+)
+const FREE = new RegExp(
+  String.raw`[\s|~()[\]]+|(?:[a-g](?:${SUFFIXES.filter(Boolean).join('|')})?[',]*[!?]*|[rs])(?:${DURATION})?(?![\p{L}\p{M}\p{N}])`,
+  'uy',
+)
+
+/** The end of the Scheme expression that starts at `at`, after its # or $. */
+function schemeEnd(text, at) {
+  let depth = 0
+  for (const token = /"(?:\\[\s\S]|[^"\\])*(?:"|$)|;[^\n]*|#\\[\s\S]|[()]|\s+|[^\s()";]+/y; ; ) {
+    token.lastIndex = at
+    const match = token.exec(text)
+    if (!match) return text.length
+    if (depth === 0 && /^\s/.test(match[0])) return at
+    at = token.lastIndex
+    if (match[0] === '(') depth++
+    if (match[0] === ')' && --depth <= 0) return at
+  }
+}
+
+/** Everything in the source but notes, rests, their lengths, ties, slurs, beams and spaces. */
+function skeleton(text) {
+  const parts = []
+  for (let at = 0; at < text.length; ) {
+    const free = readAt(FREE, text, at)
+    if (free) {
+      at += free[0].length
+      continue
+    }
+    const [part] = readAt(VERBATIM, text, at)
+    const end = part === '#' || part === '$' ? schemeEnd(text, at + 1) : at + part.length
+    parts.push(text.slice(at, end))
+    at = end
+  }
+  return parts
+}
+
+/**
+ * Whether two versions of a score differ in their notes only. LilyPond files can hold programs,
+ * so this keeps people from adding one, or anything else that the editor can't change.
+ */
+export function onlyNotesDiffer(before, after) {
+  const old = skeleton(before)
+  const now = skeleton(after)
+  return old.length === now.length && old.every((part, i) => part === now[i])
+}
+
 /** The description of the pull request: a note, then the changed lines. */
 export function describeChanges(note, before, after) {
   const lines = changedLines(before, after).flatMap((change) => [

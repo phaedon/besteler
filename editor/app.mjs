@@ -185,8 +185,7 @@ function showAccidentals(note) {
 function showChanges() {
   const changes = changedLines(original, state.text)
   $('unchanged').hidden = changes.length > 0
-  $('propose').hidden = changes.length === 0 || !version.sends
-  $('cannot-send').hidden = changes.length === 0 || Boolean(version.sends)
+  $('propose').hidden = changes.length === 0
   $('propose').textContent = version.number
     ? `Add to pull request #${version.number}…`
     : 'Create pull request…'
@@ -451,6 +450,7 @@ function openProposal() {
   $('send').textContent = version.number ? target : 'Create pull request'
   $('proposal-form').hidden = done || waiting
   $('send').hidden = done || waiting
+  showReader()
   if (done) showProposal('These changes already have a pull request:', false, sent.url)
   else if (waiting)
     showProposal('Wait until LilyPond has engraved this version. If it reports a problem, correct that first.', true)
@@ -461,6 +461,64 @@ function openProposal() {
   $('proposal').showModal()
 }
 
+// On the website, readers sign in with GitHub, which takes them to other pages and back. What
+// they were doing waits in this browser tab. So does the session, a signed note of who they are.
+const stored = (name) => JSON.parse(sessionStorage.getItem(name) ?? 'null')
+const store = (name, value) =>
+  value ? sessionStorage.setItem(name, JSON.stringify(value)) : sessionStorage.removeItem(name)
+
+/** In the dialog, either who is signed in or the button to do so. */
+function showReader() {
+  const sending = !$('proposal-form').hidden
+  const reader = version.service && stored('reader')
+  $('signed-in').hidden = !reader
+  $('reader').textContent = reader?.login ?? ''
+  const needed = sending && Boolean(version.service) && !reader
+  $('sign-in').hidden = $('sign-in-note').hidden = !needed
+  $('send').hidden = !sending || needed
+}
+
+function signIn() {
+  keepDraft()
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('')
+  const changed = [...drafts].filter(([, draft]) => draft.original !== draft.state.text)
+  store('waiting', {
+    nonce,
+    score: $('score').value,
+    title: $('pr-title').value,
+    note: $('pr-note').value,
+    drafts: changed.map(([key, { original, state }]) => [key, original, state.text]),
+  })
+  location.assign(`${version.service}/sign-in?${new URLSearchParams({ nonce })}`)
+}
+
+/** After signing in: take the session from the address, and put back what was there before. */
+function returnFromSignIn() {
+  const answer = new URLSearchParams(location.hash.slice(1))
+  const waiting = stored('waiting')
+  store('waiting', undefined)
+  if (location.hash) window.history.replaceState(null, '', location.pathname + location.search)
+  if (!waiting) return undefined
+  // Someone else's link could hold a session too, but not this number.
+  if (answer.get('session') && answer.get('nonce') === waiting.nonce)
+    store('reader', { session: answer.get('session'), login: answer.get('login') })
+  for (const [key, original, text] of waiting.drafts)
+    drafts.set(key, {
+      original,
+      state: { text, places: [], anchor: undefined, selected: undefined },
+      undos: [],
+    })
+  return { ...waiting, problem: answer.get('problem') }
+}
+
+$('sign-in').addEventListener('click', signIn)
+$('sign-out').addEventListener('click', () => {
+  store('reader', undefined)
+  showReader()
+})
+
 /** The server checks the score against the one on GitHub, then makes the pull request or commit. */
 async function sendProposal() {
   const key = scoreKey()
@@ -469,19 +527,27 @@ async function sendProposal() {
   $('send').disabled = $('proposal-close').disabled = true
   showProposal('Sending the correction to GitHub…')
   try {
-    const response = await fetch('correction', {
+    const { service } = version
+    const headers = { 'Content-Type': 'application/json' }
+    if (service) headers.Authorization = `Bearer ${stored('reader')?.session}`
+    const response = await fetch(service ? `${service}/correction` : 'correction', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
         branch,
         path: current,
         before: original,
         after: text,
         title: $('pr-title').value.trim(),
+        note: $('pr-note').value,
         description: describeChanges($('pr-note').value, original, text),
       }),
     })
     const { url, problem } = await response.json()
+    if (service && response.status === 401) {
+      store('reader', undefined)
+      showReader()
+    }
     if (!url) throw new Error(problem)
     if (!number) proposals.set(key, { text, url })
     else if (key === scoreKey()) {
@@ -630,7 +696,16 @@ try {
   for (const element of document.querySelectorAll('.versions')) element.hidden = versions.length < 2
   await preloaded
   const asked = new URLSearchParams(location.search)
-  await openVersion(asked.get('branch') ?? 'main', asked.get('score'))
+  const waiting = returnFromSignIn()
+  await openVersion(asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
+  if (waiting) {
+    openProposal()
+    if (!$('proposal-form').hidden) {
+      $('pr-title').value = waiting.title
+      $('pr-note').value = waiting.note
+      if (waiting.problem) showProposal(waiting.problem, true)
+    }
+  }
 } catch (error) {
   report(error)
 }

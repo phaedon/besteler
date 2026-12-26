@@ -1,0 +1,16 @@
+# See README.md. The two secrets aren't here: GITHUB_CLIENT_SECRET and GITHUB_PRIVATE_KEY.
+name = "treasury-editor"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+EDITOR_URL = "https://phaedon.github.io/modal-music-treasury/editor/"
+REPOSITORY = "phaedon/modal-music-treasury"
+BRANCH = "main"
+GITHUB_CLIENT_ID = "Iv23liPQ4n4k4WeWzEjP"
+GITHUB_INSTALLATION_ID = "197826997"
+
+[observability]
+enabled = true
