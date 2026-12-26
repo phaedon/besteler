@@ -102,14 +102,23 @@ ALPHABET = " abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 FILTERS = {"makam": "Makam", "form": "Form", "usul": "Usul", "composer": "Composer"}
 
 # Scores with one of these as their "collection" are also listed on a page of their own.
-# For each: the page's name and introduction.
+# For each: the page's name, introduction and further reading.
 COLLECTIONS = {
     "Kereakoglow Collection": (
         "kereakoglow",
         "Music written out in the early 1900s by Konstantinos Nikolaou Kereakoglow (1888–1974), "
         "a musician from the village of Kapi on Lesvos. Many of the Ottoman pieces are his own "
-        "versions of well-known works. Panayotis League’s dissertation "
-        "<cite>Echoes of the Great Catastrophe</cite> (Harvard, 2017) describes the collection.",
+        "versions of well-known works. Panayotis League describes the collection in "
+        '<a href="#reading"><cite>Echoes of the Great Catastrophe</cite></a>.',
+        [
+            "League, Panayotis. <cite>Echoes of the Great Catastrophe: Re-Sounding Anatolian "
+            "Greekness in Diaspora</cite>. Ann Arbor: University of Michigan Press, 2021. "
+            '<a href="https://doi.org/10.3998/mpub.11502911">https://doi.org/10.3998/mpub.11502911</a>.',
+            "League, Panayotis Fragkiskos. “Echoes of the Great Catastrophe: Re-Sounding Anatolian "
+            "Greekness in Diaspora.” PhD diss., Harvard University, 2017. "
+            '<a href="https://nrs.harvard.edu/urn-3:HUL.InstRepos:40046453">'
+            "https://nrs.harvard.edu/urn-3:HUL.InstRepos:40046453</a>.",
+        ],
     ),
 }
 
@@ -241,6 +250,9 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }
 .sizes a { padding: 4px 12px; border: 1px solid var(--gridline); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font-size: 14px; text-decoration: none; white-space: nowrap; }
+#reading { padding-top: 32px; border-top: 1px solid var(--gridline); font-size: 16px; }
+#reading h2 { margin: 0 0 12px; font: 600 19px/1.3 var(--font-ui); }
+#reading p { margin-bottom: 12px; padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
 .sizes a:hover { border-color: var(--accent); }
 </style>
 </head>
@@ -254,6 +266,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 <ul>
 %(items)s
 </ul>
+%(end)s
 <script>
 // The choices are kept in the address, so a filtered list can be linked to.
 const form = document.querySelector("form");
@@ -305,7 +318,7 @@ HOME_INTRO = """<h1>Modal Music Treasury</h1>
 <p>There’s also a <a href="usuls.html">guide to the usuls</a>, with sound.</p>"""
 
 
-def write_list(name, title, description, intro, scores):
+def write_list(name, title, description, intro, scores, end=""):
     """Write a page that lists scores, with menus to filter them."""
     page = PAGE % {
         "title": title,
@@ -313,12 +326,13 @@ def write_list(name, title, description, intro, scores):
         "intro": intro,
         "menus": "\n".join(menu(key, label, scores) for key, label in FILTERS.items()),
         "items": "\n".join(map(entry, scores)),
+        "end": end,
     }
     (OUT / f"{name}.html").write_text(page, encoding="utf-8")
 
 
 links = ""
-for collection, (name, about) in COLLECTIONS.items():
+for collection, (name, about, reading) in COLLECTIONS.items():
     scores = [score for score in SCORES if score["collection"] == collection]
     if not scores:
         continue
@@ -329,6 +343,9 @@ for collection, (name, about) in COLLECTIONS.items():
         f"Scores from the {collection}, in A4 and US Letter.",
         f'<nav><a href="index.html">All scores</a></nav>\n<h1>{collection}</h1>\n<p>{about}</p>',
         scores,
+        '<section id="reading">\n<h2>Further reading</h2>\n'
+        + "\n".join(f"<p>{work}</p>" for work in reading)
+        + "\n</section>",
     )
 
 write_list(

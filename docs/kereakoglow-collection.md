@@ -2,9 +2,15 @@
 
 Two books and some loose sheets of music written out in the early 1900s by Konstantinos
 Nikolaou Kereakoglow (1888–1974), a musician from the village of Kapi on Lesvos. Many of
-the Ottoman pieces are his own versions of well-known works. Panayotis League's
-dissertation *Echoes of the Great Catastrophe* (Harvard, 2017) describes and catalogues
-the collection.
+the Ottoman pieces are his own versions of well-known works. Panayotis League
+describes the collection in two works. The dissertation also has a catalogue of it:
+
+- League, Panayotis. *Echoes of the Great Catastrophe: Re-Sounding Anatolian Greekness in
+  Diaspora*. Ann Arbor: University of Michigan Press, 2021.
+  <https://doi.org/10.3998/mpub.11502911>.
+- League, Panayotis Fragkiskos. "Echoes of the Great Catastrophe: Re-Sounding Anatolian
+  Greekness in Diaspora." PhD diss., Harvard University, 2017.
+  <https://nrs.harvard.edu/urn-3:HUL.InstRepos:40046453>.
 
 These rules are for transcribing it, in addition to
 `.github/agents/transcribe-score.agent.md`. Where the two differ, follow these.
