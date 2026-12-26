@@ -10,7 +10,7 @@ measures={}
 
 haneone = \relative c' {
   \Hane "I." ""
-  a''4 a8 a16 bfc c bfc a8 g16 fb fb e d4 fb16 g fb8 e fb16 g fb8 g16 a g8 a4 r8 \break c4 c16 bfc bfc8. a16 bfc a g fb g8 fb e fb16 g fb g e8 a g16 fb a g fb e d4 e8 d8. e16 d c bfc8. c16 d8 e fb g a fb4 d8 e16 f e d f e d cb d4 r8
+  a''4 a8 a16 bfc c bfc a8 g16 fb fb e d4 fb16 g fb8 e fb16 g fb8 g16 a g8 a4 r8 \break c4 c16 bfc bfc8. a16 bfc a g fb g8 fb e fb16 g fb g e8 a g16 fb a g fb e d4 e8 d8. e16 d c g'8. c,16 d8 e fb g a fb4 d8 e16 f e d f e d cb d4 r8
 }
 
 teslim = \relative c' {
