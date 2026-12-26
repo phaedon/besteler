@@ -18,7 +18,9 @@ const $ = (id) => document.getElementById(id)
 const compiler = createReusableCompiler()
 
 const drafts = new Map() // the scores opened earlier, with their changes
+let version // { branch, commit, changed }, and for a pull request { number, title, url }
 let current // the path of the score on the page
+let openings = 0 // how many times a score has been opened
 let original
 let files
 // `places` are the offsets of the notes on the page. The selection goes from `anchor` to
@@ -33,18 +35,21 @@ let running // stops LilyPond
 
 const get = async (path) => {
   const response = await fetch(path)
-  if (!response.ok) throw new Error(`${path}: ${response.status}`)
+  if (!response.ok) {
+    const { problem } = await response.json().catch(() => ({}))
+    throw new Error(problem ?? `${path}: ${response.status}`)
+  }
   return response.text()
 }
 
-/** The library files that the score includes, from the same checkout. */
-async function loadLibrary() {
+/** The library files that scores include, from the same commit as the scores. */
+async function loadLibrary(commit) {
   const main = 'lib/makam-includes.ily'
-  const source = await get(`/${main}`)
+  const source = await get(`at/${commit}/${main}`)
   const names = [...source.matchAll(/^\\include "([^"]+)"/gm)]
     .map((m) => m[1])
     .filter((name) => name !== 'turkish-makam.ly') // ships with LilyPond
-  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await get(`/lib/${n}`)]))
+  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await get(`at/${commit}/lib/${n}`)]))
   return Object.fromEntries([
     [main, source],
     ...parts,
@@ -103,8 +108,10 @@ async function engrave() {
   if (engraving) return
   engraving = true
   try {
-    for (let done; done !== state.text; ) {
-      const text = (done = state.text)
+    for (let done = false; !done; ) {
+      const { text } = state
+      const opening = openings
+      const stale = () => text !== state.text || opening !== openings
       const start = performance.now()
       $('status').textContent = 'Engraving…'
       try {
@@ -114,7 +121,7 @@ async function engrave() {
           includeSettings: 'editor-settings.ily',
           backend: 'cairo',
         })
-        if (text !== state.text) continue
+        if (stale()) continue
         const { notes, signatures } = readLog(logs, text)
         heads = showPages(output, notes)
         keys = signatures
@@ -124,11 +131,12 @@ async function engrave() {
         $('status').textContent = `Engraved in ${((performance.now() - start) / 1000).toFixed(1)} s`
         showSelection()
       } catch (error) {
-        if (text !== state.text) continue
+        if (stale()) continue
         $('problem').hidden = false
         $('problem').querySelector('pre').textContent = String(error.message ?? error)
         $('status').textContent = 'Couldn’t engrave this version'
       }
+      done = true
     }
   } finally {
     engraving = false
@@ -176,6 +184,9 @@ function showChanges() {
   const changes = changedLines(original, state.text)
   $('unchanged').hidden = changes.length > 0
   $('propose').hidden = changes.length === 0
+  $('propose').textContent = version.number
+    ? `Add to pull request #${version.number}…`
+    : 'Create pull request…'
   $('undo').disabled = undos.length === 0
   $('diff').replaceChildren(
     ...changes.map(({ number, before, after }) => {
@@ -371,7 +382,7 @@ document.addEventListener('keydown', (event) => {
     undo()
     return
   }
-  if (event.target === $('score')) return
+  if (event.target.matches?.('select')) return
   if (event.metaKey || event.ctrlKey || event.altKey || state?.selected === undefined) return
   if (event.key === 'Enter' && !event.target.closest?.('button, summary')) {
     event.preventDefault()
@@ -408,7 +419,8 @@ for (const { suffix, commas, label } of [...ACCIDENTALS].reverse()) {
   $('accidentals').append(button)
 }
 
-const proposals = new Map() // by score: the { text, url } of its last pull request
+const proposals = new Map() // by score: the { text, url } of its last new pull request
+const scoreKey = () => `${version.branch}:${current}`
 
 function showProposal(message, wrong = false, url = undefined) {
   $('proposal-status').className = wrong ? 'wrong' : ''
@@ -420,9 +432,12 @@ function showProposal(message, wrong = false, url = undefined) {
 }
 
 function openProposal() {
-  const sent = proposals.get(current)
+  const sent = proposals.get(scoreKey())
   const done = sent?.text === state.text
   const waiting = engraved !== state.text
+  const target = version.number ? `Add to pull request #${version.number}` : 'Create a pull request'
+  $('proposal-heading').textContent = target
+  $('send').textContent = version.number ? target : 'Create pull request'
   $('proposal-form').hidden = done || waiting
   $('send').hidden = done || waiting
   if (done) showProposal('These changes already have a pull request:', false, sent.url)
@@ -435,18 +450,20 @@ function openProposal() {
   $('proposal').showModal()
 }
 
-/** The server checks the score against the one on GitHub, then makes the pull request. */
+/** The server checks the score against the one on GitHub, then makes the pull request or commit. */
 async function sendProposal() {
-  const path = current
+  const key = scoreKey()
+  const { branch, number } = version
   const { text } = state
-  $('send').disabled = true
-  showProposal('Creating the pull request…')
+  $('send').disabled = $('proposal-close').disabled = true
+  showProposal('Sending the correction to GitHub…')
   try {
-    const response = await fetch('pull-request', {
+    const response = await fetch('correction', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        path,
+        branch,
+        path: current,
         before: original,
         after: text,
         title: $('pr-title').value.trim(),
@@ -455,39 +472,56 @@ async function sendProposal() {
     })
     const { url, problem } = await response.json()
     if (!url) throw new Error(problem)
-    proposals.set(path, { text, url })
+    if (!number) proposals.set(key, { text, url })
+    else if (key === scoreKey()) {
+      // The pull request has this version now, so later changes are compared with it.
+      original = text
+      showChanges()
+    }
     $('pr-note').value = ''
     $('proposal-form').hidden = true
     $('send').hidden = true
-    showProposal('Created:', false, url)
+    showProposal(number ? 'Added:' : 'Created:', false, url)
   } catch (error) {
     showProposal(error.message, true)
   } finally {
-    $('send').disabled = false
+    $('send').disabled = $('proposal-close').disabled = false
   }
 }
 
 $('propose').addEventListener('click', openProposal)
 $('proposal-close').addEventListener('click', () => $('proposal').close())
+// A correction goes to the score that is open, so that can't change while it is sent.
+$('proposal').addEventListener('cancel', (event) => $('send').disabled && event.preventDefault())
 $('proposal-form').addEventListener('submit', (event) => {
   event.preventDefault()
   if (!$('send').disabled) sendProposal()
 })
 
+/** Keep the changes to the score on the page, for when it is opened again. */
+function keepDraft() {
+  if (current) drafts.set(scoreKey(), { original, state, undos })
+  current = undefined
+}
+
 /** Show a score, with any changes made to it since the page was opened. */
 async function openScore(path) {
   closeReplace()
-  if (current) drafts.set(current, { original, state, undos })
+  keepDraft()
   current = path
+  const opening = ++openings
   $('score').value = path
   const address = new URL(location.href)
+  address.searchParams.set('branch', version.branch)
   address.searchParams.set('score', path)
   window.history.replaceState(null, '', address)
 
-  let draft = drafts.get(path)
+  let draft = drafts.get(scoreKey())
   if (!draft) {
-    const text = await get(`/scores/${path}`)
-    if (current !== path) return // another score was chosen in the meantime
+    current = undefined // there is nothing to keep until it has loaded
+    const text = await get(`at/${version.commit}/scores/${path}`)
+    if (opening !== openings) return // another score was chosen in the meantime
+    current = path
     draft = {
       original: text,
       state: { text, places: [], anchor: undefined, selected: undefined },
@@ -495,6 +529,7 @@ async function openScore(path) {
     }
   }
   ;({ original, state, undos } = draft)
+  engraved = undefined
   heads = []
   keys = []
   $('pages').replaceChildren()
@@ -506,40 +541,84 @@ async function openScore(path) {
   await engrave()
 }
 
-async function showMenu() {
-  const scores = JSON.parse(await get('scores.json'))
-  const groups = Map.groupBy(scores, (score) => score.path.split('/')[0])
-  for (const [folder, members] of groups) {
-    const group = document.createElement('optgroup')
-    group.label = folder[0].toUpperCase() + folder.slice(1)
+/** Fill the menu of scores. Those that the pull request changes come first. */
+function showScores(scores, changed) {
+  const group = ({ path }) => {
+    if (changed.includes(path)) return 'In this pull request'
+    const folder = path.split('/')[0]
+    return folder[0].toUpperCase() + folder.slice(1)
+  }
+  const groups = [...Map.groupBy(scores, group)].map(([label, members]) => {
+    const element = document.createElement('optgroup')
+    element.label = label
     const options = members.map(({ path, title, subtitle, composer }) => {
       const name = [title, subtitle && `(${subtitle})`].filter(Boolean).join(' ')
       return new Option([name, composer].filter(Boolean).join(' – '), path)
     })
-    group.append(...options.sort((a, b) => a.text.localeCompare(b.text, 'tr')))
-    $('score').append(group)
-  }
+    element.append(...options.sort((a, b) => a.text.localeCompare(b.text, 'tr')))
+    return element
+  })
+  const first = groups.filter((element) => element.label === 'In this pull request')
+  $('score').replaceChildren(...new Set([...first, ...groups]))
 }
 
-$('score').addEventListener('change', async () => {
-  const path = $('score').value
-  $('pages').focus({ preventScroll: true })
-  try {
-    await openScore(path)
-  } catch (error) {
-    $('status').textContent = String(error)
+let versions
+let choices = 0 // how many times a version has been chosen
+
+/** Show the scores of main or a pull request, as they are on GitHub now. */
+async function openVersion(branch, path) {
+  const choice = ++choices
+  const chosen = versions.find((v) => v.branch === branch)
+  if (!chosen) throw new Error(`There is no open pull request with scores from the branch ${branch}.`)
+  $('version').value = branch
+  $('status').textContent = 'Getting the scores from GitHub…'
+  let { commit } = chosen
+  if (!commit) {
+    const latest = JSON.parse(await get(`scores.json?${new URLSearchParams({ branch })}`))
+    Object.assign(chosen, latest)
+    commit = latest.commit
   }
+  const library = await loadLibrary(commit)
+  if (choice !== choices) return
+  closeReplace()
+  if (version) keepDraft()
+  version = chosen
+  files = library
+  showScores(chosen.scores, chosen.changed)
+  const paths = chosen.scores.map((score) => score.path)
+  const wanted = [path, ...chosen.changed, FIRST_SCORE, ...paths]
+  await openScore(wanted.find((candidate) => paths.includes(candidate)))
+}
+
+const report = (error) => {
+  $('status').textContent = String(error)
+}
+
+$('score').addEventListener('change', () => {
+  $('pages').focus({ preventScroll: true })
+  openScore($('score').value).catch(report)
+})
+$('version').addEventListener('change', () => {
+  $('pages').focus({ preventScroll: true })
+  openVersion($('version').value).catch((error) => {
+    if (version) $('version').value = version.branch
+    report(error)
+  })
 })
 
 try {
-  ;[files] = await Promise.all([loadLibrary(), showMenu()])
-  await compiler.preload({
+  const preloaded = compiler.preload({
     onProgress: ({ loadedBytes, totalBytes }) => {
       $('status').textContent = `Loading LilyPond… ${Math.round((100 * loadedBytes) / totalBytes)}%`
     },
   })
-  const asked = new URLSearchParams(location.search).get('score')
-  await openScore(asked ?? FIRST_SCORE)
+  versions = JSON.parse(await get('versions.json'))
+  $('version').append(
+    ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
+  )
+  await preloaded
+  const asked = new URLSearchParams(location.search)
+  await openVersion(asked.get('branch') ?? 'main', asked.get('score'))
 } catch (error) {
-  $('status').textContent = String(error)
+  report(error)
 }

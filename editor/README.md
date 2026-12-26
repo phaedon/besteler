@@ -13,6 +13,10 @@ the `gh` command. That only works on your own computer.
 
 Choose a score from the menu. Changes stay until you close or reload the page.
 
+The scores and `lib/` come from GitHub, not from the files on your computer. Under "Version",
+choose `main` or an open pull request that has scores. For a pull request, the button adds
+your correction to it as a commit.
+
 `source.mjs` changes the source, `settings.ily` links notes on the page to it, and `app.mjs`
 is the page. LilyPond comes from [our fork](https://github.com/phaedon/lilypond-wasm) of
 [goodgriefgnome/lilypond-wasm](https://github.com/goodgriefgnome/lilypond-wasm).
