@@ -215,8 +215,8 @@ makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
 
 A score with a `collection` in its `\header` is also listed on that collection's own page,
-such as `kereakoglow.html`. To add a collection, add its name and an introduction to
-`COLLECTIONS` in `site/make_index.py`.
+such as `kereakoglow.html`. To add a collection, add its name, an introduction and
+further reading to `COLLECTIONS` in `site/make_index.py`.
 
 ### The usul page
 
