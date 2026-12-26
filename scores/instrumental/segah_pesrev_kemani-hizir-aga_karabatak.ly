@@ -15,7 +15,7 @@ beraber = ^\markup { \italic "(Beraber)" }
 
 haneOne = \relative c'' {
   % Source page 1
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   g'16\beraber fb g a g8 fb fb16 efc fb g fb8 efc d efc d4 efc16 d efc fb g8 a g16 fb g a g8 fb
   fb16 efc fb g fb8 efc d4. efc8 d c bfc ab bfc4 efc16 d efc8 d8. efc16 c8. d16 bfc8. c16 a4 bfc16 c bfc8 c16 d c8 d4. efc8
   d c bfc ab bfc8. ab16 bfc8 c d16 c bfc a g4 d'8. c16 bfc8 c bfc4 c d4. efc8 d4 efc8 f efc d4 cb8 d efc fb g16 a g fb efc8 fb g fb4 a |
@@ -26,7 +26,7 @@ haneOne = \relative c'' {
 }
 
 haneTwo = \relative c'' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   fb8 g fb eb fb eb fb g fb4 g8 fb g4 a8 g a bfc c bfc a4. g8 a g fb eb
   fb4. r8 g a bfc c bfc4 ab g fb g a c8. bfc16 ab8 bfc ab bfc c c16 bfc bfc2 d
   % Source page 2
@@ -38,7 +38,7 @@ haneTwo = \relative c'' {
 }
 
 haneThree = \relative c'' {
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   \kemence fb8\startTextSpan g fb eb fb4 g8 a fb g16 a g8 a fb2\stopTextSpan \ud bfc,8\startTextSpan c bfc ab bfc4 c8 d bfc c16 d c8 d
   bfc2\stopTextSpan \kemence a'4.\startTextSpan g8 a4 fb a8 g16 a g fb eb g fb2\stopTextSpan \ud d4.\startTextSpan c8 d4 bfc d8 c16 d c bfc ab c bfc2\stopTextSpan
   \kemence ab'8\startTextSpan bfc4 ab8 g4 fb g ab bfc2\stopTextSpan \ud ab,8\startTextSpan bfc4 ab8 g4 fb g ab bfc2\stopTextSpan |
@@ -50,7 +50,7 @@ haneThree = \relative c'' {
 }
 
 haneFour = \relative c'' {
-  \mark \markup {"IV." \HaneText}
+  \Hane "IV." ""
   bfc4. ab8 bfc4 c d8. fb16 efb8 d d8. c16 bfc4 bfc bfc8 ab bfc4 fb' fb8 g fb efc
   d8. c16 bfc4 r8 bfc16 bfc bfc8 ab bfc4 a' a8 bfk a g g a g fb fb g fb efc
   d4. c8 d8. c16 bfc8 c d4. r8 r g f efc d8. c16 bfc4 r fb' fb d fb8. efb16 d8 efb fb g a bfk
@@ -58,17 +58,6 @@ haneFour = \relative c'' {
   d8. c16 bfc8 c bfc4 c d4. c16 bfc bfc4. r8 d fb efb d cb d efc fb d4. a'8
   a bfk a g fb4. a8 g a g fb efb4. g8 fb g fb efb d4. g8 f4 efc d8. c16 d8 efc d c bfc ab
   bfc8. g16 bfc8 c d efc fb g a g f efc d efc d c bfc4 c8. bfc16 d8 c16 d c8. bfc16 ab8. g16 d' c c bfc bfc4. r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)" |
-}
-
-% A dotted barline as in \SakilBars, but without ending the measure: the \nibar in
-% \SakilBars restarts the count, so that no bar check can pass. As in the source,
-% an accidental still lasts only as far as the next dotted barline.
-dottedLine = {
-  \bar "!"
-  \context Staff \applyContext
-  #(lambda (context)
-     (ly:context-set-property! context 'localAlterations
-                               (ly:context-property context 'keyAlterations)))
 }
 
 BarlinesForm = {
@@ -130,11 +119,14 @@ UsulFormMidi = \repeat unfold 8 {
   formUC = \PesrevText
   formLC = \PesrevTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \KemaniHizirAga \KemaniHizirAgaDATE}
+  composername = \KemaniHizirAga
+  composerdate = \KemaniHizirAgaDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \SakilText}
   tempopiece = \markup {""}
-  musicsource = \markup {"Notaya alan: Adam Good"}
+  musicsource = \markup {""}
+  scribe = "Adam Good"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {""}
@@ -167,8 +159,6 @@ UsulFormMidi = \repeat unfold 8 {
       >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
 }

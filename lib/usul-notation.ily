@@ -1,1873 +1,1185 @@
-%{
-  Notation common for Turkish Classical / Ottoman Usul notation.
-
-  by Adam Good, 2012
-%}
+%% The usuls, shortest first: time signatures, beams, dotted barlines and drum patterns.
+%%
+%% By Adam Good, 2012.
+%%
+%% For an usul such as Düyek there can be:
+%%
+%%   \Duyek          its time signature and beams
+%%   \DuyekBars      the barlines of one cycle, dotted between its parts
+%%   \DuyekPattern   its basic pattern on the kudüm, for a \kudumstaff
+%%   \DuyekVelvele   a pattern with ornaments
+%%   \HafifKantemir  the pattern in Kantemir's treatise, in shorter note values
+%%
+%% A number at the end of a name (Eight, Four, Two...) is for the same usul in other note
+%% values. The website's usul page reads the patterns from this file; see site/usuls.py.
 
 \version "2.26.0"
 
-drumPitchNames =
-#'(
-    (kdh . hiconga)
-    (kdl . loconga)
-    )
+%%%%%%%%%% Syllables
 
-midiDrumPitches = #`(
-                      (hiconga . ,(ly:make-pitch 0 2 FLAT))
-                      (loconga . ,(ly:make-pitch 0 2 NATURAL))
+% A syllable under or over a stroke. In the shorter usuls, the vowels show how many beats
+% the stroke lasts: düm, düüm, düüüm.
+syllable =
+#(define-scheme-function (text) (string?)
+   #{ \markup \fontsize #-2 \halign #-0.5 $text #})
 
-                      ;; "transposing" pitches:
-                      (oneup . ,(ly:make-pitch 0 1 NATURAL))
-                      (Twoup . ,(ly:make-pitch 0 2 NATURAL))
-                      (threeup . ,(ly:make-pitch 0 3 NATURAL))
-                      (Fourup . ,(ly:make-pitch 0 4 NATURAL))
-                      (fiveup . ,(ly:make-pitch 0 5 NATURAL))
-                      (onedown . ,(ly:make-pitch -1 6 NATURAL))
-                      (Twodown . ,(ly:make-pitch -1 5 NATURAL))
-                      (threedown . ,(ly:make-pitch -1 4 NATURAL))
-                      (Fourdown . ,(ly:make-pitch -1 3 NATURAL))
-                      (fivedown . ,(ly:make-pitch -1 2 NATURAL))
-                      )
+DUM = \syllable "düm"
+DUUM = \syllable "düüm"
+DUUUM = \syllable "düüüm"
+DUUUUM = \syllable "düüüüm"
+DU = \syllable "dü"
+DUU = \syllable "düü"
+ME = \syllable "me"
+MEE = \syllable "mee"
+TEK = \syllable "tek"
+TEEK = \syllable "teek"
+TEEEK = \syllable "teeek"
+TE = \syllable "te"
+TEE = \syllable "tee"
+KE = \syllable "ke"
+KEE = \syllable "kee"
+KA = \syllable "kâ"
+KAA = \syllable "kââ"
+TA = \syllable "ta"
+TAA = \syllable "taa"
+HEK = \syllable "hek"
+HEEK = \syllable "heek"
 
-#(map
-  (lambda (k-v)
-    (module-define! (current-module)
-      (car k-v)
-      (alist->hash-table (cdr k-v)))
-    )
-  '((kudum-style .
-      (
-        (loconga () #f -1)
-        (hiconga () #f 1)
-        ))
+%%%%%%%%%% Nim Sofyân: 2
 
-    ))
+NimSofyan = { \time 2/4 }
 
-% These lines define the position of the kudum drums in the stave;
-% if you like, you can change it or you can use special note heads
-% for the kudums.
-#(define mydrums '((hiconga default #f -5)
-                   (loconga default #f 5)))
-
-kudumstaff = {
-
-  % This defines a staff with only Two lines.
-  % It also defines the positions of the Two lines.
-  \override Staff.StaffSymbol.line-positions = #'(5 -5)
-
-  % This is neccessary; if not entered, the barline would be too short!
-  %\override Staff.BarLine.bar-size = #2
-
-  \autoBeamOff
-
-  \override Stem.length = #6.50
-  \set DrumStaff.drumStyleTable = #(alist->hash-table mydrums)
-
-  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
-
-  \override Score.VoltaBracket.font-name = #"C059"
-  \override Score.VoltaBracket.font-size = #-2.0
-  \override BreathingSign.Y-offset = #3
-  \override NoteHead.font-size = #-1
-
-  \override Score.RehearsalMark.self-alignment-X = #LEFT
-  \override Score.RehearsalMark.X-offset = #0
-  \override Score.RehearsalMark.extra-spacing-height = #'(3 . 3)
-  \override Score.RehearsalMark.break-align-symbols = #'(clef)
-  \override Score.RehearsalMark.font-size = #'-0.1
-
+NimSofyanPattern = \drummode {
+  kdl4^\DUM kdh_\TEK
 }
 
-#(set! paper-alist (cons '("usul size" . (cons (* 11 in) (* 8.5 in))) paper-alist))
+%%%%%%%%%% Semâi: 3
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% USUL SPECIFICS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Semai = { \time 3/4 \quarterBeams }
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Compound time sig with parentheses
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-parenthps = #"
-0 0 translate
-45 45 scale
-0 0 0 setrgbcolor
-[] 0 setdash
-1 setlinewidth
-0 setlinejoin
-0 setlinecap
-newpath
-0.0147465 0 moveto
-0.011106 0.00351338 0.00916298 0.00598483 0.00710032 0.00978362 curveto
-0.00248893 0.01832964 3e-008 0.02925362 3e-008 0.04074722 curveto
-3e-008 0.05157272 0.00218483 0.06173772 0.00625033 0.07019282 curveto
-0.00855727 0.07474937 0.01061993 0.07759971 0.0147465 0.08158922 curveto
-0.0147465 0.07807584 lineto
-0.00867816 0.06971302 0.00625033 0.05898344 0.00625033 0.04074724 curveto
-0.00625033 0.02250984 0.00867816 0.01187244 0.0147465 0.00351344 curveto
-0.0147465 6e-008 lineto
-0.0147465 0 lineto
-closepath
-fill"
-
-parenthL = \markup
-{
-  \with-dimensions #'(0 . 0.68) #'(0 . 3.67)
-  \postscript #parenthps
+SemaiPattern = \drummode {
+  kdl4^\DUM kdh_\TEK kdh_\TEK
 }
 
-parenthR = \markup { \rotate #180 \parenthL }
-
-#(define (compound-time-parentheses one Two num)
-   (markup #:override '(baseline-skip . 0) #:number
-     (#:line
-      (
-
-        #:concat (#:vcenter parenthL #:hspace 0.2 (#:left-align (#:center-column (one num))) #:hspace 0.2 #:vcenter parenthR)
-
-        #:left-align (#:center-column (Two num))
-
-
-        ))))
-
-
-%% BEAMING
-SemaiBeams = {
-  % BEAMING FOR 3/4
-  \set Timing.beatStructure = 1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
+SemaiKantemir = \drummode {
+  kdl8 kdh kdh kdl kdh4
 }
 
-SofyanBeams = {
-  % BEAMING FOR 4/4
-  \set Timing.beatStructure = 1,1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
+%%%%%%%%%% Sofyân: 4
+
+Sofyan = { \numericTimeSignature \time 4/4 \quarterBeams }
+
+SofyanPattern = \drummode {
+  kdl2^\DUUM kdh4_\TE kdh_\KE
 }
 
-NimBerefsanBeams = {
-  % BEAMING FOR NIMBEREFSAN USUL
-  \set Timing.beatStructure = 2,2
+SofyanVelvele = \drummode {
+  kdl4^\DUUM kdh8_\TE kdh_\KE kdh4_\TEEK kdh_\KAA
 }
 
-EvsatBeams = {
-  % BEAMING FOR EVSAT USUL...the 5/8 needs this
-  \set Timing.beatStructure = 2,2,1
+%%%%%%%%%% Türk Aksağı: 2+3
+
+TurkAksagi = { \time 5/8 \set Timing.beatStructure = 2,2,1 }
+TurkAksagiBars = \usulBars 8 2,3
+
+TurkAksagiPattern = \drummode {
+  kdl4^\DUUM
+  kdh4_\TEEK kdh8_\TEK
 }
 
-TurkAksagiBeams = {
-  % BEAMING FOR 5/8
-  \set Timing.beatStructure = 2,2,1
+TurkAksagiVelvele = \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
 }
 
-YurukSemaiBeams = {
-  % BEAMING FOR 6/8
-  \set Timing.beatStructure = 3,3
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 2 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
+%%%%%%%%%% Yürük Semâî: 3+3
+
+YurukSemai = { \time 6/8 \set Timing.beatStructure = 2,1,2,1 \beamGroups 1/16 4,2,2,4 }
+
+YurukSemaiPattern = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl8^\DUM kdh4_\TEEK
 }
 
-SixTwoBeams = {
-  % BEAMING FOR 6/2
-  \set Timing.beatStructure = 1,1,1,1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2 2 2 2 2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
+YurukSemaiVelvele = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdh8_\TEK kdh_\KA
 }
 
-SenginSemaiBeams = {
-  % BEAMING FOR 6/4
-  \set Timing.beatStructure = 1,1,1,1,1,1
-  %{ \set Timing.beamExceptions =
-     #'(;start of alist
-     (end . ;entry for end of Beams
-     ( ;start of alist of end points
-     ((1 . 16) . (4 4 4 4 4 4)) ;rule for 1/32 Beams -- end each 1/16
-     ))) %close all entries %}
+%%%%%%%%%% Sengin Semâî: 3+3
+
+SenginSemai = { \time 6/4 \quarterBeams }
+SenginSemaiEight = { \time 6/8 \set Timing.beatStructure = 2,1,1,2 }
+
+SenginSemaiPattern = \drummode {
+  kdl4^\DUM kdh_\TEK kdh_\TEK
+  kdl4^\DUM kdh2_\TEEK
 }
 
-SenginSemaiEightBeams = {
-  % BEAMING FOR sengin Semai 6/8
-  \set Timing.beatStructure = 2,1,1,2
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (2 2 2 2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
+%%%%%%%%%% Devr-i Hindî: 3+4
 
-DevriHindiBeams = {
-  % BEAMING FOR 7/8 DEVRI HINDI
-  \set Timing.beatStructure = 2,1,2,2
-}
-
-DevriTuranBeams = {
-  % BEAMING FOR 7/8 DEVRI TURAN
-  \set Timing.beatStructure = 2,2,2,1
-}
-
-DuyekBeams = {
-  % BEAMING FOR 8/8
-  \set Timing.beatStructure = 2,2,2,2
-}
-
-MusemmenBeams = {
-  % BEAMING FOR 8/8
-  \set Timing.beatStructure = 3,2,3
-}
-
-AksakBeams = {
-  % BEAMING FOR 9/8
-  \set Timing.beatStructure = 2,2,2,2,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-TamzaraBeams = {
-  % BEAMING FOR 9/8
-  \set Timing.beatStructure = 2,2,2,1,2
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-EvferBeams = {
-  % BEAMING FOR 9/8
-  \set Timing.beatStructure = 2,2,2,3
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-RaksAksagiBeams = {
-  % BEAMING FOR 9/8
-  \set Timing.beatStructure = 2,2,2,3
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-ZeybekBeams = {
-  % BEAMING FOR 9/8 ZEYBEK
-  \set Timing.beatStructure = 2,2,2,2,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-AgirZeybekBeams = {
-  % BEAMING FOR 9/4 ZEYBEK
-  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1
-  %{\set Timing.beamExceptions =
-    #'(                         ;start of alist
-    (end .                   ;entry for end of Beams
-    (                       ;start of alist of end points
-    ((1 . 16) . (4 4 4 4 2))   ;rule for 1/32 Beams -- end each 1/16
-    )))        %}             %close all entries
-}
-
-OynakBeams = {
-  % BEAMING FOR 9/8 OYNAK
-  \set Timing.beatStructure = #'(2 1 2 2 2 )
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 16) . (4 2 4 4 4 ))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-AksakSemaiBeams = {
-  % BEAMING FOR 10/8
-  \set Timing.beatStructure = 2,1,2,2,2,1
-}
-
-CurcunaBeams = {
-  % BEAMING FOR 10/8
-  \set Timing.beatStructure = 2,1,2,2,2,1
-}
-
-CurcunaSixteenBeams = {
-  % BEAMING FOR 10/16 CURCUNA
-  \set Timing.beatStructure = 3,2,2,3
-}
-
-AyinDevriRevaniBeams = {
-  % BEAMING FOR 14/8
-  \set Timing.beatStructure = 2,1,2,2,2,1,2,2
-}
-
-LongbarBeams = {
-  % BEAMING FOR NIMBEREFSAN USUL
-  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2 2 2 2 2 2 2 2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-
-SixteenTwoBeams = {
-  % BEAMING FOR 16/2
-  \set Timing.beatStructure = 1,1,1,1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2 2 2 2 2 2 2))   ;rule for 1/32 Beams -- end each 1/16
-          )))                     %close all entries
-}
-
-CifteDuyekBeams = {
-  % BEAMING FOR 16/4
-  \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-}
-
-%% NIBAR
-%% Puts a barline anywhere and starts counting beats again after it. Only a real barline
-%% makes a new bar number: dotted ("!") and invisible ("") ones are inside an usul.
-increaseBarNumber =
-#(define-music-function (newbar) (boolean?)
-   #{
-     \applyContext
-     #(lambda (x)
-        (define (add-one name)
-          (ly:context-set-property!
-           (ly:context-property-where-defined x name)
-           name
-           (1+ (ly:context-property x name))))
-        (let ((measurepos (ly:context-property x 'measurePosition)))
-          (if (< 0 (ly:moment-main-numerator measurepos))
-              (begin
-               (add-one 'internalBarNumber)
-               (if newbar
-                   (begin
-                    (add-one 'currentBarNumber)
-                    ;; Otherwise a number here is in brackets, as if inside a bar.
-                    (ly:context-set-property!
-                     (ly:context-property-where-defined x 'currentBarNumber)
-                     'measureStartNow #t)))
-               (ly:context-set-property!
-                (ly:context-property-where-defined x 'measurePosition)
-                'measurePosition
-                (ly:make-moment 0 1
-                  (ly:moment-grace-numerator measurepos)
-                  (ly:moment-grace-denominator measurepos)))))))
-   #})
-
-
-nibar = #(define-music-function (x) (string?)
-           #{
-             \bar $x
-             \increaseBarNumber #(not (member x '("!" "")))
-           #})
-
-%% SOME THINGS FOR MAKING USUL NOTATION
-#(define mydrums '((ridebell default #f  3)
-                   (cowbell  default #f -3)))
-
-
-%% USUL NOTATION OVERRIDES
-usulnotation = {
-  \override Staff.StaffSymbol.line-count = 3
-  \override Staff.StaffSymbol.staff-space = #2.0
-  \override Stem.length = #3.5
-  \override Staff.TimeSignature.break-visibility = #end-of-line-invisible
-  \override Score.Clef.stencil = ##f
-  \autoBeamOff
-  \clef percussion
-}
-
-%% DUM'S AND TEK'S
-DUM=\markup {\fontsize #-2 \halign #-.4 \center-align {"Düm"}}
-DU=\markup {\fontsize #-2 \halign #-.4 \center-align {"Dü"}}
-TEK=\markup {\fontsize #-2 \halign #-.2 \center-align {"Tek"}}
-TEEK=\markup {\fontsize #-2 \halign #-.4 \center-align {"Teek"}}
-TE=\markup {\fontsize #-2 \halign #-.4 \center-align {"Te"}}
-TA=\markup {\fontsize #-2 \halign #-.4 \center-align {"Ta"}}
-KE=\markup {\fontsize #-2 \halign #-.4 \center-align {"Ke"}}
-ME=\markup {\fontsize #-2 \halign #-.4 \center-align {"Me"}}
-HEK=\markup {\fontsize #-2 \halign #-.4 \center-align {"Hek"}}
-KA=\markup {\fontsize #-2 \halign #-.4 \center-align {"Kâ"}}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% BEGIN USUL DEFINITIONS
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-UsulClef =  {
-  \clef percussion
-  \autoBeamOff
-  %\override TextScript.Y-extent = #'(-1.5 . 1.5)
-}
-
-%%%%%%%%%%% CifteSofyan %%%%%%%%%%%%%
-CifteSofyanPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK
-    \stemUp kdl4^\DUM \stemDown kdh4._\TEK
-  }
-}
-
-CifteSofyanPatternVelOne = {
-  \drummode {
-    %\stemUp kdl8^\DUM \stemDown kdh16_\TE kdh_\KE kdh8_\TEK kdh_\KA
-    
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME kdh_\TE kdh_\KE }
-    kdh16_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% nim Sofyan %%%%%%%%%%%%%
-NimSofyan = {\time 2/4  }
-
-NimSofyanBarsUsul = {
-  \time 2/4 s2 \nibar ""
-}
-
-NimSofyanPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK
-  }
-}
-
-%%%%%%%%%%% Semai %%%%%%%%%%%%%
-Semai = {\time 3/4 \SemaiBeams}
-
-SemaiBarsUsul = {
-  \time 3/4 s2. \nibar ""
-}
-
-SemaiPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK kdh_\TEK
-  }
-}
-
-%%%%%%%%%%% Sofyan %%%%%%%%%%%%%
-Sofyan = {\numericTimeSignature \time 4/4 \SofyanBeams }
-
-SofyanBarsUsul = {
-  \time 4/4 s1 \nibar ""
-}
-
-SofyanPatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM \stemDown kdh4_\TE \stemDown kdh4_\KE
-  }
-}
-
-SofyanPatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE
-    \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% turksAksagi %%%%%%%%%%%%%
-TurkAksagi = {\time 5/8 \TurkAksagiBeams }
-
-TurkAksagiBars = { s2. \bar "|" }
-
-TurkAksagiBarsUsul = {
-  \time 5/8 s4 \nibar "!" s4. \nibar ""
-}
-
-TurkAksagiPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK kdh8_\TEK
-  }
-}
-
-TurkAksagiPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh16_\TE kdh_\KE
-    \stemDown kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% SenginSemai %%%%%%%%%%%%%
-SenginSemai = {\time 6/4 \SenginSemaiBeams }
-
-SenginSemaiEight = {\time 6/8 \SenginSemaiEightBeams }
-
-SenginSemaiPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK kdh_\TEK \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh2_\TEK
-  }
-}
-
-%%%%%%%%%%% YurukSemai %%%%%%%%%%%%%
-YurukSemai = {\time 6/8 \YurukSemaiBeams }
-
-YurukSemaiBarsUsul = {
-  \time 6/8 s4. \nibar "!" s4. \nibar ""
-}
-
-YurukSemaiPatternOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK kdh_\TEK
-    \stemUp kdl8^\DUM \stemDown kdh4_\TEK
-  }
-}
-
-YurukSemaiPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK kdh_\KA
-    \stemUp kdl16^\DU \stemDown kdh_\ME \stemDown kdh8_\TEK \stemDown kdh8_\KA
-  }
-}
-
-%%%%%%%%%%% DevriHindi %%%%%%%%%%%%%
-DevriHindi = {\time 7/8 \DevriHindiBeams }
-
+DevriHindi = { \time 7/8 \set Timing.beatStructure = 2,1,2,2 }
+% For short usuls: no line break at the dotted barline.
 DevriHindiBars = { s4. \bar "!" \noBreak s2 }
 
-DevriHindiBarsUsul = {
-  \time 7/8 s4. \nibar "!" s2 \nibar ""
+DevriHindiPattern = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl4^\DUUM
+  kdh4_\TEEK
 }
 
-DevriHindiPatternOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK \stemDown kdh_\KA
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK
-  }
+DevriHindiVelvele = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl8^\DU kdh_\ME
+  kdh8_\TEK kdh_\TEK
 }
 
-DevriHindiPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK \stemDown kdh_\KA
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemDown kdh_\TEK \stemDown kdh_\KA
-  }
+DevriHindiVelveleTwo = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh8_\TEK kdh16_\TE kdh_\KE
 }
 
-DevriHindiPatternVelTwo = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK \stemDown kdh_\KA
-    \stemUp kdl16^\DU \stemDown kdh_\ME
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE
-  }
+%%%%%%%%%% Devr-i Tûran: 4+3
+
+DevriTuran = { \time 7/8 \set Timing.beatStructure = 2,2,2,1 }
+DevriTuranSixteen = { \time 7/16 \set Timing.beatStructure = 4,3 }
+
+DevriTuranPattern = \drummode {
+  kdl4^\DUUM
+  kdh4_\TEEK
+  kdh4._\TEEEK
 }
 
-%%%%%%%%%%% DevriTuranBars %%%%%%%%%%%%%
-DevriTuran = {\time 7/8 \DevriTuranBeams }
-
-DevriTuranBarsUsul = {
-  \time 7/8 s2 \nibar "!" s4. \nibar ""
+DevriTuranVelvele = \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
 }
 
-DevriTuranPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh4._\TEK
-  }
+%%%%%%%%%% Düyek: 4+4
+
+Duyek = { \time 8/8 \set Timing.beatStructure = 1,2,1,2,2 \beamGroups 1/16 4,4,4,4 }
+DuyekBars = \usulBars 8 4,4
+
+DuyekPattern = \drummode {
+  kdl8^\DUM kdh4_\TEEK kdh8_\TEK
+  kdl4^\DUUM kdh_\TEEK
 }
 
-DevriTuranPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DU \stemDown kdh_\ME
-    \repeat unfold 2 {\stemDown kdh_\TE \stemDown kdh_\KE}
-    \stemDown kdh16_\TE \stemDown kdh_\KE
-  }
+DuyekVelvele = \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM kdh_\HEK kdh16_\TE kdh_\KE
 }
 
-%%%%%%%%%%% AgirDuyek %%%%%%%%%%%%%
-AgirDuyek = {\time 8/4 }
+%%%%%%%%%% Ağır Düyek: 4+4
 
-AgirDuyekBars = { s1 \nibar "!" s1 \nibar "|" }
+AgirDuyek = { \time 8/4 \quarterBeams }
+AgirDuyekBars = \usulBars 4 4,4
 
-AgirDuyekPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE
-  }
+AgirDuyekVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
 }
 
-%%%%%%%%%%% Duyek %%%%%%%%%%%%%
-Duyek = { \time 8/8 \DuyekBeams }
-
-DuyekBars = {
-  s2 \nibar "!" s2 \nibar "|"
+AgirDuyekPattern = \drummode {
+  kdl4^\DUM kdh2_\TEEK kdh4_\TEK
+  kdl2^\DUUM kdh_\TEEK
 }
 
-DuyekBarsUsul = {
-  \time 8/8 s2 \nibar "!" s2 \nibar ""
+%%%%%%%%%% Müsemmen: 3+2+3
+
+Musemmen = { \time 8/8 \set Timing.beatStructure = 2,1,2,3 }
+
+MusemmenPattern = \drummode {
+  kdl4.^\DUUUM
+  kdh4_\TEEK
+  kdh4._\TEEEK
 }
 
-DuyekPatternOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TEK \stemUp kdl4^\DUM \stemDown kdh4_\TEK
-  }
+MusemmenVelvele = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdh8_\TEK kdh_\KA
+  kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
 }
 
-DuyekPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh16_\TE kdh_\KE kdh8_\TEK kdh8_\KA
-    \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM \stemDown kdh_\HEK \stemDown kdh16_\TE kdh_\KE
-  }
-}
+%%%%%%%%%% Aksak: 4+5
 
-%%%%%%%%%%% Musemmen %%%%%%%%%%%%%
-Musemmen = { \time 8/8 \MusemmenBeams }
-
-MusemmenBarsUsul = {
-
-  \time 8/8 s4. \nibar "!" s4 s4. \nibar ""
-}
-
-MusemmenPatternOne = {
-  \drummode {
-    \stemUp kdl4.^\DUM \stemDown kdh4_\TEK \stemDown kdh4._\TEK
-  }
-}
-
-MusemmenPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \repeat unfold 3 {\stemDown kdh8_\TEK kdh8_\KA}
-    \stemDown kdh16_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% AgirAksak %%%%%%%%%%%%%
-AgirAksak = {\time 9/4 \LongbarBeams }
-
-AgirAksakBars = { s4*9 \bar "|" }
-
-AgirAksakBarsUsul = {
-  \time 9/4 s1 \nibar "!" s2 s2 s4 \nibar ""
-}
-
-AgirAksakPatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl4^\TE \stemDown kdh_\KA 
-    \stemUp kdl2^\DUM \stemDown kdh2_\TEK
-    \stemDown kdh4_\TEK
-  }
-}
-
-AgirAksakPatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh2_\TEK
-    \stemDown kdh8_\TE kdh8_\KE
-  }
-}
-
-%%%%%%%%%%% Aksak %%%%%%%%%%%%%
-Aksak = {\time 9/8 \AksakBeams }
-
+Aksak = { \time 9/8 \set Timing.beatStructure = 2,2,2,2,1 }
+AksakSixteen = { \time 9/16 \set Timing.beatStructure = 2,2,2,3 }
+% For short usuls: no line break at the dotted barline.
 AksakBars = { s2 \bar "!" \noBreak s8*5 }
 
-AksakBarsUsul = {
-  \time 9/8 s2 \nibar "!" s4 s4. \nibar ""
+AksakPattern = \drummode {
+  kdl4^\DUUM
+  kdl8^\TE kdh_\KE
+  kdl4^\DUUM
+  kdh4_\TEEK kdh8_\TEK
 }
 
-AksakPatternOne = {
+AksakVelvele = \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh4_\TEK kdh16_\TE kdh_\KE
+}
+
+%%%%%%%%%% Ağır Aksak: 4+5
+
+AgirAksak = { \time 9/4 \quarterBeams }
+AgirAksakBars = \usulBars 4 4,5
+
+AgirAksakPattern = \drummode {
+  kdl2^\DUUM
+  kdl4^\TE kdh_\KE
+  kdl2^\DUUM
+  kdh2_\TEEK kdh4_\TEK
+}
+
+AgirAksakVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh2_\TEK kdh8_\TE kdh_\KE
+}
+
+AgirAksakPatternTwo = \drummode {
+  kdl2^\DUUM kdh_\TEEK
+  kdl2^\DUUM
+  kdh2_\TEEK kdh4_\TEK
+}
+
+%%%%%%%%%% Çifte Sofyan: 4+5
+
+CifteSofyanPattern = \drummode {
+  kdl4^\DUUM
+  kdh4_\TEEK
+  kdl4^\DUUM
+  kdh4._\TEEEK
+}
+
+CifteSofyanVelvele = \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
+}
+
+%%%%%%%%%% Evfer: 4+5
+
+Evfer = { \time 9/8 \set Timing.beatStructure = 2,2,2,1,2 }
+
+EvferPattern = \drummode {
+  kdl4^\DUUM
+  kdl8^\TE kdh_\KE
+  kdl4^\DUUM
+  kdh8_\TEK kdh4_\TEEK
+}
+
+EvferVelvele = \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh8_\TEK kdh4_\TEEK
+}
+
+%%%%%%%%%% Raks Aksağı: 5+4
+
+RaksAksagi = { \time 9/8 \set Timing.beatStructure = 2,3,2,2 }
+
+RaksAksagiPattern = \drummode {
+  kdl4^\DUUM
+  kdh4._\TEEEK
+  kdl4^\DUUM
+  kdh4_\TEEK
+}
+
+RaksAksagiVelvele = \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
+}
+
+%%%%%%%%%% Tamzara
+
+Tamzara = { \time 9/8 \set Timing.beatStructure = 2,2,2,1,2 \beamGroups 1/16 4,4,4,4,2 }
+
+%%%%%%%%%% Karşılama
+
+Karsilama = { \time 9/8 \set Timing.beatStructure = 2,2,2,1,2 }
+
+%%%%%%%%%% Oynak
+
+Oynak = { \time 9/8 \set Timing.beatStructure = 2,1,2,2,2 }
+
+%%%%%%%%%% Zeybek
+
+Zeybek = { \time 9/8 \set Timing.beatStructure = 2,2,2,2,1 }
+AgirZeybek = { \time 9/4 \quarterBeams }
+
+%%%%%%%%%% Aksak Semâi: 5+5
+
+AksakSemai = { \time 10/8 \set Timing.beatStructure = 2,1,2,2,2,1 }
+
+AksakSemaiPattern = \drummode {
+  kdl4^\DUUM kdl8^\TE
+  kdh4_\KAA
+  kdl4^\DUUM
+  kdh4_\TEEK kdh8_\TEK
+}
+
+AksakSemaiVelvele = \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE kdh8_\TEK
+  kdh8_\KA kdh16_\TE kdh_\KE
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  <kdl kdh>4_\HEEK kdh16_\TE kdh_\KE
+}
+
+%%%%%%%%%% Curcuna: 5+5
+
+Curcuna = { \time 10/8 \set Timing.beatStructure = 2,1,2,2,2,1 }
+CurcunaSixteen = { \time 10/16 \set Timing.beatStructure = 3,2,2,3 }
+
+CurcunaPattern = \drummode {
+  kdl4^\DUUM kdl8^\TE
+  kdh4_\KAA
+  kdl4^\DUUM
+  kdh4_\TEEK kdh8_\TEK
+}
+
+%%%%%%%%%% Ağır Aksak Semâî: 5+5
+
+AgirAksakSemai = { \time 10/4 \quarterBeams }
+AgirAksakSemaiBars = \usulBars 4 5,5
+
+AgirAksakSemaiPattern = \drummode {
+  kdl2^\DUUM kdl4^\TE
+  kdh2_\KAA
+  kdl2^\DUUM
+  kdh2_\TEEK kdh4_\TEK
+}
+
+%%%%%%%%%% Çeng-i Harbi: 2+2+3+3
+
+CengiHarbi = { \time 10/8 \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1 }
+CengiHarbiBars = \usulBars 8 2,2,3,3
+
+CengiHarbiPattern = \drummode {
+  kdl8^\DUM kdh_\TEK
+  kdl8^\DUM kdh_\TEK
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+}
+
+%%%%%%%%%% Nim Fahte: 6+4
+
+NimFahte = { \time 10/8 \set Timing.beatStructure = 2,2,2,2,2 }
+NimFahteBars = \usulBars 8 6,4
+
+%%%%%%%%%% Lenk Fahte: 6+4
+
+LenkFahte = { \time 10/4 \quarterBeams }
+LenkFahteBars = \usulBars 4 6,4
+LenkFahteEight = { \time 10/8 \set Timing.beatStructure = 2,2,2,2,2 }
+LenkFahteEightBars = \usulBars 8 6,4
+
+LenkFahtePattern = \drummode {
+  kdl2^\DUUM kdh2._\TEEEK kdl4^\DUM
+  kdh2_\TEEK kdl4^\TE kdh_\KE
+}
+
+%%%%%%%%%% Tek Vuruş: 5+6
+
+TekVurus = { \time 11/8 \set Timing.beatStructure = 2,2,1,2,2,2 }
+TekVurusBars = \usulBars 8 5,6
+
+TekVurusPattern = \drummode {
+  kdl4^\DUUM kdh_\TEEK kdh8_\TEK
+  kdl4^\DUUM kdh_\TEEK kdh_\TEEK
+}
+
+%%%%%%%%%% Firenkçîn: 3+3+2+2+2
+
+Firenkcin = { \time 12/8 \set Timing.beatStructure = 1,2,1,2,1,1,1,1,1,1 }
+FirenkcinBars = \usulBars 8 3,3,2,2,2
+FirenkcinFour = { \time 12/4 \quarterBeams }
+FirenkcinFourBars = \usulBars 4 3,3,2,2,2
+
+FirenkcinPattern = \drummode {
+  kdl8^\DUM kdl4^\DUUM
+  kdl8^\DUM kdl4^\DUUM
+  kdl8^\TE kdh_\KE
+  kdl8^\TE kdh_\KE
+  kdl8^\TE kdh_\KE
+}
+
+FirenkcinFourPattern = \drummode {
+  kdl4^\DUM kdl2^\DUUM
+  kdl4^\DUM kdl2^\DUUM
+  kdl4^\TE kdh_\KE
+  kdl4^\TE kdh_\KE
+  kdl4^\TE kdh_\KE
+}
+
+%%%%%%%%%% İkiz Aksak: 7+5
+
+IkizAksak = { \time 12/8 \set Timing.beatStructure = 1,1,1,2,2,2,2,1 }
+IkizAksakBars = \usulBars 8 7,5
+
+IkizAksakPattern = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK kdl4^\DUUM kdh_\TEEK
+  kdl4^\DUUM kdh_\TEEK kdh8_\TEK
+}
+
+%%%%%%%%%% Nim Çenber: 4+6+2
+
+NimCenber = { \time 12/8 \set Timing.beatStructure = 2,1,1,2,2,2,1,1 }
+NimCenberBars = \usulBars 8 4,6,2
+NimCenberFour = { \time 12/4 \quarterBeams }
+NimCenberFourBars = \usulBars 4 4,6,2
+
+NimCenberPattern = \drummode {
+  kdl4^\DUUM kdl8^\TE kdh_\KE
+  kdl4^\DUUM kdl^\TAA <kdl kdh>_\HEEK
+  kdl8^\TE kdh_\KE
+}
+
+NimCenberFourPattern = \drummode {
+  kdl2^\DUUM kdl4^\TE kdh_\KE
+  kdl2^\DUUM kdl^\TAA <kdl kdh>_\HEEK
+  kdl4^\TE kdh_\KE
+}
+
+%%%%%%%%%% Bileşik Sofyân: 6+6
+
+BilesikSofyan = { \time 12/8 \set Timing.beatStructure = 3,3,3,3 }
+BilesikSofyanBars = \usulBars 8 6,6
+
+%%%%%%%%%% Çenber Ağır: 4+4+4
+
+CenberAgir = { \time 12/4 \quarterBeams }
+CenberAgirBars = \usulBars 4 4,4,4
+
+%%%%%%%%%% Nim Evsat: 5+4+4
+
+NimEvsat = { \time 13/8 \set Timing.beatStructure = 1,1,1,2,4,4 }
+NimEvsatBars = \usulBars 8 5,4,4
+
+NimEvsatPattern = \drummode {
+  kdl8^\TE kdh_\KE kdl^\TE kdh4_\KAA
+  kdl2^\DUUUUM
+  kdl2^\DUUUUM
+}
+
+%%%%%%%%%% Şarkı Devr-i Revânı: 3+4+4+2
+
+SarkiDevriRevani = { \time 13/8 \set Timing.beatStructure = 1,1,1,2,2,2,2,1,1 }
+SarkiDevriRevaniBars = \usulBars 8 3,4,4,2
+SarkiDevriRevaniFour = { \time 13/4 \quarterBeams }
+SarkiDevriRevaniFourBars = \usulBars 4 3,4,4,2
+
+SarkiDevriRevaniPattern = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl4^\DUUM kdh_\TEEK
+  kdl4^\DUUM kdh_\TEEK
+  kdl8^\TE kdh_\KE
+}
+
+SarkiDevriRevaniFourPattern = \drummode {
+  kdl4^\DUM kdh_\TEK kdh_\TEK
+  kdl2^\DUUM kdh_\TEEK
+  kdl2^\DUUM kdh_\TEEK
+  kdl4^\TE kdh_\KE
+}
+
+%%%%%%%%%% Bektaşî Devr-i Revânı: 4+5+4
+
+BektasiDevriRevani = { \time 13/8 \set Timing.beatStructure = 2,1,1,2,2,1,2,1,1 }
+BektasiDevriRevaniBars = \usulBars 8 4,5,4
+
+BektasiDevriRevaniPattern = \drummode {
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+  kdl4^\DUUM kdh_\TEEK kdh8_\TEK
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+}
+
+%%%%%%%%%% Âyîn Devr-i Revânı: 3+4+3+4
+
+AyinDevriRevani = { \time 14/8 \set Timing.beatStructure = 2,1,2,2,2,1,2,2 }
+AyinDevriRevaniSixteen = { \time 14/16 \set Timing.beatStructure = 3,4,3,4 }
+AyinDevriRevaniBars = \usulBars 8 3,4,3,4
+
+AyinDevriRevaniPattern = \drummode {
+  kdl4.^\DUUUM
+  kdl4^\DUUM kdh_\TEEK
+  kdl4.^\DUUUM
+  kdh4_\TEEK kdh_\TEEK
+}
+
+AyinDevriRevaniVelvele = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdh_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DU kdh_\ME
+  kdh8_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+%%%%%%%%%% Devr-i Revân: 7+7
+
+DevriRevan = { \time 14/8 \set Timing.beatStructure = 2,1,2,2,1,2,2,2 }
+DevriRevanBars = \usulBars 8 7,7
+
+DevriRevanKantemir = \drummode {
+  kdl8. kdl8 kdh
+  kdl8. kdh8 kdh
+}
+
+%%%%%%%%%% Raksân: 3+5+4+3
+
+Raksan = { \time 15/8 \set Timing.beatStructure = 1,1,1,2,1,2,2,2,1,2 }
+RaksanBars = \usulBars 8 3,5,4,3
+
+RaksanPattern = \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl4^\DUUM kdh8_\TE kdh4_\KAA
+  kdl4^\DUUM kdh_\TEEK
+  kdl8^\TE kdh4_\KAA
+}
+
+%%%%%%%%%% Nim Berefşân: 3+5+4+4
+
+NimBerefsan = { \time 16/8 \set Timing.beatStructure = 2,1,2,1,2,2,2,2,2 }
+NimBerefsanBars = \usulBars 8 3,5,4,4
+NimBerefsanFour = { \time 16/4 \quarterBeams }
+NimBerefsanFourBars = \usulBars 4 3,5,4,4
+
+%%%%%%%%%% Çifte Düyek: 4+4+4+4
+
+CifteDuyek = { \time 16/4 \quarterBeams }
+CifteDuyekBars = \usulBars 4 4,4,4,4
+
+CifteDuyekPattern = \drummode {
+  kdl2^\DUM kdh1_\TEK kdh2_\TEK
+  kdl2^\DUM kdl^\DUM
+  kdh2_\TEK kdl4^\TE kdh_\KE
+}
+
+CifteDuyekVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+}
+
+CifteDuyekPatternTimucin = \drummode {
+  kdl2^\DUM kdh1_\TEK kdh2_\TEK
+  kdl4^\DUM kdl^\DUM kdh1_\TEK kdl4^\TE kdh_\KE
+}
+
+CifteDuyekVelveleTimucin = \drummode {
+  kdl4 kdl kdh8 kdh kdh kdh kdh4 kdh kdh kdh
+  kdl8 kdh kdl kdh kdh kdh kdh kdh kdh4 kdh kdh kdh
+}
+
+%%%%%%%%%% Fer: 4+4+4+4
+
+Fer = { \time 16/4 \quarterBeams }
+FerBars = \usulBars 4 4,4,4,4
+
+FerPattern = \drummode {
+  kdl2 kdl4 kdh
+  kdl2 kdh
+  kdl4 kdh kdl8 kdh kdl4
+  kdh2 kdl8 kdh kdl kdh
+}
+
+%%%%%%%%%% Fahte: 4+6+6+4
+
+Fahte = { \time 20/4 \quarterBeams }
+FahteBars = \usulBars 4 4,6,6,4
+AgirFahte = { \time 20/2 \quarterBeams }
+AgirFahteBars = \usulBars 2 4,6,6,4
+
+FahtePattern = \drummode {
+  kdl2^\DUM kdl4^\DUM kdl^\DUM
+  kdh2_\TEK kdh_\TEK kdh_\TEK
+  kdl2^\DUM kdh_\TA <kdl kdh>_\HEK
+  kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+FahteVelvele = \drummode {
+  kdl4^\DUM kdl8^\DU kdh_\ME kdl4^\DUM kdl^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TE kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+FahteVelveleTwo = \drummode {
+  kdl4^\DUM kdl^\DUM kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+FahteKantemir = \drummode {
+  kdl4 kdh kdh8 kdl kdh4 kdh16 kdh kdh kdh
+}
+
+%%%%%%%%%% Çenber: 4+4+6+6+4
+
+Cenber = { \time 24/4 \quarterBeams }
+CenberBars = \usulBars 4 4,4,6,6,4
+AgirCenber = { \time 24/2 \quarterBeams }
+AgirCenberBars = \usulBars 2 4,4,6,6,4
+
+CenberPattern = \drummode {
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl2^\DUM kdl4^\DUM kdl^\DUM
+  kdh2_\TEK kdh_\TEK kdh_\TEK
+  kdl2^\DUM kdh_\TEK <kdl kdh>_\HEK
+  kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+CenberVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl8^\DU kdh_\ME kdl4^\DUM kdl^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+CenberVelveleTwo = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdh8_\TE kdh_\KE kdh_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+CenberVelveleThree = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+CenberKantemir = \drummode {
+  kdl8 kdl16 kdh kdl8 kdl kdh4 kdh8 kdl kdh4 kdh16 kdh kdh kdh
+}
+
+AgirCenberVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl^\DUM kdl^\DUM <kdl kdh>_\HEK kdh8_\TE kdh_\KE
+  kdl4^\DUU kdh_\MEE kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEEK <kdl kdh>_\HEEK <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE
+  kdl4^\DUU kdh_\MEE kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEEK <kdl kdh>_\HEEK <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+}
+
+%%%%%%%%%% Nim Sakîl: 4+6+6+4+4
+
+NimSakil = { \time 24/4 \quarterBeams }
+NimSakilBars = \usulBars 4 4,6,6,4,4
+
+NimSakilPattern = \drummode {
+  kdl2 kdl4 kdh
+  kdl2 kdl4 kdh kdl kdh
+  kdl2 kdl4 kdh kdl8 kdh kdl4
+  kdh1
+  kdl4 kdh kdl kdh
+}
+
+NimSakilKantemir = \drummode {
+  kdl4 kdh8 kdh
+  kdl4 kdh8 kdh kdh kdh
+  kdl4 kdh8 kdh kdl4
+  kdh2
+  kdh8 kdh kdh kdh
+}
+
+%%%%%%%%%% Devr-i Revân: 5+4+4+5+4+4
+
+BesteDevriRevan = { \time 26/4 \quarterBeams }
+BesteDevriRevanBars = \usulBars 4 5,4,4,5,4,4
+
+BesteDevriRevanPattern = \drummode {
+  kdl1 ~ kdl4
+  kdl1
+  kdh1
+  kdl1 ~ kdl4
+  kdl1
+  kdh1
+}
+
+%%%%%%%%%% Evsat: 5+4+4+5+4+4
+
+Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1 }
+EvsatBars = \usulBars 8 5,4,4,5,4,4
+
+EvsatPattern = \drummode {
+  kdl8 kdh kdl kdh4
+  kdl4 kdh
+  kdl4 kdl
+  kdh4 kdl8 kdh4
+  kdl2
+  kdl2
+}
+
+EvsatKantemir = \drummode {
+  kdh16 kdh kdh kdh8
+  kdl8 kdh
+  kdl8 kdl
+  kdh16 kdh kdh kdh8
+  kdl4
+  kdl4
+}
+
+%%%%%%%%%% Devr-i Kebîr: 6+4+4+6+4+4
+
+DevriKebir = { \time 28/4 \quarterBeams }
+DevriKebirBars = \usulBars 4 6,4,4,6,4,4
+DevriKebirFourteen = { \time 14/4 \quarterBeams }
+DevriKebirFourteenBars = \usulBars 4 7,7
+
+DevriKebirPattern = \drummode {
+  kdl2^\DUM kdl^\DUM kdh_\TEK
+  kdl1^\DUM
+  kdh1_\TEK
+  kdh1_\TEK kdl2^\DUM
+  kdh1_\TEK
+  kdl4^\TE kdh_\KA kdl^\TE kdh_\KA
+}
+
+DevriKebirPatternTwo = \drummode {
+  kdl2^\DUM kdl^\DUM kdh_\TEK
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
+  kdh2_\TEK kdh_\TEK
+  kdh2_\TEK kdl^\DUM kdl^\DUM
+  kdh2_\TA <kdl kdh>_\HEK
+  kdl4^\TE kdh_\KA kdl^\TE kdh_\KA
+}
+
+DevriKebirVelvele = \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK
+  kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+DevriKebirVelveleTwo = \drummode {
+  kdl4^\DUM kdh_\TEK kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM
+  <kdl kdh>2_\HEK <kdl kdh>_\HEK
+  <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+DevriKebirVelveleThree = \drummode {
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM
+  <kdl kdh>2_\TEK <kdl kdh>_\TEK
+  <kdl kdh>4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+% One cycle over 14 whole notes, twice as long as in 28/4.
+DevriKebirFourteenOne = { \time 14/1 \quarterBeams }
+DevriKebirFourteenOneBars = \usulBars 1 3,2,2,3,2,2
+
+DevriKebirKantemir = \drummode {
+  kdl8 kdl kdh
+  kdl4
+  kdh4
+  kdh8 kdl kdl
+  kdh4
+  kdh16 kdh kdh kdh
+}
+
+DevriKebirKantemirTwo = \drummode {
+  kdl4 kdl kdh
+  kdl2
+  kdh4 kdl
+  kdl4 kdh2
+  kdh4 kdh
+  kdh4 kdh
+}
+
+DevriKebirKantemirFeldman = \drummode {
+  kdl8 kdl kdh
+  kdl4
+  kdh8 kdl
+  kdl8 kdh4
+  kdh8 kdh
+  kdh8 kdh
+}
+
+DevriKebirVelveleFaisal = \drummode {
+  kdl4 kdh kdl kdl8 kdl kdh4 r
+  kdl4 kdh kdh kdl8 kdl
+  <kdl kdh>4 r <kdl kdh> r
+  <kdl kdh>4 r kdh kdh kdl r
+  kdh4 kdh kdl r
+  kdh4 r kdh kdh
+}
+
+%%%%%%%%%% Muzaaf Devr-i Kebîr: two Devr-i Kebîrs
+
+MuzaafDevriKebir = { \time 28/4 \quarterBeams }
+MuzaafDevriKebirBars = \usulBars 4 4,4,4,4,4,4,4
+
+MuzaafDevriKebirVelvele = {
+  \DevriKebirVelvele
   \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\TE \stemDown kdh8_\KE
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TEK
-  }
-}
-
-AksakPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh16_\TE kdh_\KE kdh8_\TEK kdh_\KA
-    
-    \stemUp kdl16^\DU \stemDown kdh_\ME
-    \stemUp kdl8^\DUM
-    \stemDown kdh4_\TEK kdh16_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% Tamzara %%%%%%%%%%%%%
-Tamzara = {\time 9/8 \TamzaraBeams }
-
-%%%%%%%%%%% Karsilama %%%%%%%%%%%%%
-Karsilama = {\time 9/8 \ZeybekBeams }
-
-KarsilamaPattern = {
-  \stemUp d4^\DUM \stemDown b_\TEK b_\TEK \bar "|"
-  \stemUp d4^\DUM \stemDown b2_\TEK \bar "|"
-}
-
-%%%%%%%%%%% Zeybek %%%%%%%%%%%%%
-Zeybek = {\time 9/8 \ZeybekBeams }
-
-ZeybekPattern = {
-  \stemUp d4^\DUM \stemDown b_\TEK b_\TEK \bar "|"
-  \stemUp d4^\DUM \stemDown b2_\TEK \bar "|"
-}
-
-AgirZeybek = {\time 9/4 \AgirZeybekBeams }
-
-%%%%%%%%%%% Oynak %%%%%%%%%%%%%
-Oynak = {\time 9/8 \OynakBeams }
-
-OynakPattern = {
-  \stemUp d4^\DUM \stemDown b_\TEK b_\TEK \bar "|"
-  \stemUp d4^\DUM \stemDown b2_\TEK \bar "|"
-}
-
-%%%%%%%%%%% Evfer %%%%%%%%%%%%%
-Evfer = {\time 9/8 \EvferBeams }
-
-EvferBarsUsul = {
-  \time 9/8 s2 \nibar "!" s4 s4. \nibar ""
-}
-
-EvferPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\TE \stemDown kdh8_\KE
-    \stemUp kdl4^\DUM \stemDown kdh8_\TEK \stemDown kdh4_\TEK
-  }
-}
-
-EvferPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh16_\TE kdh_\KE kdh8_\TEK kdh_\KA
-    
-    \stemUp kdl16^\DU \stemDown kdh_\ME
-    \stemUp kdl8^\DUM
-    \stemDown kdh8_\TEK kdh4_\TEK
-  }
-}
-
-%%%%%%%%%%% RaksAksagi %%%%%%%%%%%%%
-RaksAksagi = {\time 9/8 \RaksAksagiBeams }
-
-RaksAksagiBarsUsul = {
-  \time 9/8 s4 s4. \nibar "!" s2 \nibar ""
-}
-
-RaksAksagiPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh4._\TEK
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK
-  }
-}
-
-RaksAksagiPatternVelOne = {
-  \drummode {
-    \stemUp kdl8^\DU \stemDown kdh_\ME kdh_\TE kdh_\KE kdh16_\TE kdh_\KE
-    
-    \stemUp kdl8^\DU \stemDown kdh_\ME kdh8_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% Aksak Semai %%%%%%%%%%%%%
-AksakSemai = {\time 10/8 \AksakSemaiBeams }
-
-AksakSemaiBarsUsul = {
-  \time 10/8 s4 s s s s s \nibar "!" s4 s s s s %\nibar "" \nibar "!" 
-}
-
-AksakSemaiPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\TE \stemDown kdh4_\KA
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TEK
-  }
-}
-
-AksakSemaiPatternVel = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE \bar "!"
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown <kdh kdl>2_\HEK kdh8_\TE kdh_\KE
-  }
-}
-
-%%%%%%%%%%% Curcuna %%%%%%%%%%%%%
-Curcuna = { \time 10/8 \CurcunaBeams }
-
-CurcunaBars = {
-  s8*10 \nibar "|"
-}
-
-CurcunaPatternOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\TE \stemDown kdh4_\KA
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TEK
-  }
-}
-
-CurcunaPatternTwo = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl2^\DUM \stemDown kdh_\TEK
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh_\KE \stemUp kdl4^\DUM
-    \stemDown kdh2_\TEK \stemDown kdh_\TEK
-    \stemDown kdh2_\TEK \stemUp kdl2^\DUM kdl2^\DUM
-    \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK
-    \stemUp kdl4^\TEK \stemDown kdh_\KA \stemUp kdl4^\TEK \stemDown kdh_\KA
-  }
-}
-
-CurcunaSixteen = { \time 10/16 \CurcunaSixteenBeams }
-
-CurcunaSixteenPattern = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdl16^"te" kdh8_\KA
-    \stemUp kdl8^\DUM \stemDown kdh8_\TEK \stemDown kdh16_\TEK
-  }
-}
-
-%%%%%%%%%%% LenkFahte %%%%%%%%%%%%%
-LenkFahte = {\time 10/4 \SenginSemaiBeams }
-
-LenkFahteBars = {
-  s4*6 \nibar "!"
-  s1 \nibar "|"
-}
-
-LenkFahteEight = {\time 10/8 }
-
-LenkFahteEightBars = {
-  s8*6 \nibar "!"
-  s2 \nibar "|"
-}
-
-LenkFahteBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "20" "4" "4" )
-
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar ""
-}
-
-LenkFahtePatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM \repeat unfold 2 {kdl4^\DUM}
-    \repeat unfold 3 {\stemDown kdh2_\TEK}
-    \stemUp kdl2^\DUM \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK
-    \repeat unfold 2 {\stemUp kdl4^\TE \stemDown kdh_\KE}
-  }
-}
-
-LenkFahtePatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemUp kdl4^\DUM
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TE \stemDown kdh_\KA
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-LenkFahtePatternVelTwo = {
-  \drummode {
-    \repeat unfold 2 {\stemUp kdl4^\DUM} \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE} \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE} \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-
-  }
-}
-
-%%%%%%%%%%% CenberAgir 12/4%%%%%%%%%%%%%
-CenberAgir = {\time 12/4 \SenginSemaiBeams}
-
-CenberAgirBars = {
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-CenberAgirBarsBREAKS = {
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s2. \nibar "" \break
-  s2. \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "|"
-}
-
-CenberAgirPattern = {
-  \stemUp d4^\DUM \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA \bar "|"
-  \stemUp d4^\DUM \stemUp d8^\DU \stemDown b_\ME \stemUp d4^\DUM \stemUp d4^\DUM \bar "|"
-  \stemDown  b4_\TEK \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA \stemDown b4_\TEK \stemDown b_\KA \bar "|"
-  \stemUp d8^\DU \stemDown b_\ME \stemUp d4^\DUM \stemDown b4_\TEK \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA
-  \stemDown b4_\TEK \stemDown b_\KA \stemDown b4_\TEK \stemDown b_\KA \bar "|"
-}
-
-%%%%%%%%%%% DevriKebirFourteen 14/4 %%%%%%%%%%%%%
-DevriKebirFourteen = {
-  \time 14/4 %\SenginSemaiBeams
-}
-
-DevriKebirFourteenBars = {
-  s4 s4 s4 s1  \nibar "!"
-  s4 s4 s4 s1 \nibar "|"
-}
-
-DevriKebirFourteenBarsNB = {
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "!"
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "|"
-}
-
-DevriKebirFourteenPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \bar "!"
-    \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \bar "!" \break
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% AyinDevriRevani %%%%%%%%%%%%%
-AyinDevriRevani = {\time 14/8 \AyinDevriRevaniBeams }
-
-AyinDevriRevaniBars = {
-  s8*3 \nibar "!"
-  s8*4 \nibar "!"
-  s8*3 \nibar "!"
-  s8*4 \nibar "|"
-}
-
-AyinDevriRevaniPatternOne = {
-  \drummode {
-    \stemUp kdl4.^\DUM
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK
-    \stemUp kdl4.^\DUM
-    \stemDown kdh4_\TEK kdh4_\TEK
-  }
-}
-
-AyinDevriRevaniPatternTwo = {
-  \drummode {
-    \stemUp kdl8^\DUM \stemDown kdh_\TEK \stemDown kdh_\KA
-    \stemUp kdl^\DU \stemDown kdh_\ME \stemDown kdh_\TEK \stemDown kdh_\KA
-    \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DU \stemDown kdh_\ME
-    \stemDown kdh_\TEK \stemDown kdh_\KA \stemDown kdh_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% MuhammesSixteenTwo %%%%%%%%%%%%%
-MuhammesSixteenTwo = {\time 16/2 \SixteenTwoBeams}
-
-MuhammesSixteenTwoBars = {
-  \repeat unfold 3 {s4*8 \nibar "!" } s4*8 \nibar "|"
-}
-
-MuhammesSixteenTwoPattern = {
-  \drummode {
-    \repeat unfold 4 {
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE \bar "!"
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE
-      \bar "!" \break
-    }
-  }
-}
-
-%%%%%%%%%%% MuhammesSixteenFour %%%%%%%%%%%%%
-MuhammesSixteenFour = {\time 16/4 \SofyanBeams}
-
-MuhammesSixteenFourBars = {
-  \repeat unfold 3 {s4*4 \nibar "!" } s1 \nibar "|"
-}
-
-MuhammesSixteenFourPattern = {
-  \drummode {
-    \repeat unfold 4 {
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE \bar "!"
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE
-      \bar "!" \break
-    }
-  }
-}
-
-%%%%%%%%%%% NimBerefsan %%%%%%%%%%%%%
-NimBerefsan = {\time 16/8 \NimBerefsanBeams }
-
-NimBerefsanBars = {
-  s8*3 \nibar "!"
-  s8*5 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "|"
-}
-
-NimBerefsanPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!" \break
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% NimBerefsanFour %%%%%%%%%%%%%
-NimBerefsanFour = {\time 16/4 \SofyanBeams }
-
-NimBerefsanFourBars = {
-  s4*3 \nibar "!"
-  s4*5 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-NimBerefsanFourPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!" \break
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% CifteDuyek %%%%%%%%%%%%%
-CifteDuyek = { \time 16/4 \CifteDuyekBeams }
-
-CifteDuyekBars = {
-  \repeat unfold 3 {s1 \nibar "!" }
-  s1 \nibar "|"
-}
-
-CifteDuyekPattern = {
-  \drummode {
-    \stemUp kdl2^\DUM \stemDown kdh1_\TEK kdh2_\TEK \bar "!"
-    \stemUp kdl2^\DUM kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE
-  }
-}
-
-CifteDuyekPatternVel = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl4^\DU \stemDown kdh_\ME \stemUp kdl4^\DU \stemDown kdh_\ME \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% Fahte %%%%%%%%%%%%%
-Fahte = {\time 20/4 \SenginSemaiBeams }
-
-FahteBars = {
-  s1 \nibar "!"
-  s1 \nibar ""
-  s2 \nibar "!"
-  s1 \nibar ""
-  s2 \nibar "!"
-  s1 \nibar "|"
-}
-
-FahteBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "20" "4" "4" )
-
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar ""
-}
-
-FahtePatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM \repeat unfold 2 {kdl4^\DUM}
-    \repeat unfold 3 {\stemDown kdh2_\TEK}
-    \stemUp kdl2^\DUM \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK
-    \repeat unfold 2 {\stemUp kdl4^\TE \stemDown kdh_\KE}
-  }
-}
-
-FahtePatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemUp kdl4^\DUM
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TE \stemDown kdh_\KA
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-FahtePatternVelTwo = {
-  \drummode {
-    \repeat unfold 2 {\stemUp kdl4^\DUM} \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE} \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE} \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-
-  }
-}
-
-%%%%%%%%%%% AgirFahte %%%%%%%%%%%%%
-AgirFahte = {
-  \time 20/2
-  \set Timing.beatStructure = 1,1,1,1,1,1
-  \set Timing.beamExceptions =
-  #'(                         ;start of alist
-      (end .                   ;entry for end of Beams
-        (                       ;start of alist of end points
-          ((1 . 8) . (2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2))   ;
-          )))                     %close all entries
-}
-
-AgirFahteBars = {
-  s1*2 \nibar "!"
-  s1.*2 \nibar "!"
-  s1.*2 \nibar "!"
-  s1*2 \nibar "|"
-}
-
-AgirFahteBarsBREAKS = {
-  s1 \nibar "!"
-  s2. \nibar ""
-  s2. \nibar "!"
-  s2. \nibar ""
-  s2. \nibar "!"
-  s1 \nibar "|"
-}
-
-AgirFahteBarsLB = {
-  s2 \nibar "" s2 \nibar "!"
-  s2 \nibar "" s2 \nibar "" s2 \nibar "!"
-  s2 \nibar "" s2 \nibar "" s2 \nibar "!"
-  s2 \nibar "" s2 \nibar "|"
-}
-
-AgirFahtePattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemUp kdl4^\DUM \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!" \break
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TE \stemDown kdh_\KA \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \bar "|"
-  }
-}
-
-%%%%%%%%%%% Cenber %%%%%%%%%%%%%
-Cenber = {\time 24/4 \SenginSemaiBeams}
-
-CenberBars = {
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "|"
-}
-
-CenberBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "24" "4" "4" )
-
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar ""
-}
-
-CenberBarsFOURS = {
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar ""
-  s2 \nibar "!"
-  s1 \nibar ""
-  s2 \nibar "!"
-  s1 \nibar "|"
-}
-
-CenberPatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl4^\TE \stemDown kdh_\KE
-    \stemUp kdl2^\DUM kdl4^\DUM kdl4^\DUM
-    \repeat unfold 3 {\stemDown kdh2_\TEK}
-    \stemUp kdl2^\DUM \stemDown kdh_\TA \stemDown <kdh kdl>2_\HEK
-    \repeat unfold 2 {\stemUp kdl4^\TE \stemDown kdh_\KE}
-  }
-}
-
-CenberPatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemUp kdl4^\DUM \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemUp kdl4^\DUM
-    \stemDown  kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-CenberPatternVelTwo = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemUp kdl4^\DUM} \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE}
-    \stemDown kdh4_\TEK \stemDown kdh4_\KA \stemUp kdl4^\DU \stemDown kdh_\ME \stemDown
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE}
-    \repeat unfold 4 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-CenberTwo = {\time 24/2 \SixTwoBeams}
-
-CenberTwoBars = {
-  s2*2 \nibar ""  s2*2 \nibar "!"
-  s2*2 \nibar ""  s2*2 \nibar "!"
-  s2*3 \nibar "" s2*3 \nibar "!"
-  s2*3 \nibar "" s2*3 \nibar "!"
-  s2*2 \nibar ""  s2*2 \nibar "|"
-}
-
-%%%%%%%%%%% NimSakil %%%%%%%%%%%%%
-NimSakil = {\time 24/4 \SenginSemaiBeams}
-
-NimSakilBars = {
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-NimSakilPattern = {
-  \drummode {
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh8_\KE \stemUp kdl4^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl1^\DUM \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl2^\DUM \bar "!"
-    \stemDown kdh2_\TA \stemDown kdh2_\HEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl4^\TE \stemDown kdh4_\KE
-  }
-}
-
-%%%%%%%%%%% BesteDevriRevan %%%%%%%%%%%%%
-BesteDevriRevan = { \time 26/4 \SenginSemaiBeams}
-
-BesteDevriRevanBars = {
-  s4*5 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s4*5 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-BesteDevriRevanPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \bar "!"
-    \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \bar "!" \break
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% Evsat %%%%%%%%%%%%%
-Evsat = {\time 26/8 \EvsatBeams }
-
-EvsatBars = {
-  s8*5 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "!"
-  s8*5 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "|"
-}
-
-EvsatPattern = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemUp kdl4^\DUM \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!" \break
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TE \stemDown kdh_\KA \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-%%%%%%%%%%% DevriKebir %%%%%%%%%%%%%
-DevriKebir = { \time 28/4 \SenginSemaiBeams}
-
-DevriKebirBars = {
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-DevriKebirBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "28" "6" "4" )
-
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar ""
-}
-
-DevriKebirBarsNB = {
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "!"
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "|"
-}
-
-DevriKebirPatternTwo = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl2^\DUM \stemDown kdh_\TEK
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh_\KE \stemUp kdl4^\DUM
-    \repeat unfold 3 {\stemDown kdh2_\TEK}
-    \repeat unfold 2 {\stemUp kdl2^\DUM}
-    \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK
-    \stemUp kdl4^\TE \stemDown kdh_\KA \stemUp kdl4^\TE \stemDown kdh_\KA
-  }
-}
-
-DevriKebirPatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl2^\DUM \stemDown kdh_\TEK
-    \stemUp kdl1^\DUM
-    \stemDown kdh1_\TEK
-    \stemDown kdh1_\TEK \stemUp kdl2^\DUM
-    \stemDown kdh1_\TEK
-    \stemUp kdl4^\TE \stemDown kdh_\KA \stemUp kdl4^\TE \stemDown kdh_\KA
-  }
-}
-
-DevriKebirPatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK
-    \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM %\break
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM
-    \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
-}
-
-DevriKebirPatternVelTwo = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK
-    \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \repeat unfold 2 {\stemDown <kdh kdl>2_\HEK } %\break
-
-    \stemDown <kdh kdl>4_\HEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME }
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE}
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME }
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-DevriKebirPatternVelThree = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \stemDown kdh_\TEK
-    \stemDown kdh8_\TE \stemDown kdh_\KE \stemUp kdl4^\DUM \repeat unfold 2 {\stemDown <kdh kdl>2_\TEK } %\break
-
-    \stemDown <kdh kdl>4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME }
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE}
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME }
-    \repeat unfold 2 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-%%%%%%%%%%% MuzaafDevriKebir %%%%%%%%%%%%%
-MuzaafDevriKebir = { \time 28/4 \SofyanBeams }
-
-MuzaafDevriKebirBars = {
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-MuzaafDevriKebirBarsNB = {
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "!"
-  s2. \nibar "" s2. \nibar "!"
-  s2 \nibar "" s2 \nibar "!" s2 \nibar "" s2 \nibar "|"
-}
-
-MuzaafDevriKebirBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "56" "6" "4" )
-
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar "|"
-
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 6/4 s1. \nibar "!"
-  \time 4/4 s1 \nibar "!"
-  \time 4/4 s1 \nibar ""
-}
-
-MuzaafDevriKebirPatternOne = {
-  \drummode {
-    \DevriKebirPatternVelOne
-    \stemDown <kdl kdh>4_\HEK kdh8_\TE kdh8_\KE kdh4_\TEK kdh4_\KA kdh8_\TE kdh8_\KE kdh4_\TEK
-    kdh4_\KA kdh8_\TE kdh8_\KE \stemUp kdl4^\DU \stemDown kdh_\ME
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemUp kdl4^\DU \stemDown kdh_\ME \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    \repeat unfold 4 {\stemDown kdh4_\TEK \stemDown kdh_\KA }
-  }
-}
-
-%%%%%%%%%%% Remel %%%%%%%%%%%%%
-Remel = {\time 28/2 \SixTwoBeams}
-
-RemelBars = {
-  s4*8 \nibar "!"
-  s4*12 \nibar "!"
-  s4*8 \nibar "!"
-  s4*12 \nibar "!"
-  s4*8 \nibar "!"
-  s4*8 \nibar "|"
-}
-
-RemelPattern = {
-  \drummode {
-    \repeat unfold 4 {
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE \bar "!"
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE
-      \bar "!" \break
-    }
-  }
-}
-
-%%%%%%%%%%% RemelFour %%%%%%%%%%%%%
-RemelFour = {\time 28/4 \SenginSemaiBeams}
-
-RemelFourBars = {
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
-}
-
-RemelFourPattern = {
-  \drummode {
-    \repeat unfold 4 {
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE \bar "!"
-
-      \stemUp kdl8^\DUM \stemDown kdh16_\TE \stemDown kdh_\KE \stemDown kdh8_\TE
-      \stemDown kdh_\KA \stemUp kdl16^\DU \stemDown kdh_\ME \stemUp kdl8^\DUM
-      \stemDown kdh_\TEK \stemDown kdh16_\TE \stemDown kdh_\KE
-      \bar "!" \break
-    }
-  }
-}
-
-%%%%%%%%%%% Hafif %%%%%%%%%%%%%
-Hafif = {\time 32/4 \SofyanBeams }
-
-HafifBars = {
-  \repeat unfold 7 {s1 \nibar "!" }
-  s1 \nibar "|"
-}
-
-HafifBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "32" "4" "4" )
-  \repeat unfold 7 {\time 4/4 s1 \nibar "!" } \time 4/4 s1 \nibar ""
-}
-
-HafifPatternOne = {
-  \drummode {
-    \repeat unfold 2 {\stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh2_\TEK}
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh4_\KE
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh2_\TEK
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh4_\KE
-    \repeat unfold 3 {\stemUp kdl4^\DUM \stemDown kdh4_\TEK}
-    \repeat unfold 2 {\stemUp kdl4^\DUM}
-    \stemDown kdh2_\TEK
-    \stemUp kdl4^\TE \stemDown kdh4_\KE
-  }
-}
-
-HafifPatternTwo = {
-  \drummode {
-    \repeat unfold 2 {\stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh2_\TEK}
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh4_\KE
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh2_\TEK
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh4_\KE
-    \repeat unfold 2 {\stemUp kdl4^\DUM} \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh8_\KE
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh8_\KE \stemUp kdl4^\DUM
-    \stemDown kdh4_\TA \stemDown <kdh kdl>4_\HEK
-    
-    \repeat unfold 2 {\stemUp kdl8^\TE \stemDown kdh8_\KE}
-  }
-}
-
-HafifPatternVelOne = {
-  \drummode {
-    \repeat unfold 2 {\stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA}
-    \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME} \stemDown kdh4_\TEK \stemDown kdh_\KA
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA
-
-    \stemUp kdl4^\DU \stemDown kdh_\ME \repeat unfold 2 {\stemUp kdl8^\DU \stemDown kdh_\ME}
-    
-    
-    \repeat unfold 2 {\stemDown kdh8_\TE \stemDown kdh_\KE} 
-    \stemDown <kdh kdl>4_\HEK \stemDown kdh8_\TE \stemDown kdh_\KE
-    \repeat unfold 4 {\stemDown kdh4_\TEK \stemDown kdh_\KA}
-  }
-}
-
-%%%%%%%%%%% HafifEight %%%%%%%%%%%%%
-HafifEight = {
-  \time 32/8
-    \set Timing.beatStructure = 2,2,2,2,2,2,2,2
-        
-}
-
-HafifEightBars = {
-  s8*16 \nibar "!"
-  s8*16 \nibar "|"
-}
-
-%%%%%%%%%%% Muhammes %%%%%%%%%%%%%
-Muhammes = {\time 32/4 \SofyanBeams}
-
-MuhammesBars = {
-  \repeat unfold 7 {s1 \nibar "!" } s1 \nibar "|"
-}
-
-MuhammesBarsUsul = {
-  \once \override Staff.TimeSignature.stencil = #ly:text-interface::print
-  \once \override Staff.TimeSignature.text =
-  #(compound-time-parentheses "32" "4" "4" )
-  \repeat unfold 7 {\time 4/4 s1 \nibar "!" } \time 4/4 s1 \nibar ""
-}
-
-MuhammesPatternOne = {
-  \drummode {
-    \stemUp kdl2^\DUM kdl4^\TE \stemDown kdh_\KE
-    \stemUp kdl2^\DUM \stemDown kdh_\TEK
-    \repeat unfold 2 {\stemUp kdl2^\DUM}
-    \stemDown kdh_\TEK \stemUp kdl4^\TE \stemDown kdh_\KE
-    \stemUp kdl2^\DUM \stemDown kdh_\TEK
-    \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl2^\DUM
-
-    \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK
-
-    \repeat unfold 2 {\stemUp kdl4^\TE \stemDown kdh_\KE}
-  }
-}
-
-MuhammesPatternVelOne = {
-  \drummode {
-    \stemUp kdl4^\DUM kdl4^\DUM \stemDown kdh4_\TEK kdh8_\TE kdh8_\KE
-    kdh4_\TEK kdh4_\KA kdh4_\TEK kdh4_\KA
-    \stemUp kdl4^\DU \stemDown kdh_\ME \stemUp kdl8^\DU \stemDown kdh8_\ME \stemUp kdl8^\DU \stemDown kdh8_\ME
+    <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdh4_\TEK
+    kdh4_\KA kdh8_\TE kdh_\KE kdl4^\DU kdh_\ME
+    kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+    kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
     kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
-    \repeat unfold 2 {\stemDown <kdh kdl>2_\HEK}
-    \stemDown <kdh kdl>4_\HEK kdh8_\TEK kdh_\KE kdh4_\TEK kdh_\KA
-    \stemUp kdl8^\DU \stemDown kdh8_\ME \stemUp kdl8^\DU \stemDown kdh8_\ME
-    \repeat unfold 2 {kdh8_\TE kdh8_\KE}
     kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
   }
 }
 
-%%%%%%%%%%% Berefsan %%%%%%%%%%%%%
-Berefsan = {\time 32/4 \SenginSemaiBeams }
-
-BerefsanBars = {
-  s1. \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!" \break
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
+MuzaafDevriKebirVelveleTwo = \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK
+  kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdh4_\TEK
+  kdh4_\KA kdh8_\TE kdh_\KE kdl4^\DU kdh_\ME
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
 
-BerefsanEightBars = {
-  s8*6 \nibar "!"
-  s8*6 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "!"
-  s2 \nibar "|"
+%%%%%%%%%% Remel: 4+6+4+6+4+4
+
+Remel = { \time 28/2 \quarterBeams }
+RemelBars = \usulBars 2 4,6,4,6,4,4
+RemelFour = { \time 28/4 \quarterBeams }
+RemelFourBars = \usulBars 4 4,6,4,6,4,4
+
+RemelPattern = \drummode {
+  kdl2 kdl4 kdh
+  kdl2 kdl4 kdh kdl kdh
+  kdl2 kdl4 kdh
+  kdl2 kdl kdh
+  kdl4 kdh kdl kdl
+  kdh2 kdl4 kdh
 }
 
-BerefsanPattern = {
-  \drummode {
-    \stemUp kdl1^\DUM \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl1^\DUM \bar "!"
-    \stemUp kdl2^\DUM \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl2^\DUM kdl2^\TEK \bar "!"
-    \stemDown kdh2_\TA \stemDown <kdh kdl>2_\HEK \bar "!"
-    \stemUp kdl4^\TEK \stemDown kdh4_\KA \stemUp kdl4^\TEK \stemDown kdh4_\KA
-  }
+RemelPatternTwo = \drummode {
+  kdl2 kdl4 kdh
+  kdl2 kdl4 kdh kdl kdh
+  kdl2 kdl4 kdh
+  kdl8 kdh kdl4 kdh2 kdh
+  kdl4 kdh kdl kdl
+  kdh2 kdl8 kdh kdl kdh
 }
 
-BerefsanPatternVel = {
-  \drummode {
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!" \break
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh8_\TE \stemDown kdh_\KE \stemDown kdh4_\TEK \stemDown kdh_\KA \bar "!"
-    \stemUp kdl8^\DU \stemDown kdh_\ME \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemDown kdh8_\TE \stemDown kdh_\KE \bar "!"
-    \stemDown kdh4_\TEK \stemDown kdh_\KA \stemDown kdh4_\TEK \stemDown kdh_\KA
-  }
+RemelKantemir = \drummode {
+  kdl4 kdh8 kdh
+  kdl4 kdh8 kdh kdh kdh
+  kdl4 kdh8 kdh
+  kdl4 kdh kdh
+  kdl8 kdh kdl kdl
+  kdh4 kdh16 kdh kdh kdh
 }
 
-%%%%%%%%%%% Sakil %%%%%%%%%%%%%
-Sakil = {\time 48/4 \SenginSemaiBeams}
+%%%%%%%%%% Hafîf: 4, eight times
 
-SakilBars = {
-  % 4 6 4 6 6 6 4 4 4 4
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1. \nibar "!"
-  s1. \nibar "!"
-  s1. \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "!"
-  s1 \nibar "|"
+Hafif = { \time 32/4 \quarterBeams }
+HafifBars = \usulBars 4 4,4,4,4,4,4,4,4
+HafifTwo = { \time 16/2 \quarterBeams }
+HafifTwoBars = \usulBars 2 2,2,2,2,2,2,2,2
+HafifEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2 }
+HafifEightBars = \usulBars 8 16,16
+
+HafifPattern = \drummode {
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdl^\DUM kdh_\TEK
+  kdl4^\DUM kdh_\TEK kdl^\DUM kdl^\DUM
+  kdh2_\TEK kdl4^\TE kdh_\KE
 }
 
-SakilPattern = {
-  \drummode {
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh8_\KE \stemUp kdl4^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl1^\DUM \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl2^\DUM \bar "!"
-    \stemDown kdh2_\TA \stemDown kdh2_\HEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl4^\TE \stemDown kdh4_\KE
-  }
+HafifPatternTwo = \drummode {
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdl8^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
+  kdh4_\TA <kdl kdh>_\HEK kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
 }
 
-%%%%%%%%%%% AgirSakil %%%%%%%%%%%%%
-AgirSakil = {\time 48/2 \LongbarBeams}
-
-AgirSakilBars = {
-  s4*8 \nibar "!"
-  s4*12 \nibar "!"
-  s4*8 \nibar "!"
-  s4*12 \nibar "!"
-  s4*12 \nibar "!"
-  s4*12 \nibar "!"
-  s4*8 \nibar "!"
-  s4*8 \nibar "!"
-  s4*8 \nibar "!"
-  s4*8 \nibar "||"
+HafifVelvele = \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE <kdl kdh>4_\HEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
 
-AgirSakilPattern = {
-  \drummode {
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh4_\TEK \stemUp kdl8^\TE \stemDown kdh8_\KE \stemUp kdl4^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl1^\DUM \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemDown kdh1_\TEK \stemDown kdh1_\TEK \bar "!"
-    \stemUp kdl1^\DUM \stemUp kdl2^\TE \stemDown kdh2_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl2^\DUM \bar "!"
-    \stemDown kdh2_\TA \stemDown kdh2_\HEK \stemUp kdl4^\TE \stemDown kdh4_\KE \stemUp kdl4^\TE \stemDown kdh4_\KE
-  }
+HafifVelveleTwo = \drummode {
+  kdl4 kdh8 kdh kdh4 kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdl4 kdl kdh kdh8 kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdl4 kdl kdh kdh8 kdh
+  kdl8 kdh kdl kdh kdh kdh kdh kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdh4 kdh kdh kdh
 }
 
-%%%%%%%%%%% AgirCenber 48/4 %%%%%%%%%%%%%
-%AgirCenber = {\time 48/4 \SenginSemaiBeams}
-AgirCenber = {\time 24/2 \LongbarBeams}
-
-AgirCenberBars = {
-  s1 \nibar "" s1 \nibar "!"
-  s1 \nibar "" s1 \nibar "!"
-  s1. \nibar "" s1. \nibar "!"
-  s1. \nibar "" s1. \nibar "!"
-  s1 \nibar "" s1 \nibar "!"
+HafifKantemir = \drummode {
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+  kdl8^\DUM kdl^\DUM kdh_\TEK kdh16_\TE kdh_\KE
+  kdl8^\DUM kdh_\TEK kdh16_\TE kdh_\KE kdl8^\DUM
+  kdh4_\TEEK kdh16_\TE kdh_\KE kdh_\TE kdh_\KE
 }
 
-AgirCenberPattern = {
-  \stemUp d4^\DUM \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA \bar "|"
-  \stemUp d4^\DUM \stemUp d8^\DU \stemDown b_\ME \stemUp d4^\DUM \stemUp d4^\DUM \bar "|"
-  \stemDown  b4_\TEK \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA \stemDown b4_\TEK \stemDown b_\KA \bar "|"
-  \stemUp d8^\DU \stemDown b_\ME \stemUp d4^\DUM \stemDown b4_\TEK \stemDown b8_\TE \stemDown b_\KE \stemDown b4_\TEK \stemDown b_\KA
-  \stemDown b4_\TEK \stemDown b_\KA \stemDown b4_\TEK \stemDown b_\KA \bar "|"
+HafifPatternThree = \drummode {
+  kdl4 kdh kdh2
+  kdl4 kdh kdh2
+  kdl2 kdl4 kdh
+  kdl4 kdh kdh2
+  kdl2 kdl4 kdh
+  kdl4 kdl kdh kdl8 kdh
+  kdl4 kdh kdl8 kdh kdl4
+  kdh2 kdl8 kdh kdl kdh
 }
 
-%%%%%%%%%%% Havi %%%%%%%%%%%%%
-Havi = {\time 64/4 \SenginSemaiBeams }
+%%%%%%%%%% Muhammes: 4, eight times
 
-HaviBars = {
-  \repeat unfold 2 {s1 \nibar "!" }
-  \repeat unfold 2 {s1. \nibar "!"}
-  \repeat unfold 3 { s1 \nibar "!" s1 \nibar "!" s1 \nibar "!" }
-  s1 \nibar "!" s1 \nibar "||"
+Muhammes = { \time 32/4 \quarterBeams }
+MuhammesBars = \usulBars 4 4,4,4,4,4,4,4,4
+MuhammesSixteenFour = { \time 16/4 \quarterBeams }
+MuhammesSixteenFourBars = \usulBars 4 4,4,4,4
+MuhammesSixteenTwo = { \time 16/2 \quarterBeams }
+MuhammesSixteenTwoBars = \usulBars 2 4,4,4,4
+
+MuhammesPattern = \drummode {
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl2^\DUM kdh_\TEK
+  kdl2^\DUM kdl^\DUM
+  kdh2_\TEK kdl4^\TE kdh_\KE
+  kdl2^\DUM kdh_\TEK
+  kdl4^\TE kdh_\KE kdl2^\DUM
+  kdh2_\TA <kdl kdh>_\HEK
+  kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
 }
 
-HaviPattern = {
-  \drummode {
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE  \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl2^\DUM \stemDown kdh_\TEK \bar "!"
-    \stemUp kdl^\DUM \stemUp kdl^\DUM \bar "!"
-    \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl^\TE \stemDown kdh_\KE \bar "!"
-
-    \stemUp kdl2^\DUM \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl^\DUM \stemUp kdl^\DUM \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl4^\TE \stemDown kdh_\KE \stemUp kdl2^\DUM \bar "!"
-    \stemDown kdh_\TEK \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
-    \stemUp kdl^\DUM \stemDown kdh_\TEK \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemDown kdh2_\TEK \bar "!"
-    \stemUp kdl4^\DUM \stemDown kdh_\TEK \stemUp kdl^\DUM \stemUp kdl^\DUM \bar "!"
-    \stemDown kdh2_\TEK \stemUp kdl4^\TE \stemDown kdh_\KE \bar "!"
-  }
+MuhammesVelvele = \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl4^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEK <kdl kdh>_\HEK
+  <kdl kdh>4_\HEK kdh8_\TEK kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
 
-%%%%%%%%%%% DarbiFetih %%%%%%%%%%%%%
-DarbiFetih = {\time 88/4 \SenginSemaiBeams }
-
-DarbiFetihBars = {
-s1 \nibar "!"
-s1. \nibar "!"
-\repeat unfold 4 {s1 \nibar "!" }
-\repeat unfold 2 {s1. \nibar "!"}
-\repeat unfold 2 {s1 \nibar "!" }
-s1. \nibar "!"
-\repeat unfold 8 {s1 \nibar "!" }
-s1 \nibar "||"
+MuhammesVelveleTwo = \drummode {
+  kdl4 kdh8 kdh kdh4 kdh
+  kdl4 kdl8 kdl kdh4 kdh8 kdh
+  kdl4 kdh8 kdh kdl4 kdl8 kdl
+  kdh4 kdh8 kdh kdh4 kdh
+  kdl4 kdh8 kdh kdh4 kdh
+  kdh4 kdh kdl kdl8 kdl
+  kdh4 kdh8 kdh kdh4 kdh
+  kdh4 kdh kdh kdh
 }
 
-%%%%%%%%%%% Darbeyn %%%%%%%%%%%%%
-Darbeyn = { \SixTwoBeams }
+MuhammesKantemir = \drummode {
+  kdl8 kdh16 kdh
+  kdl8 kdh
+  kdl8 kdl
+  kdh8 kdh16 kdh
+  kdl8 kdh
+  kdh16 kdh kdl8
+  kdh4
+  kdh16 kdh kdh kdh
+}
 
+%%%%%%%%%% Berefşân: 6+6+4+4+4+4+4
+
+Berefsan = { \time 32/4 \quarterBeams }
+BerefsanBars = \usulBars 4 6,6,4,4,4,4,4
+
+BerefsanPattern = \drummode {
+  kdl1^\DUM kdh2_\TEK
+  kdl1^\DUM kdh2_\TEK
+  kdl1^\DUM
+  kdl2^\DUM kdh_\TEK
+  kdl2^\DUM kdl^\TEK
+  kdh2_\TA <kdl kdh>_\HEK
+  kdl4^\TEK kdh_\KA kdl^\TEK kdh_\KA
+}
+
+BerefsanVelvele = \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+BerefsanEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
+BerefsanEightBars = \usulBars 8 6,6,4,4,4,4,4
+
+BerefsanPatternTwo = \drummode {
+  kdl2^\DUM kdh4_\TEK
+  kdl2^\DUM kdh4_\TEK
+  kdl2^\DUM
+  kdl4^\DUM kdh_\TEK
+  kdl4^\DUM kdl^\DUM
+  kdh2_\TEK
+  kdl4^\TE kdh_\KE
+}
+
+BerefsanKantemir = \drummode {
+  kdl4^\DUUM kdh8_\TEK
+  kdl4^\DUUM kdh8_\TEK
+  kdl4^\DUUM
+  kdl8^\DUM kdh_\TEK
+  kdl8^\DUM kdl^\DUM
+  kdh4_\TEEK
+  kdh16_\TE kdh_\KE kdh_\TE kdh_\KE
+}
+
+BerefsanVelveleTimucin = \drummode {
+  kdl2 kdl kdh
+  kdh8 kdh kdh kdh kdh4 kdh kdh kdh
+  kdl4 kdh kdl8 kdh kdl kdh
+  kdh8 kdh kdh kdh
+  kdh4 kdh kdh kdh
+  <kdl kdh>2 <kdl kdh>4 kdh8 kdh
+  kdh4 kdh kdh kdh kdh kdh
+}
+
+%%%%%%%%%% Sakîl: 4+6+4+6+6+6+4+4+4+4
+
+Sakil = { \time 48/4 \quarterBeams }
+SakilBars = \usulBars 4 4,6,4,6,6,6,4,4,4,4
+AgirSakil = { \time 48/2 \quarterBeams }
+AgirSakilBars = \usulBars 2 4,6,4,6,6,6,4,4,4,4
+
+SakilPattern = \drummode {
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl8^\DUM kdh_\TEK kdl16^\TE kdh_\KE kdl8^\DUM kdh2_\TEK kdh_\TEK
+  kdl2^\DUM kdl^\DUM kdh_\TEK
+  kdl2^\DUM kdh_\TEK kdh_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdl8^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
+  kdh4_\TA kdh_\HEK kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+AgirSakilPattern = \drummode {
+  kdl1^\DUM kdl2^\TE kdh_\KE
+  kdl1^\DUM kdl2^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdl1^\DUM kdl2^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM kdh1_\TEK kdh_\TEK
+  kdl1^\DUM kdl^\DUM kdh_\TEK
+  kdl1^\DUM kdh_\TEK kdh_\TEK
+  kdl1^\DUM kdl2^\TE kdh_\KE
+  kdl2^\DUM kdl^\DUM kdh_\TEK kdl4^\TE kdh_\KE
+  kdl2^\DUM kdh_\TEK kdl4^\TE kdh_\KE kdl2^\DUM
+  kdh2_\TA kdh_\HEK kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+SakilKantemir = \drummode {
+  kdl4 kdh8 kdh
+  kdl4 kdh8 kdh kdh kdh
+  kdl4 kdh8 kdh
+  kdl4 kdh kdh
+  kdl4 kdl kdh
+  kdl4 kdh kdh
+  kdl4 kdh8 kdh
+  kdl8 kdl kdh kdh16 kdh
+  kdl8 kdh kdh16 kdh kdl8
+  kdh4 kdh16 kdh kdh kdh
+}
+
+%%%%%%%%%% Hâvi: 4+4+6+6, then 4 eleven times
+
+Havi = { \time 64/4 \quarterBeams }
+HaviBars = \usulBars 4 4,4,6,6,4,4,4,4,4,4,4,4,4,4,4
+
+HaviPattern = \drummode {
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdl2^\DUM kdh_\TEK
+  kdl2^\DUM kdl^\DUM
+  kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdl^\DUM kdh2_\TEK
+  kdl4^\TE kdh_\KE kdl2^\DUM
+  kdh2_\TEK kdl4^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl4^\DUM kdh_\TEK kdl^\DUM kdl^\DUM
+  kdh2_\TEK kdl4^\TE kdh_\KE
+}
+
+%%%%%%%%%% Darb-ı Fetîh
+
+DarbiFetih = { \time 88/4 \quarterBeams }
+DarbiFetihBars = \usulBars 4 4,6,4,4,4,4,6,6,4,4,6,4,4,4,4,4,4,4,4,4
+
+%%%%%%%%%% Darbeyn: two Remels and a Muhammes
+
+Darbeyn = { \time 28/2 \quarterBeams }
 DarbeynBars = {
-  \time 28/2
-  \SixTwoBeams
-  \RemelBars
-  \RemelBars
-  \time 32/4 \MuhammesBars
+  \time 28/2 \quarterBeams
+  \RemelBars \RemelBars
+  \time 32/4 \quarterBeams
+  \MuhammesBars
 }
 
-%%%%%%%%%%% Zencir %%%%%%%%%%%%%
-Zencir = {
-  \time 120/4 \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+%%%%%%%%%% Zencîr: Çifte Düyek, Fahte, Çenber, Devr-i Kebîr, Berefşân
+
+Zencir = { \time 120/4 \quarterBeams }
+
+ZencirVelvele = {
+  \CifteDuyekVelvele
+  \FahteVelvele
+  \CenberVelvele
+  \DevriKebirVelvele
+  \BerefsanVelvele
 }
 
-ZencirPatternVel = {
-  \drummode {
-    \CifteDuyekPatternVel
-    \FahtePatternVelOne
-    \CenberPatternVelOne
-    \DevriKebirPatternVelOne
-    \BerefsanPatternVel
-  }
+ZencirVelveleTwo = {
+  \CifteDuyekVelveleTimucin
+  \FahteVelveleTwo
+  \CenberVelveleTwo
+  \DevriKebirVelveleThree
+  \BerefsanVelveleTimucin
 }
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% RHYTHMIC SLASHES
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Macro to print single slash
-rs = {
-  \once \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
-  \once \override Rest.thickness = #0.48
-  \once \override Rest.slope = #1.7
-  r4
-}
-
-% Function to print a specified number of slashes
-comp = #(define-music-function (count) ( integer?)
-          #{
-            \override Rest.stencil = #ly:percent-repeat-interface::beat-slash
-            \override Rest.thickness = #0.48
-            \override Rest.slope = #1.7
-            \repeat unfold $count { r4 }
-            \revert Rest.stencil
-          #}
-          )
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% END
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
