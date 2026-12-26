@@ -10,24 +10,25 @@ import {
 } from './source.mjs'
 import { createReusableCompiler } from './vendor/src/index.mjs'
 
-const SCORE =
-  new URLSearchParams(location.search).get('score') ??
-  'instrumental/ussak_saz-semai_neyzen-aziz-dede.ly'
+const FIRST_SCORE = 'instrumental/ussak_saz-semai_neyzen-aziz-dede.ly'
 const LILYPOND = ['-dbackend=cairo']
 const POINTS_PER_MM = 72 / 25.4
 
 const $ = (id) => document.getElementById(id)
 const compiler = createReusableCompiler()
 
+const drafts = new Map() // the scores opened earlier, with their changes
+let current // the path of the score on the page
 let original
 let files
 // `places` are the offsets of the notes on the page. The selection goes from `anchor` to
 // `selected`, in either direction.
 let state
-const history = []
+let undos = []
 let heads = [] // the note heads on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
 let engraving = false
+let running // stops LilyPond
 
 const get = async (path) => {
   const response = await fetch(path)
@@ -107,6 +108,7 @@ async function engrave() {
       $('status').textContent = 'Engraving…'
       try {
         const { files: output, logs } = await compiler.compile(text, {
+          signal: (running = new AbortController()).signal,
           files,
           includeSettings: 'editor-settings.ily',
           extraArgs: LILYPOND,
@@ -171,7 +173,7 @@ function showAccidentals(note) {
 function showChanges() {
   const changes = changedLines(original, state.text)
   $('unchanged').hidden = changes.length > 0
-  $('undo').disabled = history.length === 0
+  $('undo').disabled = undos.length === 0
   $('diff').replaceChildren(
     ...changes.map(({ number, before, after }) => {
       const block = document.createElement('div')
@@ -227,7 +229,7 @@ function alter(suffix) {
 function apply(change) {
   // Notes that the change removes have no new place, and it can add others.
   const kept = state.places.filter((place) => change.moved(place) !== undefined)
-  history.push({ state, back: new Map(kept.map((place) => [change.moved(place), place])) })
+  undos.push({ state, back: new Map(kept.map((place) => [change.moved(place), place])) })
   const added = change.added ?? []
   state = {
     text: change.text,
@@ -248,9 +250,9 @@ function apply(change) {
 }
 
 function undo() {
-  if (!history.length) return
+  if (!undos.length) return
   closeReplace()
-  const previous = history.pop()
+  const previous = undos.pop()
   // The heads move back when LilyPond has redrawn the page.
   for (const head of heads) head.place = previous.back.get(head.place)
   state = previous.state
@@ -365,6 +367,7 @@ document.addEventListener('keydown', (event) => {
     undo()
     return
   }
+  if (event.target === $('score')) return
   if (event.metaKey || event.ctrlKey || event.altKey || state?.selected === undefined) return
   if (event.key === 'Enter' && !event.target.closest?.('button, summary')) {
     event.preventDefault()
@@ -401,16 +404,72 @@ for (const { suffix, commas, label } of [...ACCIDENTALS].reverse()) {
   $('accidentals').append(button)
 }
 
+/** Show a score, with any changes made to it since the page was opened. */
+async function openScore(path) {
+  closeReplace()
+  if (current) drafts.set(current, { original, state, undos })
+  current = path
+  $('score').value = path
+  const address = new URL(location.href)
+  address.searchParams.set('score', path)
+  window.history.replaceState(null, '', address)
+
+  let draft = drafts.get(path)
+  if (!draft) {
+    const text = await get(`/scores/${path}`)
+    if (current !== path) return // another score was chosen in the meantime
+    draft = {
+      original: text,
+      state: { text, places: [], anchor: undefined, selected: undefined },
+      undos: [],
+    }
+  }
+  ;({ original, state, undos } = draft)
+  heads = []
+  keys = []
+  $('pages').replaceChildren()
+  $('pages').scrollTop = 0
+  $('problem').hidden = true
+  showSelection()
+  showChanges()
+  running?.abort() // the last score can take seconds
+  await engrave()
+}
+
+async function showMenu() {
+  const scores = JSON.parse(await get('scores.json'))
+  const groups = Map.groupBy(scores, (score) => score.path.split('/')[0])
+  for (const [folder, members] of groups) {
+    const group = document.createElement('optgroup')
+    group.label = folder[0].toUpperCase() + folder.slice(1)
+    const options = members.map(({ path, title, subtitle, composer }) => {
+      const name = [title, subtitle && `(${subtitle})`].filter(Boolean).join(' ')
+      return new Option([name, composer].filter(Boolean).join(' – '), path)
+    })
+    group.append(...options.sort((a, b) => a.text.localeCompare(b.text, 'tr')))
+    $('score').append(group)
+  }
+}
+
+$('score').addEventListener('change', async () => {
+  const path = $('score').value
+  $('pages').focus({ preventScroll: true })
+  try {
+    await openScore(path)
+  } catch (error) {
+    $('status').textContent = String(error)
+  }
+})
+
 try {
-  $('name').textContent = SCORE.split('/').at(-1)
-  ;[original, files] = await Promise.all([get(`/scores/${SCORE}`), loadLibrary()])
-  state = { text: original, places: [], anchor: undefined, selected: undefined }
+  ;[files] = await Promise.all([loadLibrary(), showMenu()])
   await compiler.preload({
     onProgress: ({ loadedBytes, totalBytes }) => {
       $('status').textContent = `Loading LilyPond… ${Math.round((100 * loadedBytes) / totalBytes)}%`
     },
   })
-  await engrave()
+  const asked = new URLSearchParams(location.search).get('score')
+  await openScore(asked ?? FIRST_SCORE)
 } catch (error) {
   $('status').textContent = String(error)
 }
