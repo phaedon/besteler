@@ -67,6 +67,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
+| `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the script for `names.toml`, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 

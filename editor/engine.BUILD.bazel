@@ -1,0 +1,6 @@
+# Our fork of lilypond-wasm: the code that runs LilyPond in the browser, and the licenses.
+filegroup(
+    name = "files",
+    srcs = ["LICENSE"] + glob(["licenses/**", "src/**/*.mjs"]),
+    visibility = ["//visibility:public"],
+)
