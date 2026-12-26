@@ -9,6 +9,7 @@ lilypond_library(
 # The website looks up titles, composers and usul patterns here.
 exports_files(
     [
+        "makam-names.ily",
         "makam-text.ily",
         "usul-notation.ily",
     ],

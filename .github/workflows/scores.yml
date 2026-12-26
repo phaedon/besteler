@@ -31,6 +31,9 @@ jobs:
           bazelisk-cache: true
           repository-cache: true
 
+      - name: Check that the names are up to date
+        run: python3 tools/make_names.py --check
+
       # Fails on any LilyPond warning.
       - run: bazel build //...
 

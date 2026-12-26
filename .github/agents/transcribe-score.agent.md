@@ -28,6 +28,8 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 - Say so at the top of the pull request if the piece may be in copyright: the source has a
   copyright notice, it is a modern published edition, or the composer or lyricist died
   less than about 70 years ago or can't be dated.
+  Set `copyright` in the `\header` only to a notice that the rights holder or the task
+  gives you. Never write one yourself. The shared footer adds our license and address.
 - Work on one piece per pull request. Never merge it.
 - When someone asks for corrections to a finished transcription, follow
   `.github/agents/correct-score.agent.md` instead of the steps below.
@@ -60,7 +62,8 @@ copy it from somewhere else.
 
 Take the makam, form, usul, composer, lyricist and transcriber from the task and the
 page. The person who wrote the page down is often not the composer: they go in
-`musicsource`, as "Notaya alan: ...". For a TRT sheet, `musicsource` names the
+`scribe`, as only their name, which is printed at the bottom of the first page. For a TRT
+sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
 access (the TRT repertoire is good for makam and form) and say where it came from.
 Otherwise use what the page supports, and list it as a question.
@@ -68,11 +71,15 @@ Otherwise use what the page supports, and list it as a question.
 ## 2. Learn the house style
 
 Read `README.md`, both example scores, `lib/makam-notation.ily`, and the parts of
-`lib/usul-notation.ily` and `lib/makam-text.ily` for this makam, usul and form. For an
+`lib/usul-notation.ily` and `lib/names.toml` for this makam, usul and form. For an
 instrumental piece also read a score of the same form in `scores/instrumental/`. For the
 key signature, search `turkish-makam.ly`:
 
     grep -n -i -A8 '<makam>' "$(find -L "$(bazel info output_base)/external" -name turkish-makam.ly | head -1)"
+
+If a makam, form, usul or person is missing from `lib/names.toml`, add it as the README
+describes under "Adding a name", and run `python3 tools/make_names.py`. Don't edit
+`lib/makam-names.ily` by hand.
 
 ## 3. Read the scan
 
@@ -108,6 +115,8 @@ all of those **before** writing the score, with a smaller `clip` and a higher `d
 - faded or overwritten notes and words
 - first and second endings, repeat signs, handwritten corrections
 - the key signature, at the start of several staves
+- double barlines in the middle of a staff: one of the two lines is often the stem of the
+  next note, printed close to a single barline
 - wavy lines at the end of a staff, which mean that the bar goes on in the next one
 
 Use the music to settle doubts: the bar has to add up, parallel passages usually match,
@@ -144,6 +153,10 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
     piece on A, a plain B becomes B koma flat (`bfc`).
   - Where the music clearly moves to another makam, use that makam's accidentals there. A
     sign that only leads to the next note is usually bakiye.
+  - In hüseynî, a **high** B is natural where the passage is a hüseynî pentachord on E,
+    because it's the perfect fifth above E. It stays B koma flat where the passage is
+    muhayyer, with an uşşak tetrachord on the high A. If you can't tell which, write B koma
+    flat and list the bar.
   - Change only the size of an accidental. If the source and the makam disagree about
     more than that, such as a sharp where the makam has a flat, keep the source's note.
   - Don't do this to pieces that aren't in a makam, such as waltzes and polkas.
@@ -208,12 +221,16 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   Notes, rhythms and the time signature stay as written; notes held across the source's
   extra barlines stay tied. Work out how long each accidental lasts from the **source's**
   barlines, before you move them. Say in the pull request how the source was divided.
+- **No dotted barlines in Aksak (9/8).** The bar is short enough to read without them, so
+  leave out `\AksakBars`, even though older scores here have it. The exception is a
+  köçekçe suite (köçek takımı), which is complex enough for them to help.
 - For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
   `\DevriHindiBars` prevent a break at the dotted barline.
 - The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
   at every dotted barline, so **every `|` in the music then fails**. Don't drop the `|`.
-  Write the barlines in the score instead, with a `\dottedLine` as in
-  `scores/instrumental/segah_pesrev_kemani-hizir-aga_karabatak.ly`.
+  Use `\dottedBars` instead, with the numbers from the helper, such as
+  `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
+  `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
 - The library prints a bar number at the start of each line. Leave them on, and check that
   they go up by one for each full bar.
 - Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For
