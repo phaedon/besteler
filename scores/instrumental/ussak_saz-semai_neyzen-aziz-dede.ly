@@ -19,7 +19,7 @@ HaneOne = \relative c' {
 
 Teslim = \relative c' {
   \CustomSegno "Teslim" ""
-  a'4 f'8 e8. c16 d8 e f g f16 e
+  a'4 g'16 f e8. c16 d8 e f g f16 e
   d4 c16 bfc a8. g16 f'16. e32 d16 e d4 r8
   c16 d e f g a g f e d d f e d d c bfc a g8
   c8. bfc16 a8 bfc16. a32 bfc16 c bfc16. a32 g16 bfc a4
