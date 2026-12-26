@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 haneone = \relative c' {
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   c'4 d d8 efb16 fb efb d c8 d8. c16 bfc8 c d efb fb g16 a fb8
   efb d c fb16 efb d8~ d c8 c8. bfc16 bfc8. a16 a4. c8 bfc8. a16 g4 d'8. c16
   bfc8 c a4 bfc8 c d efb d g g16 fb8 efb16 fb efb efb d d8. e16 d c bfc a g8.
@@ -49,7 +49,7 @@ karar = \relative c' {
 }
 
 hanetwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   g'4 a a d8 e e4 e16 g fb g e4 \tupletUp \tuplet 3/2 {g8 fb g}
   e8 f d e c8. bfc16 a4 r8 g'8~ g g16 fb fb8. e16 d4 d8. e16 fb8 g a16 g fb g a4
   g8 a fb a g8. fb16 e4 e8 f e g f8. e16 d4 d8 e d f efc8. d16 c4 d8 efb16 fb
@@ -61,7 +61,7 @@ hanetwo = \relative c' {
 }
 
 hanethree = \relative c' {
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   r4 fb'8 g g2 g8 a g fb e fb g4 c,8 g'4 a8 g8. f16 efc8 g f g16
   a g f efc8 g16 f efc db efc8 f efc4 c8. db16 efc8 f g a g c4 bfk16 a a g g fb
   g4 fb16 g a4 g16 fb g f efc db efc4 c8. db16 efc8 f efc g f efc efc8. db16 c8
@@ -73,7 +73,7 @@ hanethree = \relative c' {
 }
 
 hanefour = \relative c' {
-  \mark \markup {"IV." \HaneText}
+  \Hane "IV." ""
   r4 fb'8 g a4. c8 c8. bfk16 bfk8. a16 a8. g16 g8. fb16 fb8.
   efb16 efb8. d16 g fb efb d c4 c16 d c bfc c a bfc g a4 r g8 bfc4 d8 c8. bfc16
   a4 d8 e4 a8 efc8. d16 c4 bfc16 c d8~ d e8 c8. bfc16 a4 g8 a4 c8 bfc8. a16 g4
@@ -153,7 +153,9 @@ UsulFormMidi = \repeat unfold 24 {
   formUC = \PesrevText
   formLC = \PesrevTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \KemaniTatyosEfendi \KemaniTatyosEfendiDATE}
+  composername = \KemaniTatyosEfendi
+  composerdate = \KemaniTatyosEfendiDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \CifteDuyekText}
   tempopiece = \markup {""}
@@ -184,8 +186,6 @@ UsulFormMidi = \repeat unfold 24 {
       \LyricsOne \LyricsTwo \LyricsThree
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

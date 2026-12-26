@@ -562,11 +562,13 @@ UsulFormMidi = {}
   formUC = \KocekTakimiText
   formLC = \KocekTakimiTextLC
   subtitleText = \markup {(Tavlada beslerler bir saçı doru)}
-  composername = \markup {\MuzikText \Anonim}
+  composername = \Anonim
+  composerfield = \markup {\MuzikText \composername}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \SofyanText}
   tempopiece = \markup {""}
-  musicsource = \markup {"Notaya alan: Cüneyd Kosal"}
+  musicsource = \markup {""}
+  scribe = "Cüneyd Kosal"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 23, 2026"}
@@ -576,7 +578,7 @@ UsulFormMidi = {}
   ragged-last-bottom = ##f %t is default
   %system-system-spacing.padding = #1 % default
   %system-system-spacing.basic-distance = #12 % default
-  system-system-spacing.basic-distance = #14
+  system-system-spacing.basic-distance = #13
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -602,10 +604,8 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
       \context {
         \Lyrics
-        \override LyricText.font-size = #-0.5
         \override LyricSpace.minimum-distance = #0.9
         \override LyricHyphen.minimum-distance = #0.6
       }

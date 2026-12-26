@@ -108,7 +108,9 @@ UsulFormMidi = \repeat unfold 12 {
   formUC = \BesteText
   formLC = \BesteTextLC
   subtitleText = \markup {(Bin cefa görsem ey sanem senden)}
-  composername = \markup {\BesteCompText \ZekaiDede \ZekaiDedeDATE}
+  composername = \ZekaiDede
+  composerdate = \ZekaiDedeDATE
+  composerfield = \markup {\BesteCompText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \MuhammesText}
   tempopiece = \markup {""}
@@ -148,8 +150,6 @@ UsulFormMidi = \repeat unfold 12 {
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   \LyricsPrint

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the website: every PDF, index.html linking to them, and usuls.html.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
+Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg...
 
 Bazel runs this; see defs.bzl.
 
@@ -19,12 +19,12 @@ from urllib.parse import quote
 
 import usuls
 
-OUT, MAKAM_TEXT, USUL_NOTATION, USUL_IMAGES, *FILES = map(Path, sys.argv[1:])
+OUT, MAKAM_NAMES, MAKAM_TEXT, USUL_NOTATION, USUL_IMAGES, *FILES = map(Path, sys.argv[1:])
 
 TEXTS = dict(
     re.findall(
         r'^(\w+)\s*=\s*"([^"]*)"',
-        MAKAM_TEXT.read_text(encoding="utf-8"),
+        MAKAM_NAMES.read_text(encoding="utf-8") + MAKAM_TEXT.read_text(encoding="utf-8"),
         re.M,
     )
 )
@@ -40,7 +40,7 @@ def header_field(source, field, skip=()):
         if name in skip:
             continue
         if name and name not in TEXTS:
-            sys.exit(f"{field}: \\{name} is not defined in makam-text.ily")
+            sys.exit(f"{field}: \\{name} is not defined in names.toml or makam-text.ily")
         words.append(TEXTS[name] if name else quoted or word)
     return " ".join(w for w in words if w)
 
@@ -106,7 +106,9 @@ def read_score(score):
     source = score.read_text(encoding="utf-8")
     title = header_field(source, "titleLC") or score.stem
     form = header_field(source, "formLC")
-    credit = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
+    # Older scores have all of it in composername.
+    composer = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
+    credit = f'{composer} {header_field(source, "composerdate")}'.strip()
     return {
         "letter": f"{score.parent.name}/{score.stem}.pdf",
         "a4": f"{score.parent.name}/{score.stem}_a4.pdf",
@@ -215,7 +217,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .score:hover { color: var(--accent); }
 .line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
 .line svg { display: block; width: 100%%; min-width: 544px; }
-.line text { font-weight: 400; letter-spacing: 0; font-family: Times, "Times New Roman", serif; white-space: pre; }
+.line text { font-weight: 400; letter-spacing: 0; font-family: C059, "Century Schoolbook", "New Century Schoolbook", Times, serif; white-space: pre; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }
