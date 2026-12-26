@@ -327,6 +327,17 @@ export const hasLyrics = (text) =>
     /\p{L}/u.test(m[1].replace(/\\\w+/g, '')),
   )
 
+/** The description of the pull request: a note, then the changed lines. */
+export function describeChanges(note, before, after) {
+  const lines = changedLines(before, after).flatMap((change) => [
+    `@@ line ${change.number} @@`,
+    ...(change.before === undefined ? [] : [`-${change.before}`]),
+    ...(change.after === undefined ? [] : [`+${change.after}`]),
+  ])
+  const intro = note.trim() ? [note.trim(), ''] : []
+  return [...intro, 'Changed in the score editor:', '', '```diff', ...lines, '```', ''].join('\n')
+}
+
 /** Lines that differ: `before` is missing for a new line, and `after` for one that is gone. */
 export function changedLines(before, after) {
   const old = before.split('\n')
