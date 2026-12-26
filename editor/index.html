@@ -26,8 +26,9 @@
           <legend>Accidental, in commas <span>(<kbd>−</kbd> lower, <kbd>+</kbd> higher)</span></legend>
         </fieldset>
         <h2>Changes</h2>
-        <p id="unchanged">None yet. In the full version, these would become a pull request.</p>
+        <p id="unchanged">None yet.</p>
         <div id="diff"></div>
+        <button id="propose" hidden>Create pull request…</button>
         <details id="problem" hidden><summary>LilyPond reported a problem</summary><pre></pre></details>
       </aside>
     </main>
@@ -37,5 +38,19 @@
       <p id="check" role="status"></p>
       <div><button type="button" id="cancel">Cancel</button> <button id="apply">Replace</button></div>
     </form>
+    <dialog id="proposal" aria-labelledby="proposal-heading">
+      <h2 id="proposal-heading">Create a pull request</h2>
+      <form id="proposal-form">
+        <label>Title <input id="pr-title" required maxlength="200" /></label>
+        <label>What was wrong? (optional)
+          <textarea id="pr-note" rows="3" placeholder="The third note should be B koma flat."></textarea></label>
+        <p>The changed lines are added below your note.</p>
+      </form>
+      <p id="proposal-status" role="status"></p>
+      <div class="buttons">
+        <button type="button" id="proposal-close">Close</button>
+        <button id="send" form="proposal-form">Create pull request</button>
+      </div>
+    </dialog>
   </body>
 </html>

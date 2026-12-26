@@ -1,6 +1,7 @@
 import {
   ACCIDENTALS,
   changedLines,
+  describeChanges,
   hasLyrics,
   moveNote,
   readNotes,
@@ -27,6 +28,7 @@ let undos = []
 let heads = [] // the note heads on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
 let engraving = false
+let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
 
 const get = async (path) => {
@@ -116,6 +118,7 @@ async function engrave() {
         const { notes, signatures } = readLog(logs, text)
         heads = showPages(output, notes)
         keys = signatures
+        engraved = text
         state.places = [...new Set(heads.map((head) => head.place))]
         $('problem').hidden = true
         $('status').textContent = `Engraved in ${((performance.now() - start) / 1000).toFixed(1)} s`
@@ -172,6 +175,7 @@ function showAccidentals(note) {
 function showChanges() {
   const changes = changedLines(original, state.text)
   $('unchanged').hidden = changes.length > 0
+  $('propose').hidden = changes.length === 0
   $('undo').disabled = undos.length === 0
   $('diff').replaceChildren(
     ...changes.map(({ number, before, after }) => {
@@ -361,6 +365,7 @@ $('pages').addEventListener('click', (event) => {
 })
 
 document.addEventListener('keydown', (event) => {
+  if ($('proposal').open) return
   if ((event.metaKey || event.ctrlKey) && event.key === 'z' && !event.shiftKey) {
     event.preventDefault()
     undo()
@@ -402,6 +407,72 @@ for (const { suffix, commas, label } of [...ACCIDENTALS].reverse()) {
   button.addEventListener('click', () => alter(suffix))
   $('accidentals').append(button)
 }
+
+const proposals = new Map() // by score: the { text, url } of its last pull request
+
+function showProposal(message, wrong = false, url = undefined) {
+  $('proposal-status').className = wrong ? 'wrong' : ''
+  $('proposal-status').textContent = message
+  if (!url) return
+  const link = document.createElement('a')
+  Object.assign(link, { href: url, target: '_blank', rel: 'noopener', textContent: url })
+  $('proposal-status').append(' ', link)
+}
+
+function openProposal() {
+  const sent = proposals.get(current)
+  const done = sent?.text === state.text
+  const waiting = engraved !== state.text
+  $('proposal-form').hidden = done || waiting
+  $('send').hidden = done || waiting
+  if (done) showProposal('These changes already have a pull request:', false, sent.url)
+  else if (waiting)
+    showProposal('Wait until LilyPond has engraved this version. If it reports a problem, correct that first.', true)
+  else {
+    showProposal('')
+    $('pr-title').value = `Correct ${$('score').selectedOptions[0].text}`
+  }
+  $('proposal').showModal()
+}
+
+/** The server checks the score against the one on GitHub, then makes the pull request. */
+async function sendProposal() {
+  const path = current
+  const { text } = state
+  $('send').disabled = true
+  showProposal('Creating the pull request…')
+  try {
+    const response = await fetch('pull-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path,
+        before: original,
+        after: text,
+        title: $('pr-title').value.trim(),
+        description: describeChanges($('pr-note').value, original, text),
+      }),
+    })
+    const { url, problem } = await response.json()
+    if (!url) throw new Error(problem)
+    proposals.set(path, { text, url })
+    $('pr-note').value = ''
+    $('proposal-form').hidden = true
+    $('send').hidden = true
+    showProposal('Created:', false, url)
+  } catch (error) {
+    showProposal(error.message, true)
+  } finally {
+    $('send').disabled = false
+  }
+}
+
+$('propose').addEventListener('click', openProposal)
+$('proposal-close').addEventListener('click', () => $('proposal').close())
+$('proposal-form').addEventListener('submit', (event) => {
+  event.preventDefault()
+  if (!$('send').disabled) sendProposal()
+})
 
 /** Show a score, with any changes made to it since the page was opened. */
 async function openScore(path) {

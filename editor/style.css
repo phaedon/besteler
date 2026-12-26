@@ -33,3 +33,10 @@ kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #
 #replace div { text-align: right; }
 #check { min-height: 1.45em; margin: 0 0 .5rem; color: #555; }
 #check.wrong { color: #b3261e; }
+#proposal { width: min(560px, 94vw); padding: 1.25rem; border: 1px solid #999; border-radius: 8px; }
+#proposal::backdrop { background: #0006; }
+#proposal h2 { margin-top: 0; }
+#proposal label { display: block; margin-bottom: .75rem; }
+#proposal input, #proposal textarea { display: block; width: 100%; margin-top: .25rem; padding: .4rem; font: inherit; }
+#proposal .buttons { text-align: right; }
+#proposal-status.wrong { color: #b3261e; }

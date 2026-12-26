@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import {
   ACCIDENTALS,
   changedLines,
+  describeChanges,
   hasLyrics,
   moveNote,
   readNotes,
@@ -105,6 +106,12 @@ test('lists added and removed lines', () => {
     { number: 3, before: undefined, after: 'y' },
   ])
   assert.deepEqual(changedLines('a\nb\nc', 'a\nc'), [{ number: 2, before: 'b', after: undefined }])
+})
+
+test('describes the changes for a pull request', () => {
+  const changes = 'Changed in the score editor:\n\n```diff\n@@ line 2 @@\n-b\n+c\n```\n'
+  assert.equal(describeChanges(' ', 'a\nb', 'a\nc'), changes)
+  assert.equal(describeChanges('B is flat.\n', 'a\nb', 'a\nc'), `B is flat.\n\n${changes}`)
 })
 
 test('knows whether there are lyrics', () => {
