@@ -151,6 +151,9 @@ composerdate = \NeyzenAzizDedeDATE
 composerfield = \markup {\MuzikText \composername \composerdate}
 ```
 
+**Whoever wrote the music down** goes in `scribe = "Adam Good"`, which prints "Transcription:
+Adam Good" at the bottom left of the first page.
+
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
 In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,

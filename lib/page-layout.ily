@@ -30,6 +30,8 @@
 % The license covers our engraving and not the music. A score with its own copyright notice
 % follows that notice, so there the license is left out.
 %
+% On the first page, the person who wrote the music down signs on the left, above any notice.
+%
 % The text is here and not in the Scheme code below, where LilyPond on Linux can't read
 % characters such as the dot.
 repositoryLink = \markup \with-url "https://github.com/phaedon/modal-music-treasury"
@@ -39,6 +41,18 @@ licenseAndRepositoryLinks = \markup \concat {
   "  ·  "
   \repositoryLink
 }
+
+#(define-markup-command (scribe-line layout props) ()
+   #:properties ((header:scribe #f) (header:copyright #f))
+   (interpret-markup layout props
+     (if header:scribe
+         #{
+           \markup
+           \with-dimensions #'(0 . 0) #'(0 . 0)
+           \translate #(cons 0 (if header:copyright 4.5 -1.5))
+           \abs-fontsize #9 \italic \line { \ScribeText #header:scribe }
+         #}
+         empty-markup)))
 
 #(define-markup-command (page-footer layout props) ()
    #:properties ((header:copyright #f))
@@ -92,7 +106,7 @@ licenseAndRepositoryLinks = \markup \concat {
     \column { \null \null \running-header }
   }
   evenHeaderMarkup = \oddHeaderMarkup
-  oddFooterMarkup = \markup \page-footer
+  oddFooterMarkup = \markup \combine \if \on-first-page \scribe-line \page-footer
   evenFooterMarkup = \oddFooterMarkup
 
   % The title and subtitle, with the usul, tempo and source on the left, and the composer

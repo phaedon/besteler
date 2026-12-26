@@ -62,7 +62,8 @@ copy it from somewhere else.
 
 Take the makam, form, usul, composer, lyricist and transcriber from the task and the
 page. The person who wrote the page down is often not the composer: they go in
-`musicsource`, as "Notaya alan: ...". For a TRT sheet, `musicsource` names the
+`scribe`, as only their name, which is printed at the bottom of the first page. For a TRT
+sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
 access (the TRT repertoire is good for makam and form) and say where it came from.
 Otherwise use what the page supports, and list it as a question.
