@@ -135,10 +135,8 @@ UsulFormMidi = { }
   poetname = \markup {""}
   usulname = \markup {\UsuluText \HafifText}
   tempopiece = \markup {""}
-  musicsource = \markup \column {
-    "As transcribed by Konstantinos Nikolaou Kereakoglow"
-    "Kereakoglow Collection, Book I, p. 23"
-  }
+  musicsource = \markup {"Kereakoglow Collection, Book I, p. 23"}
+  scribe = "Konstantinos Nikolaou Kereakoglow"
   collection = "Kereakoglow Collection"
   dedication = \markup {""}
   subsubtitle = \markup {""}
