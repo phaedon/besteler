@@ -11,7 +11,6 @@ import {
 import { createReusableCompiler } from './vendor/src/index.mjs'
 
 const FIRST_SCORE = 'instrumental/ussak_saz-semai_neyzen-aziz-dede.ly'
-const LILYPOND = ['-dbackend=cairo']
 const POINTS_PER_MM = 72 / 25.4
 
 const $ = (id) => document.getElementById(id)
@@ -111,7 +110,7 @@ async function engrave() {
           signal: (running = new AbortController()).signal,
           files,
           includeSettings: 'editor-settings.ily',
-          extraArgs: LILYPOND,
+          backend: 'cairo',
         })
         if (text !== state.text) continue
         const { notes, signatures } = readLog(logs, text)

@@ -2,7 +2,7 @@
 # Downloads LilyPond for the browser into editor/vendor, which isn't committed.
 set -eu
 cd "$(dirname "$0")"
-commit=3fdfed40f746513b30ac2f4b73f332a587629594
+commit=0d3511f9e3c51a455cf5edb69f684b64ecd6c7ac
 release=https://github.com/phaedon/lilypond-wasm/releases/download/0.3.1
 
 rm -rf vendor
@@ -18,7 +18,3 @@ shasum -a 256 -c <<SUMS
 66b4a630cfd536eb7e6b921f889c6b2ec7a9cdaada07260db787c8a0f2ed406d  vendor/dist/lilypond.wasm
 513c83e0e6d8b83dfce494d37b7ef59c63d9241202df0b83b1eb93c013eb089b  vendor/dist/runtime.data.bin
 SUMS
-
-# Let the page choose the backend.
-perl -0pi -e "s/(  includeSettings,\n)/  includeSettings,\n    extraArgs = [],\n/; s/(  args\.push\(\.\.\.outputFlags\))/\$1\n  args.push(...extraArgs)/" vendor/src/runtime.mjs
-grep -q 'args.push(...extraArgs)' vendor/src/runtime.mjs
