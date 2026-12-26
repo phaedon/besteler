@@ -1,7 +1,7 @@
 # The Kereakoglow Collection
 
 Two books and some loose sheets of music written out in the early 1900s by Konstantinos
-Nikolaou Kereakoglow (born 1888), a musician from the village of Kapi on Lesvos. Many of
+Nikolaou Kereakoglow (1888–1974), a musician from the village of Kapi on Lesvos. Many of
 the Ottoman pieces are his own versions of well-known works. Panayotis League's
 dissertation *Echoes of the Great Catastrophe* (Harvard, 2017) describes and catalogues
 the collection.
@@ -16,7 +16,7 @@ These rules are for transcribing it, in addition to
   Turkish come first.
 - The composer is whoever wrote the piece, if known. He almost never names them. If the
   composer isn't known, say so in the pull request and use `anonim`.
-- `scribe` is his name. It's printed as a signature at the bottom of the first page.
+- `scribe` is his name and dates. It's printed as a signature at the bottom of the first page.
 - `musicsource` is the collection, with the book and pages, in English.
 - `collection` is always the same, so that the scores can be listed together later.
 
@@ -25,7 +25,7 @@ For example:
 ```lilypond
 subtitleText = \markup {"(Πιστρέφη ουσάκη)"}
 musicsource = \markup {"Kereakoglow Collection, Book I, p. 23"}
-scribe = "Konstantinos Nikolaou Kereakoglow"
+scribe = "Konstantinos Nikolaou Kereakoglow (1888–1974)"
 collection = "Kereakoglow Collection"
 ```
 
