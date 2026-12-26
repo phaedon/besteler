@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 HaneOne = \relative c' {
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   c'4 d d c f8. e16 d8 e
   d e d c g'8. f16 f8. e16
   e8. d16 d8. c16 d8 e16 f e8 d
@@ -32,7 +32,7 @@ Teslim = \relative c' {
 }
 
 HaneTwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   d'4 e e f8 g e f e d d e d c c d c bfc
   c8. bfc16 a4 a4. g'8 fb g a b a4 g8 fb e4. f8
   e8. d16 cb8 d e4. d8 g8. fb16 e4 e4. r8
@@ -44,7 +44,7 @@ HaneTwo = \relative c' {
 }
 
 HaneThree = \relative c' {
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   g''4 a a2 a8 bfk a g
   fb g a bfc! g4 a
   a8 d c bfc c8. bfc16 a4 a4 r r4 c4 c8 bfc bfc a
@@ -57,7 +57,7 @@ HaneThree = \relative c' {
 }
 
 HaneFour = \relative c' {
-  \mark \markup {"IV." \HaneText}
+  \Hane "IV." ""
   g'4 a a4. g8 a8. g16 a8 bfc c8 d bfc c a bfc g4
   r8 a16 bfc a8 bfc c4 d8 e d4. bfc8 c4. a8 bfc8. a16 bfc8 c
   bfc8. a16 g8 a g4 a a4. bfc8 c4. r8
@@ -121,7 +121,9 @@ UsulFormMidi = \repeat unfold 15 {
   formUC = \PesrevText
   formLC = \PesrevTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \NeyzenEminDede \NeyzenEminDedeDATE}
+  composername = \NeyzenEminDede
+  composerdate = \NeyzenEminDedeDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \DevriKebirText}
   tempopiece = \markup {""}
@@ -163,8 +165,6 @@ LyricsPrint = \markup {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

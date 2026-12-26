@@ -146,7 +146,9 @@ UsulFormMidi = {}
   formUC = \SarkiText
   formLC = \SarkiTextLC
   subtitleText = \markup {(Bu gece çamlarda kalsak ne olur)}
-  composername = \markup {\MuzikText \ArtakiCandan \ArtakiCandanDATE}
+  composername = \ArtakiCandan
+  composerdate = \ArtakiCandanDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {\concat {\SozText \AvramNaumEfendi} \AvramNaumEfendiDATE}
   usulname = \markup {\UsuluText \AksakText}
   tempopiece = \markup {""}
@@ -186,10 +188,8 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
       \context {
         \Lyrics
-        \override LyricText.font-size = #-0.5
         \override LyricSpace.minimum-distance = #0.9
         \override LyricHyphen.minimum-distance = #0.6
       }
