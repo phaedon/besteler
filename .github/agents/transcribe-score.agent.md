@@ -17,6 +17,13 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 
 - **Never invent music.** If you can't read a note, zoom in. If you still can't, write
   the likeliest reading and list the place in the pull request.
+- **Work only from the scan you were given.** Don't search for or open another version of
+  the piece, such as a published score, a SymbTr or MIDI file, a recording, or a score
+  already in this repository, and don't fill in notes from memory. This also goes for
+  settling a doubtful note or accidental: write the likeliest reading and list it. You may
+  look up facts about the piece, such as its composer, makam or usul, and its lyrics, to
+  recognize a word. If you see another version by accident, say so in the pull request,
+  with anything you took from it.
 - **Don't silently correct the source.** Keep odd spellings, inconsistent accidentals
   and unclosed repeats, and list them. If a bar can't add up as written, make the
   smallest change that fixes it, and list that too. There are two exceptions, both in
@@ -65,7 +72,8 @@ page. The person who wrote the page down is often not the composer: they go in
 `scribe`, as only their name, which is printed at the bottom of the first page. For a TRT
 sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
-access (the TRT repertoire is good for makam and form) and say where it came from.
+access (the TRT repertoire is good for makam and form) and say where it came from,
+but don't open the score there.
 Otherwise use what the page supports, and list it as a question.
 
 ## 2. Learn the house style

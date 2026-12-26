@@ -52,8 +52,8 @@ fourth part, or to the end of it for a song: `kereakoglow-book-1-p-29`.
 - He wrote peşrevs in short bars, such as 2/4 or 4/4, not in the long usul. Keep his bars
   and time signature, and don't add dotted barlines for the long usul: some versions have
   extra bars, so the cycles don't come out even.
-- These are his versions. Never change notes, ornaments, bars or the order of sections to
-  match a published score of the same piece.
+- These are his versions. Don't look at published scores of the same piece, and never change
+  notes, ornaments, bars or the order of sections to match one.
 - The pair of slanted strokes at the start of a staff only shows that the music goes on.
   A thick barline crossed by slanted strokes is a repeat sign, open towards the side that
   the strokes spread to. A wavy line after the last bar marks the end.
