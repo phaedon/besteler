@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       pdfs: ${{ steps.new.outputs.pdfs }}
+      compare: ${{ steps.changes.outputs.compare }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,6 +60,18 @@ jobs:
               '"pdfs=" + (split("\n") | map(select(. != "")) | tojson)' --raw-output \
             >> "$GITHUB_OUTPUT"
 
+      # The PDFs can only change with something outside these paths. Anything new is compared,
+      # unless it's added here.
+      - name: Check whether the PDFs could have changed
+        id: changes
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- . ':!editor' ':!docs' ':!*.md' ':!.github/agents'; then
+            echo "compare=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "compare=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Package the website
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
@@ -97,9 +110,10 @@ jobs:
 
   # Links to the PDFs of new scores, and shows which pages look different from the branch being
   # merged into.
+  # Skipped if only the editor or documentation changed.
   compare:
     # Also when there were no PDFs to attach, or attaching them failed.
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.build.result == 'success' && needs.build.outputs.compare == 'true' }}
     needs: [build, pdfs]
     runs-on: ubuntu-24.04
     permissions:
