@@ -1070,7 +1070,8 @@ UsulFormMidi = {}
   formUC = \KocekTakimiText
   formLC = \KocekTakimiTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \Anonim}
+  composername = \Anonim
+  composerfield = \markup {\MuzikText \composername}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakText}
   tempopiece = \markup {""}
@@ -1085,6 +1086,7 @@ UsulFormMidi = {}
   %system-system-spacing.padding = #1 % default
   %system-system-spacing.basic-distance = #12 % default
   system-system-spacing.basic-distance = #14
+  max-systems-per-page = 10
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
@@ -1110,10 +1112,8 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
       \context {
         \Lyrics
-        \override LyricText.font-size = #-0.5
         \override LyricSpace.minimum-distance = #0.9
         \override LyricHyphen.minimum-distance = #0.6
       }

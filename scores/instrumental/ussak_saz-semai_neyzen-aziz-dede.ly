@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 HaneOne = \relative c' {
-  \mark \markup {"I." \HaneText}
+  \Hane "I." ""
   g'8 a a a16 bfc a g a g fb g a4 bfc8
   g4 c8 bfc16. a32 bfc16 c bfc16. a32 g16 bfc a4 r8
   g4 d'8 c16. bfc32 c16 d bfc16. a32 bfc16 c bfc16 a g4
@@ -27,7 +27,7 @@ Teslim = \relative c' {
 }
 
 HaneTwo = \relative c' {
-  \mark \markup {"II." \HaneText}
+  \Hane "II." ""
   g'4 d'8 d8. efb16 fb8 g16 a fb8 efb d
   d4 bfc8 c16 d c d c bfc bfc a a4 r8
   f'8 e d d16 a' g f f e d e d c bfc a g8
@@ -36,7 +36,7 @@ HaneTwo = \relative c' {
 }
 
 HaneThree = \relative c' {
-  \mark \markup {"III." \HaneText}
+  \Hane "III." ""
   g''8 a a a16 bfk a g a g fb g fb8 g a
   fb efb d a' g16 fb fb efb efb d d efb fb g a8
   g a a a16 c bfc a a g f e d8 c bfc16 a
@@ -45,7 +45,7 @@ HaneThree = \relative c' {
 }
 
 HaneFour = \relative c' {
-  \mark \markup {"IV." \HaneText "-" \SenginSemaiText} a'8. f'16 f8. e16 e8. d16 c8. e16 d2
+  \Hane "IV." \SenginSemaiText a'8. f'16 f8. e16 e8. d16 c8. e16 d2
   c8. d16 e8. f16 g8. a16 g8. f16 e8. d16 c8. bfc16
   a8. a'16 g8. f16 f8. e16 e8. d16 \TupletString \tuplet 3/2 { f8 e d c bfc a}
   g8. e'16 d8. bfc16 c8. a16 bfc8. g16
@@ -114,7 +114,9 @@ UsulFormMidi = {
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
-  composername = \markup {\MuzikText \NeyzenAzizDede \NeyzenAzizDedeDATE}
+  composername = \NeyzenAzizDede
+  composerdate = \NeyzenAzizDedeDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
@@ -154,8 +156,6 @@ UsulFormMidi = {
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}
