@@ -8,6 +8,7 @@ FirstLineInfo = provider(
     fields = {
         "images": "A depset of .preview.svg files.",
         "lilypond": "LilyPond, as a list of FilesToRunProviders.",
+        "lilypond_files": "A depset of the files that come with LilyPond.",
         "library": "A depset of the files that scores include.",
     },
 )
@@ -18,6 +19,7 @@ def _merge(targets):
         images = depset(transitive = [info.images for info in infos]),
         # They're all the same one.
         lilypond = [info.lilypond[0] for info in infos if info.lilypond][:1],
+        lilypond_files = depset(transitive = [info.lilypond_files for info in infos]),
         library = depset(transitive = [info.library for info in infos]),
     )
 
@@ -28,10 +30,16 @@ def _first_line_aspect_impl(target, ctx):
 
     library = depset(transitive = [dep[LilyPondProvider].includes for dep in attr.deps])
     lilypond = attr._lilypond[DefaultInfo].files_to_run
+    lilypond_files = attr._lilypond[DefaultInfo].default_runfiles.files
 
     # One image per score is enough.
     if target.label.name.endswith("_a4"):
-        return FirstLineInfo(images = depset(), lilypond = [lilypond], library = library)
+        return FirstLineInfo(
+            images = depset(),
+            lilypond = [lilypond],
+            lilypond_files = lilypond_files,
+            library = library,
+        )
 
     images = []
     for src in ctx.rule.files.srcs:
@@ -62,7 +70,12 @@ def _first_line_aspect_impl(target, ctx):
             progress_message = "Rendering first line %{output}",
         )
         images.append(image)
-    return FirstLineInfo(images = depset(images), lilypond = [lilypond], library = library)
+    return FirstLineInfo(
+        images = depset(images),
+        lilypond = [lilypond],
+        lilypond_files = lilypond_files,
+        library = library,
+    )
 
 _first_line_aspect = aspect(
     doc = "Engraves the first line of each score as an image.",
@@ -191,9 +204,16 @@ def _usul_images(ctx, info):
     )
     return images
 
+# Century Schoolbook, as in the scores. They use LilyPond's C059, whose license doesn't
+# allow for websites. This is the same design, and comes with LilyPond too.
+_FONTS = ["texgyreschola-regular.otf", "texgyreschola-italic.otf"]
+
 def _score_site_impl(ctx):
     info = _merge(ctx.attr.scores)
     usul_images = _usul_images(ctx, info)
+    fonts = [file for file in info.lilypond_files.to_list() if file.basename in _FONTS]
+    if len(fonts) != len(_FONTS):
+        fail("LilyPond should come with %s, but has %s" % (_FONTS, fonts))
     page_files = [ctx.file._script, ctx.file._names, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
     out = ctx.actions.declare_directory(ctx.label.name)
     args = ctx.actions.args()
@@ -203,10 +223,11 @@ def _score_site_impl(ctx):
     args.add_all([usul_images], expand_directories = False)
     args.add_all(ctx.files.scores)
     args.add_all(info.images)
+    args.add_all(fonts)
     ctx.actions.run_shell(
         outputs = [out],
         inputs = depset(
-            ctx.files.scores + page_files,
+            ctx.files.scores + page_files + fonts,
             transitive = [info.images],
         ),
         command = 'exec python3 "$@"',

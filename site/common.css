@@ -1,3 +1,6 @@
+/* Copied from LilyPond by defs.bzl. */
+@font-face { font-family: "TeX Gyre Schola"; src: url("fonts/texgyreschola-regular.otf"); font-display: swap; }
+@font-face { font-family: "TeX Gyre Schola"; src: url("fonts/texgyreschola-italic.otf"); font-style: italic; font-display: swap; }
 /* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
 :root {
   color-scheme: light;
@@ -9,6 +12,7 @@
   --control: #898781;
   --accent: #2a78d6;
   --font-prose: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --font-score: "TeX Gyre Schola", C059, "Century Schoolbook", "New Century Schoolbook", Times, serif;
   --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -26,6 +30,7 @@
 [hidden] { display: none !important; }
 body { margin: 0 auto; max-width: 792px; padding: 48px 16px 64px; background: var(--surface); color: var(--text-primary); font: 18px/1.6 var(--font-prose); -webkit-font-smoothing: antialiased; }
 h1 { margin: 0 0 12px; font: 700 clamp(30px, 6vw, 42px)/1.2 var(--font-ui); letter-spacing: -.01em; }
+nav { margin-bottom: 24px; font: 15px/1.5 var(--font-ui); }
 p { margin: 0; color: var(--text-secondary); }
 a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }

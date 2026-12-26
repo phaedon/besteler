@@ -214,6 +214,10 @@ New scores appear on the site automatically, with an image of their first line. 
 makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
 
+A score with a `collection` in its `\header` is also listed on that collection's own page,
+such as `kereakoglow.html`. To add a collection, add its name and an introduction to
+`COLLECTIONS` in `site/make_index.py`.
+
 ### The usul page
 
 `usuls.html` shows and plays the drum patterns in `lib/usul-notation.ily`: correct a
