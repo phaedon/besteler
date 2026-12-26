@@ -1,0 +1,14 @@
+# What the website needs from here. See site/defs.bzl.
+filegroup(
+    name = "page",
+    srcs = [
+        "app.mjs",
+        "index.html",
+        "settings.ily",
+        "source.mjs",
+        "style.css",
+    ],
+    visibility = ["//site:__pkg__", "//:__pkg__"],
+)
+
+exports_files(["make_site.py", "scores.py"])

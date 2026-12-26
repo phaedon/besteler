@@ -161,6 +161,8 @@ function showSelection() {
       element.classList.toggle('selected', head.place >= first && head.place <= last)
   const note = state.selected === undefined ? undefined : selectedNote()
   showAccidentals(note)
+  for (const button of document.querySelectorAll('[data-key]'))
+    button.disabled = state.selected === undefined || (/Up|Down/.test(button.dataset.key) && !note)
   const count = state.places.filter((place) => place >= first && place <= last).length
   $('selected').textContent = !note
     ? count > 1
@@ -183,7 +185,8 @@ function showAccidentals(note) {
 function showChanges() {
   const changes = changedLines(original, state.text)
   $('unchanged').hidden = changes.length > 0
-  $('propose').hidden = changes.length === 0
+  $('propose').hidden = changes.length === 0 || !version.sends
+  $('cannot-send').hidden = changes.length === 0 || Boolean(version.sends)
   $('propose').textContent = version.number
     ? `Add to pull request #${version.number}…`
     : 'Create pull request…'
@@ -409,6 +412,14 @@ document.addEventListener('keydown', (event) => {
   }
 })
 $('undo').addEventListener('click', undo)
+// The same as the keys, for screens without a keyboard.
+for (const button of document.querySelectorAll('[data-key]'))
+  button.addEventListener('click', () => {
+    const { key, shift } = button.dataset
+    $('pages').dispatchEvent(
+      new KeyboardEvent('keydown', { key, shiftKey: shift !== undefined, bubbles: true, cancelable: true }),
+    )
+  })
 for (const { suffix, commas, label } of [...ACCIDENTALS].reverse()) {
   const button = document.createElement('button')
   button.dataset.suffix = suffix
@@ -616,6 +627,7 @@ try {
   $('version').append(
     ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
   )
+  for (const element of document.querySelectorAll('.versions')) element.hidden = versions.length < 2
   await preloaded
   const asked = new URLSearchParams(location.search)
   await openVersion(asked.get('branch') ?? 'main', asked.get('score'))

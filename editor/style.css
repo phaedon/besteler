@@ -44,3 +44,9 @@ kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #
 #proposal input, #proposal textarea { display: block; width: 100%; margin-top: .25rem; padding: .4rem; font: inherit; }
 #proposal .buttons { text-align: right; }
 #proposal-status.wrong { color: #b3261e; }
+#actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+aside footer { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid #ddd; color: #666; font-size: 12px; }
+aside footer a { color: inherit; }
+@media (max-width: 800px) { header { flex-wrap: wrap; gap: .4rem .75rem; } #score { flex: 1 1 12rem; } }
+.touch { display: none; }
+@media (hover: none) { .touch { display: block; } .keys { display: none; } }

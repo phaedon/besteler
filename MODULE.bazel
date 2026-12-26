@@ -1,3 +1,39 @@
 module(name = "modal-music-treasury")
 
 bazel_dep(name = "rules_lilypond", version = "0.2.0")
+
+# LilyPond for the browser, for the editor on the website. editor/fetch-engine.sh downloads the
+# same files for editor/serve.py: change both together.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_archive(
+    name = "lilypond_wasm",
+    build_file = "//editor:engine.BUILD.bazel",
+    sha256 = "31fe8f2bcd9d417b704b90a130c76c32c68063a7e5a01028e56f4397d10bd455",
+    strip_prefix = "lilypond-wasm-0d3511f9e3c51a455cf5edb69f684b64ecd6c7ac",
+    type = "tar.gz",
+    url = "https://codeload.github.com/phaedon/lilypond-wasm/tar.gz/0d3511f9e3c51a455cf5edb69f684b64ecd6c7ac",
+)
+
+http_file(
+    name = "lilypond_wasm_loader",
+    downloaded_file_path = "lilypond.mjs",
+    sha256 = "6415f64d04e05d8deef1644dcfe9d4968b3b452ac4b340ebd06da31e8295a961",
+    url = "https://github.com/phaedon/lilypond-wasm/releases/download/0.3.1/lilypond.mjs",
+)
+
+http_file(
+    name = "lilypond_wasm_program",
+    downloaded_file_path = "lilypond.wasm",
+    sha256 = "66b4a630cfd536eb7e6b921f889c6b2ec7a9cdaada07260db787c8a0f2ed406d",
+    url = "https://github.com/phaedon/lilypond-wasm/releases/download/0.3.1/lilypond.wasm",
+)
+
+http_file(
+    name = "lilypond_wasm_data",
+    downloaded_file_path = "runtime.data.bin",
+    sha256 = "513c83e0e6d8b83dfce494d37b7ef59c63d9241202df0b83b1eb93c013eb089b",
+    url = "https://github.com/phaedon/lilypond-wasm/releases/download/0.3.1/runtime.data.bin",
+)
