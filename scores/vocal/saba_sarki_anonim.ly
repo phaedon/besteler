@@ -150,6 +150,7 @@ UsulFormMidi = {}
   tempopiece = \markup {""}
   musicsource = \markup {"Kereakoglow Collection, Book I, p. 6"}
   scribe = "Konstantinos Nikolaou Kereakoglow"
+  collection = "Kereakoglow Collection"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 25, 2026"}
