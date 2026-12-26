@@ -10,8 +10,8 @@
 
 %%%%%%%%%% Labels in the heading
 
-MuzikText = "Müzik:"
-BesteCompText = "Beste:"
+MuzikText = "Music:"
+BesteCompText = "Music:"
 GufteText = "Güfte:"
 SozText = "Söz: "
 UsuluText = "Usûlü:"
@@ -23,6 +23,11 @@ NafizText = "Nafiz"
 
 HaneText = "Hâne"
 HaneyeText = "Hâneye"
+MeyanText = "Meyân"
+MulazimeText = "Mülâzime"
+SerhaneText = "Serhâne"
+TerennumText = "Terennüm"
+TeslimText = "Teslim"
 
 %%%%%%%%%% Tetrachords and pentachords
 

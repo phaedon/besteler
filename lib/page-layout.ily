@@ -5,6 +5,11 @@
 \version "2.26.0"
 
 \layout {
+  ragged-right = ##f
+  \context {
+    \Lyrics
+    \override LyricText.font-size = #-0.5
+  }
   \context {
     \Score
     % Small bar numbers at the start of each line. They take up no room, so that they
@@ -58,21 +63,33 @@ licenseAndRepositoryLinks = \markup \concat {
        }
      #}))
 
+% The composer's name with "Music:" and the years, as scores with a composerfield give them.
+% Older ones have all of that in composername.
+#(define-markup-command (composer-line layout props) ()
+   #:properties ((header:composerfield #f) (header:composername ""))
+   (interpret-markup layout props (or header:composerfield header:composername)))
+
+% On every page but the first: the title, the composer's name and the page number.
+#(define-markup-command (running-header layout props) ()
+   #:properties ((header:composerfield #f))
+   (interpret-markup layout props
+     (if header:composerfield
+         #{ \markup \line {
+              \fromproperty #'header:titleLC "-" \fromproperty #'header:composername
+              "- p" \fromproperty #'page:page-number-string
+            } #}
+         #{ \markup \line {
+              \fromproperty #'header:titleLC "- p" \fromproperty #'page:page-number-string
+            } #})))
+
 \paper {
   % Bazel also makes A4 versions, by defining paperSize before the score.
   #(set-paper-size (if (defined? 'paperSize) paperSize "letter"))
 
-  property-defaults.fonts.serif = "Times"
-  property-defaults.fonts.sans = "Times"
-  property-defaults.fonts.typewriter = "Times"
-
   indent = 0
 
-  % The title and page number, on every page but the first.
-  oddHeaderMarkup = \markup \fill-line {
-    \unless \on-first-page \line {
-      \fromproperty #'header:titleLC "- p" \fromproperty #'page:page-number-string
-    }
+  oddHeaderMarkup = \markup \unless \on-first-page \fill-line {
+    \column { \null \null \running-header }
   }
   evenHeaderMarkup = \oddHeaderMarkup
   oddFooterMarkup = \markup \page-footer
@@ -82,19 +99,20 @@ licenseAndRepositoryLinks = \markup \concat {
   % and poet on the right.
   bookTitleMarkup = \markup \column {
     \fill-line { \fontsize #6.5 \fromproperty #'header:titleUC }
-    \fill-line { \fontsize #0.5 \fromproperty #'header:subtitleText }
-    \fill-line {
+    \vspace #0.2
+    \fill-line { \fromproperty #'header:subtitleText }
+    \vspace #0.5
+    \fontsize #-1 \fill-line {
       \column {
-        \left-align { \fontsize #-1 \fromproperty #'header:usulname }
-        \left-align {
-          \fontsize #-1 \fromproperty #'header:tempopiece
-          \fromproperty #'header:musicsource
-        }
+        \fromproperty #'header:usulname
+        \fromproperty #'header:tempopiece
+        \fromproperty #'header:musicsource
       }
-      \column {
-        \right-align { \fontsize #-1 \fromproperty #'header:composername }
-        \right-align { \fontsize #-1 \fromproperty #'header:poetname \hspace #0 }
+      \right-column {
+        \composer-line
+        \fromproperty #'header:poetname
       }
     }
+    \vspace #0.5
   }
 }

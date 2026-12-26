@@ -285,7 +285,9 @@ UsulFormMidi = {}
   formUC = \UverturText
   formLC = \UverturTextLC
   subtitleText = \markup {"(“Penbe Kız” operetinin uvertürü)"}
-  composername = \markup {\MuzikText \HaydarBey \HaydarBeyDATE}
+  composername = \HaydarBey
+  composerdate = \HaydarBeyDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakText}
   tempopiece = \markup {""}
@@ -325,8 +327,6 @@ UsulFormMidi = {}
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

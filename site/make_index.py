@@ -106,7 +106,9 @@ def read_score(score):
     source = score.read_text(encoding="utf-8")
     title = header_field(source, "titleLC") or score.stem
     form = header_field(source, "formLC")
-    credit = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
+    # Older scores have all of it in composername.
+    composer = header_field(source, "composername", skip=("MuzikText", "BesteCompText"))
+    credit = f'{composer} {header_field(source, "composerdate")}'.strip()
     return {
         "letter": f"{score.parent.name}/{score.stem}.pdf",
         "a4": f"{score.parent.name}/{score.stem}_a4.pdf",
@@ -215,7 +217,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .score:hover { color: var(--accent); }
 .line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
 .line svg { display: block; width: 100%%; min-width: 544px; }
-.line text { font-weight: 400; letter-spacing: 0; font-family: Times, "Times New Roman", serif; white-space: pre; }
+.line text { font-weight: 400; letter-spacing: 0; font-family: C059, "Century Schoolbook", "New Century Schoolbook", Times, serif; white-space: pre; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }

@@ -132,7 +132,9 @@ UsulFormMidi = {
   formUC = \LongaText
   formLC = \LongaTextLC
   subtitleText = \markup {"How it's played Version"}
-  composername = \markup {\MuzikText \KemaniSebuh \KemaniSebuhDATE}
+  composername = \KemaniSebuh
+  composerdate = \KemaniSebuhDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \SofyanText}
   tempopiece = \markup {""}
@@ -172,8 +174,6 @@ UsulFormMidi = {
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}

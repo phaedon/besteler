@@ -31,7 +31,7 @@ StaffOverides = {
   \override BreathingSign.Y-offset = #3
   \override TupletBracket.bracket-visibility = ##t
   \override Score.VoltaBracket.font-name = "C059"
-  \override Score.VoltaBracket.font-size = #-2
+  \override Score.VoltaBracket.font-size = #-1
 
   % Section names, such as "Teslim", start above the clef.
   \override Score.RehearsalMark.break-align-symbols = #'(clef)
@@ -44,6 +44,9 @@ StaffOverides = {
 
 % Brackets above the staff, one for each quarter note. Goes before a \tuplet.
 TupletString = { \tupletSpan 4 \tupletUp }
+
+% The same, with one for each eighth note.
+TupletStringSixteenths = { \tupletSpan 8 \tupletUp }
 
 % Triplets, with a bracket for each quarter: \Triplet { c8 d e }
 Triplet =
@@ -69,26 +72,45 @@ MyVoltaNext =
 
 MyVoltaOff = { \set Score.repeatCommands = #'((volta #f)) }
 
-%%%%%%%%%% Segno and coda
+%%%%%%%%%% Section names, segno and coda
 
-% A sign above the clef, with two texts after it. The second one is in italics.
-signAtClef =
-#(define-music-function (sign offset name instruction)
-   (string? number-pair? string? string?)
+% A mark above the clef, at the start of a section.
+markAtClef =
+#(define-music-function (offset text) (number-pair? markup?)
    #{
      \once \override Score.RehearsalMark.X-offset = #(car offset)
      \once \override Score.RehearsalMark.Y-offset = #(cdr offset)
      \once \override Score.RehearsalMark.font-size = 0
-     \mark \markup {
-       \normalsize \musicglyph $sign
-       \hspace #0.2 \raise #-1.5 $name
-       \hspace #0.2 \raise #-1.5 \italic $instruction
+     \mark $text
+   #})
+
+% The number of a hâne, with any text after it: \Hane "IV." \SenginSemaiText
+Hane =
+#(define-music-function (number text) (string? string?)
+   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { $number \HaneText $text } #})
+
+% The same, without the word "Hâne": \HaneNoText "Taksim" ""
+HaneNoText =
+#(define-music-function (name text) (string? string?)
+   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { $name $text } #})
+
+% A sign with two texts after it.
+signAtClef =
+#(define-music-function (sign offset name instruction)
+   (string? number-pair? string? string?)
+   #{
+     \markAtClef $offset \markup {
+       \raise #1 \normalsize \musicglyph $sign
+       \raise #0.5 \italic { \hspace #0.2 $name \hspace #0.2 $instruction }
      }
    #})
 
 % At the start of a section: \CustomSegno "Teslim" ""
 CustomSegno = \signAtClef "scripts.segno" #'(2 . 1) \etc
 CustomCoda = \signAtClef "scripts.coda" #'(0 . 2) \etc
+
+% Above the staff, where the music jumps to the coda and where the coda starts.
+MyCoda = \mark \markup \musicglyph "scripts.coda"
 
 % Over a note, moved by a pair of distances: d4-\MySegno #'(1 . 0)
 MySegno =
@@ -117,14 +139,15 @@ spanText =
      \once \override TextSpanner.style = #'dashed-line
      \once \override TextSpanner.font-shape = #'italic
      \once \override TextSpanner.bound-details.left.text = \markup \small $text
-     \once \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
+     \once \override TextSpanner.bound-details.left.stencil-align-dir-y =
+       #(if (= direction DOWN) CENTER #f)
      \once \override TextSpanner.bound-details.left.padding = #-0.7
      \once \override TextSpanner.bound-details.right.text =
        \markup \draw-line #(cons 0 hook)
      \once \override TextSpanner.bound-details.right.padding = $padding
    #})
 
-SpanTextUp = \spanText #UP #-1 #0 \etc
+SpanTextUp = \spanText #UP #-2 #-1.5 \etc
 SpanTextDown = \spanText #DOWN #1 #-1 \etc
 
 %%%%%%%%%% Skips and line breaks
