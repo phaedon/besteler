@@ -123,10 +123,8 @@ LyricsThree = { }
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
-  musicsource = \markup \column {
-    "As transcribed by Konstantinos Nikolaou Kereakoglow"
-    "Kereakoglow Collection, Book II, p. 62"
-  }
+  musicsource = \markup {"Kereakoglow Collection, Book II, p. 62"}
+  scribe = "Konstantinos Nikolaou Kereakoglow"
   collection = "Kereakoglow Collection"
   dedication = \markup {""}
   subsubtitle = \markup {""}
