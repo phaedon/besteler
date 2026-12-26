@@ -164,7 +164,8 @@ MelodyForm = {
   formUC = \SazEseriText
   formLC = \SazEseriTextLC
   subtitleText = \markup {"D.E.I.T.M.E.H.T.A."}
-  composername = \markup {\MuzikText \SofiaLabropoulou}
+  composername = \SofiaLabropoulou
+  composerfield = \markup {\MuzikText \composername}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakText}
   tempopiece = \markup \concat {\fontsize #-3 \note {8} #UP " = 280"}
@@ -196,7 +197,6 @@ MelodyForm = {
       \new Voice = "MelodyForm" { \StaffOverides \MelodyForm }
     >>
     \layout {
-      ragged-right=##f
     }
   }
 }
