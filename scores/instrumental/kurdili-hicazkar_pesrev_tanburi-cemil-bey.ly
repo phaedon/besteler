@@ -157,7 +157,10 @@ UsulFormMidi = \repeat unfold 9 {
   usulname = \markup {\UsuluText \MuhammesText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
-  scribe = "Yusuf Ömürlü (Kubbealtı Akademisi)"
+  % A note at the end of the source says that he took the piece from "Külliyat-ı Âsâr-ı
+  % Cemil", Cemil Bey's collected works, published by Dârüttalim-i Mûsikî in 1915. If more
+  % pieces from it are added, it could become a "collection".
+  scribe = "Yusuf Ömürlü (1936–2020), Kubbealtı Akademisi"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {""}
