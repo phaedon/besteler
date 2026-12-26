@@ -8,7 +8,8 @@ once, and LilyPond, which also runs in the browser, redraws the page.
 
 `bazel build //:site` puts the editor in `editor/`, with LilyPond and a copy of the scores and
 `lib/`. Readers sign in with GitHub to send a correction, which becomes a pull request. A small
-function does that: see [`worker/`](worker/README.md). No page links to the editor yet.
+function does that: see [`worker/`](worker/README.md). Each score on the website has an
+"Edit" button that opens it in the editor.
 
 ## On your own computer
 
