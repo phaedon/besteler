@@ -117,7 +117,9 @@ LyricsThree = { }
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {"(Σεμαϊ)"}
-  composername = \markup {\MuzikText \KemaniTatyosEfendi \KemaniTatyosEfendiDATE}
+  composername = \KemaniTatyosEfendi
+  composerdate = \KemaniTatyosEfendiDATE
+  composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
   usulname = \markup {\UsuluText \AksakSemaiText}
   tempopiece = \markup {""}
@@ -161,8 +163,6 @@ LyricsThree = { }
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
     \layout {
-      ragged-right=##f
-      \context { \Lyrics \override LyricText.font-size = #-0.5 }
     }
   }
   %{  \LyricsPrint%}
