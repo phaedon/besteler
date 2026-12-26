@@ -161,7 +161,8 @@ UsulFormMidi = { }
   composerdate = \TanburiEminAgaDATE
   composerfield = \markup {\MuzikText \composername \composerdate}
   poetname = \markup {""}
-  usulname = \markup {""}
+  % The source doesn't name the usul
+  usulname = \markup {\UsuluText \DevriKebirText}
   tempopiece = \markup {""}
   musicsource = \markup {"Kereakoglow Collection, Book I, pp. 24–25"}
   scribe = "Konstantinos Nikolaou Kereakoglow (1888–1974)"
